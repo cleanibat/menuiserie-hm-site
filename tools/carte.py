@@ -3,18 +3,19 @@
 
 Fond : communes belges 2019 (topojson, github.com/mathiasleroy/Belgium-Geographic-Data).
 Zone colorée : communes francophones dont le centre est à moins de RAYON_KM de l'atelier (Heusy, Theux),
-sans les communes qu'Hugo ne veut pas viser (EXCLUES). À ajuster avec la liste exacte d'Hugo.
+Verviers et Dison restent dans la zone : l'atelier (Heusy) est dans la commune de Verviers. Les exclusions
+d'Hugo (Liège centre, Verviers, Dison) concernent le ciblage des pubs, pas la carte du site.
 """
 import json, math, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ATELIER = (5.865, 50.575)          # Heusy (limite Theux), approximatif
-RAYON_KM = 28
-EXCLUES = {'Verviers', 'Dison', 'Liège'}
+ATELIER = (5.885, 50.572)          # Heusy (commune de Verviers), approximatif
+RAYON_KM = 31
+EXCLUES = {'Liège'}   # Liège ville : hors zone d'intervention affichée
 # Communauté germanophone : site en français seulement
 GERMANO = {'Eupen', 'Kelmis', 'La Calamine', 'Lontzen', 'Raeren', 'Bütgenbach', 'Büllingen', 'Amel', 'Amblève',
            'Sankt Vith', 'Saint-Vith', 'Burg-Reuland', 'Bullange', 'Butgenbach', 'Burg Reuland', 'Sankt-Vith'}
-REPERES = ['Theux', 'Spa', 'Stavelot', 'Malmedy', 'Trois-Ponts', 'Aywaille', 'Pepinster', 'Jalhay', 'Stoumont',
+REPERES = ['Theux', 'Spa', 'Stavelot', 'Malmedy', 'Trois-Ponts', 'Aywaille', 'Jalhay', 'Stoumont',
            'Sprimont', 'Esneux', 'Waimes', 'Herve', 'Comblain-au-Pont', 'Chaudfontaine', 'Lierneux']
 
 def km(a, b):
@@ -60,7 +61,7 @@ def decode(topo):
 def main():
     feats = decode(json.load(open(os.path.join(ROOT, 'tools/belgique-communes.topo.json'))))
     # cadre : environ 55 x 42 km centré un peu à l'ouest de l'atelier
-    lon0, lon1, lat0, lat1 = 5.30, 6.32, 50.24, 50.76
+    lon0, lon1, lat0, lat1 = 5.30, 6.32, 50.19, 50.73
     W = 800; kx = W / ((lon1 - lon0) * math.cos(math.radians(50.5))); H = round((lat1 - lat0) * kx)
     def P(p): return ((p[0] - lon0) * math.cos(math.radians(50.5)) * kx, (lat1 - p[1]) * kx)
     def path(polys):
@@ -81,6 +82,7 @@ def main():
             x, y = P((cx, cy)); labels.append((name, x, y))
     ax, ay = P(ATELIER)
     svg = [f'<svg class="zone-map" viewBox="0 0 {W} {H}" role="img" aria-labelledby="zt"><title id="zt">Zone d\'intervention de Menuiserie HM autour de l\'atelier de Heusy (Theux)</title>']
+    svg.append(f'<rect class="bg" width="{W}" height="{H}"/>')
     svg.append('<g class="c-out">' + ''.join(f'<path d="{d}"/>' for _, d in autres) + '</g>')
     svg.append('<g class="c-in">' + ''.join(f'<path d="{d}"><title>{n}</title></path>' for n, d in zone) + '</g>')
     for n, x, y in labels:
@@ -88,7 +90,7 @@ def main():
     svg.append(f'<g class="atelier"><circle cx="{ax:.0f}" cy="{ay:.0f}" r="16"/><circle cx="{ax:.0f}" cy="{ay:.0f}" r="6"/>'
                f'<text x="{ax + 22:.0f}" y="{ay - 10:.0f}">Atelier · Heusy</text></g>')
     # Liège et Verviers en repère discret (hors zone colorée)
-    for n, (lo, la) in (('Liège', (5.573, 50.633)), ('Verviers', (5.862, 50.590))):
+    for n, (lo, la) in (('Liège', (5.573, 50.633)), ('Allemagne', (6.27, 50.62))):
         x, y = P((lo, la)); svg.append(f'<g class="lbl lbl-out"><text x="{x:.0f}" y="{y:.0f}" text-anchor="middle">{n}</text></g>')
     svg.append('</svg>')
     open(os.path.join(ROOT, 'src/zone.svg'), 'w').write(''.join(svg))

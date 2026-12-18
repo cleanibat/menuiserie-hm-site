@@ -167,6 +167,7 @@ p{margin:0}
 .zone-note a{color:var(--or-txt)}
 .zone-fig{margin:0;background:var(--white);border-radius:var(--r);padding:14px;border:1px solid var(--line)}
 .zone-map{width:100%;height:auto}
+.zone-map .bg{fill:#f7f4ee}
 .zone-map .c-out path{fill:#efe9df;stroke:#fff;stroke-width:1}
 .zone-map .c-in path{fill:#ffb8a3;stroke:#fff;stroke-width:1}
 .zone-map .c-in path:hover{fill:#ff9b7e}

@@ -38,7 +38,7 @@ Photos d'**illustration** reprises de l'ancien site, sans doute des banques d'im
 À demander à Hugo : cuisines posées, dressings (dont sous pente), bibliothèques, meubles TV, portes, parquets, l'atelier et l'équipe au travail.
 
 ## À valider avec Aymeric ou Hugo
-1. Zone (carte) : 28 communes à moins de ~28 km de Heusy, sans Liège, Verviers ni Dison (exclusions demandées pour les pubs), sans la Communauté germanophone (site en français), sans le nord de Liège. À ajuster avec la liste d'Hugo (`EXCLUES`, `RAYON_KM` dans `tools/carte.py`).
+1. Zone (carte) : 32 communes à moins de ~31 km de l'atelier, sans Liège ville, sans la Communauté germanophone (site en français), sans le nord de Liège. Verviers et Dison restent dans la zone : Heusy fait partie de la commune de Verviers ; les exclusions d'Hugo (Liège centre, Verviers, Dison) ne valent que pour le ciblage des pubs. À ajuster avec Hugo (`EXCLUES`, `RAYON_KM` dans `tools/carte.py`).
 2. Repère de prix dans le formulaire et la FAQ : « un dressing sur mesure fabriqué et posé se situe en général entre 3 000 et 6 000 € » (chiffre affiché par Hugo sur newood.be).
 3. Délai 6 à 10 semaines, acompte 40/30/30, visite gratuite, réponse sous 48 h : repris de l'ancien site.
 4. Avis clients : aucun affiché. Hugo a une fiche TrustUp (filigrane des photos) et une fiche Google : récupérer les vrais avis.
