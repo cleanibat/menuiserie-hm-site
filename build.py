@@ -128,7 +128,7 @@ def crumb_schema(items):
 
 # ------------------------------------------------------------------ en-tête, pied de page
 NAV = [('Mobilier sur mesure', 'mobilier-sur-mesure/'), ('Menuiserie intérieure', 'menuiserie-interieure/'),
-       ('Architectes et pros', 'architectes-professionnels/'), ('Contact', 'contact/')]
+       ('Professionnels', 'professionnels/'), ('Contact', 'contact/')]
 
 def logo(clair=False):
     n = 'logo-hm-clair' if clair else 'logo-hm'
@@ -161,7 +161,7 @@ def footer(lp=False):
         cols = f"""<div class="ftr-col"><h3>Nos savoir-faire</h3>
 <a href="{u('mobilier-sur-mesure/')}">Mobilier sur mesure</a><a href="{u('mobilier-sur-mesure/')}#dressings">Dressings et placards</a>
 <a href="{u('mobilier-sur-mesure/')}#cuisines">Cuisines sur mesure</a><a href="{u('menuiserie-interieure/')}">Portes et parquets</a>
-<a href="{u('menuiserie-interieure/')}#habillages">Habillages bois</a><a href="{u('architectes-professionnels/')}">Architectes et professionnels</a></div>"""
+<a href="{u('menuiserie-interieure/')}#habillages">Habillages bois</a><a href="{u('professionnels/')}">Professionnels et architectes</a></div>"""
     return f"""<footer class="ftr"><div class="wrap">
 <div class="ftr-grid">
 <div class="ftr-brand">{logo(clair=True)}<p>Mobilier et menuiserie intérieure sur mesure, dessinés et fabriqués dans notre atelier de Heusy, posés par notre équipe en province de Liège.</p>
@@ -220,7 +220,7 @@ def zone_section(cls=''):
 <div class="zone-txt">{eyebrow('Zone d’intervention')}<h2>Autour de notre atelier de <strong>Heusy</strong></h2>
 <p>Nous intervenons dans un rayon d’environ 30 km autour de Theux : le pays de Herve, la vallée de l’Ourthe et de l’Amblève, les Hautes Fagnes et les Ardennes liégeoises.</p>
 <ul class="villes">{villes}</ul>
-<p class="zone-note">Projet d’agencement en dehors de cette zone ? <a href="{u('architectes-professionnels/')}">Parlons-en</a>.</p></div>
+<p class="zone-note">Projet d’agencement en dehors de cette zone ? <a href="{u('professionnels/')}">Parlons-en</a>.</p></div>
 <figure class="zone-fig">{ZONE_SVG}<figcaption><span class="lg lg-in"></span>Zone d’intervention <span class="lg lg-at"></span>Atelier</figcaption></figure>
 </div></section>"""
 
@@ -288,7 +288,7 @@ def pro_form():
 <label class="fld"><span>Lieu du projet</span><input name="Commune" required></label></div>
 <label class="fld"><span>Votre projet</span><textarea name="Message" rows="4" required placeholder="Type de bâtiment, postes à chiffrer, planning…"></textarea></label>
 <label class="file">{ico('upload')}<span>Joindre plans ou cahier des charges <em>(PDF ou images)</em></span><input type="file" name="photos[]" accept="image/*,.pdf" multiple></label>
-<input type="hidden" name="Projet" value="Projet professionnel"><input type="hidden" name="Source" value="Architectes et professionnels"><input type="hidden" name="gclid"><input type="hidden" name="utm"><input type="hidden" name="_t">
+<input type="hidden" name="Projet" value="Projet professionnel"><input type="hidden" name="Source" value="Professionnels"><input type="hidden" name="gclid"><input type="hidden" name="utm"><input type="hidden" name="_t">
 <div class="hp" aria-hidden="true"><label>Site web<input name="website" tabindex="-1" autocomplete="off"></label></div>
 <button class="btn btn-block" type="submit">Envoyer ma demande {ico('arrow')}</button></form></div>"""
 
@@ -327,7 +327,7 @@ def build_home():
 <div class="svc">
 <a class="svc-row svc-main" href="{u('mobilier-sur-mesure/')}"><span class="svc-n">01</span><div class="svc-t"><h3>Mobilier sur mesure</h3><p>Dressings, cuisines, bibliothèques, meubles TV et salles de bain, jusqu’au plafond et sans place perdue.</p></div><figure>{img('dressing-chene-face', 'Dressing en chêne sur mesure', sizes='(max-width: 760px) 100vw, 30vw')}</figure>{ico('arrow', 'i svc-go')}</a>
 <a class="svc-row" href="{u('menuiserie-interieure/')}"><span class="svc-n">02</span><div class="svc-t"><h3>Portes, parquets et habillages</h3><p>Portes intérieures standards ou sur mesure, parquets massifs ou contrecollés, habillages muraux et plafonds bois.</p></div><figure>{img('plafond-bois', 'Plafond habillé de bois', sizes='(max-width: 760px) 100vw, 30vw')}</figure>{ico('arrow', 'i svc-go')}</a>
-<a class="svc-row" href="{u('architectes-professionnels/')}"><span class="svc-n">03</span><div class="svc-t"><h3>Architectes et professionnels</h3><p>Agencement complet de maisons haut de gamme, horeca, collectivités : sur plans, avec un devis poste par poste.</p></div><figure>{img('atelier-scie', 'Atelier de Menuiserie HM à Heusy', sizes='(max-width: 760px) 100vw, 30vw')}</figure>{ico('arrow', 'i svc-go')}</a>
+<a class="svc-row" href="{u('professionnels/')}"><span class="svc-n">03</span><div class="svc-t"><h3>Professionnels</h3><p>Architectes, entreprises générales, horeca et collectivités : agencements sur plans, avec un devis poste par poste.</p></div><figure>{img('atelier-scie', 'Atelier de Menuiserie HM à Heusy', sizes='(max-width: 760px) 100vw, 30vw')}</figure>{ico('arrow', 'i svc-go')}</a>
 </div></div></section>
 
 <section class="sec sec-paper"><div class="wrap split">
@@ -346,9 +346,9 @@ def build_home():
 {zone_section()}
 {newood_band()}
 <section class="sec sec-dark"><div class="wrap pro-band">
-<div>{eyebrow('Architectes · Collectivités · Maisons d’exception')}<h2>Un atelier taillé pour les <strong>projets d’envergure</strong></h2>
+<div>{eyebrow('Professionnels')}<h2>Un atelier taillé pour les <strong>projets d’envergure</strong></h2>
 <p>Agencements complets, mobilier pour crèches, écoles et bâtiments publics, réalisations pour architectes et bureaux d’études : nous travaillons sur plans, dans le respect de votre planning.</p></div>
-<a class="btn btn-light" href="{u('architectes-professionnels/')}">Espace professionnels {ico('arrow')}</a></div></section>
+<a class="btn btn-light" href="{u('professionnels/')}">Espace professionnels {ico('arrow')}</a></div></section>
 {quote_section('Accueil')}"""
     page('', 'Menuisier en province de Liège · Mobilier sur mesure · Menuiserie HM',
          'Menuiserie HM : dressings, cuisines, bibliothèques, portes et parquets sur mesure, fabriqués dans notre atelier de Heusy (Theux) et posés en province de Liège. Visite et devis gratuits.',
@@ -418,7 +418,8 @@ def build_interieur():
          schema=[org_schema(), faq_schema(FAQ_INTERIEUR), crumb_schema([('Accueil', ''), ('Menuiserie intérieure', 'menuiserie-interieure/')])])
 
 def build_pro():
-    domaines = [('Maisons haut de gamme', 'Agencement complet : cuisine, dressings, bibliothèques, portes et habillages, dessinés comme un ensemble.'),
+    domaines = [('Architectes et bureaux d’études', 'Nous réalisons vos plans au millimètre : lecture des détails, validation des finitions, pose coordonnée avec les autres corps de métier.'),
+                ('Maisons haut de gamme', 'Agencement complet : cuisine, dressings, bibliothèques, portes et habillages, dessinés comme un ensemble.'),
                 ('Horeca et commerces', 'Comptoirs, banquettes, étagères et habillages qui tiennent le rythme d’un usage intensif.'),
                 ('Collectivités', 'Rangements, casiers, bancs et comptoirs d’accueil pour crèches, écoles et bâtiments publics.'),
                 ('Sous-traitance', 'Menuiserie intérieure et mobilier pour les entreprises générales, sur plans et dans votre planning.')]
@@ -428,23 +429,23 @@ def build_pro():
               ('Pose et réception', 'Coordonnée avec les autres corps de métier.')]
     st = '<ol class="steps">' + ''.join(f'<li class="step"><span class="step-n">{i + 1:02d}</span><h3>{E(t)}</h3><p>{E(p)}</p></li>' for i, (t, p) in enumerate(etapes)) + '</ol>'
     body = f"""<section class="phero phero-pro"><div class="wrap phero-in">
-<div class="phero-txt">{crumbs([('Accueil', ''), ('Architectes et professionnels', 'architectes-professionnels/')])}{eyebrow('Architectes · Bureaux d’études · Collectivités')}
-<h1>Agencement sur mesure pour <strong>vos projets d’envergure</strong></h1>
-<p class="lead">Un atelier et une équipe pour réaliser vos plans au millimètre, en province de Liège et au Grand-Duché de Luxembourg. Un interlocuteur unique et un devis clair poste par poste.</p>
+<div class="phero-txt">{crumbs([('Accueil', ''), ('Professionnels', 'professionnels/')])}{eyebrow('Professionnels')}
+<h1>Agencement sur mesure pour <strong>les professionnels</strong></h1>
+<p class="lead">Architectes, bureaux d’études, entreprises générales, horeca et collectivités : un atelier et une équipe pour réaliser vos plans au millimètre, en province de Liège et au Grand-Duché de Luxembourg. Un interlocuteur unique et un devis clair poste par poste.</p>
 <div class="ctas"><a class="btn" href="#devis">Nous envoyer vos plans {ico('arrow')}</a><a class="btn btn-ghost" href="tel:{PHONE_INTL}">{ico('phone')} {PHONE_DISPLAY}</a></div></div>
 <figure class="phero-ph">{img('atelier-scie', 'Atelier de Menuiserie HM à Heusy', sizes='(max-width: 900px) 100vw, 40vw', eager=True)}</figure>
 </div></section>
-<section class="sec"><div class="wrap">{intro('Nos domaines', 'Des projets <strong>de toutes tailles</strong>')}<ul class="tiles tiles-4">{tiles}</ul></div></section>
+<section class="sec"><div class="wrap">{intro('Nos domaines', 'Des projets <strong>de toutes tailles</strong>')}<ul class="tiles tiles-3">{tiles}</ul></div></section>
 <section class="sec sec-paper"><div class="wrap">{intro('Notre méthode', 'Un déroulé clair, <strong>du plan à la réception</strong>')}{st}</div></section>
 {atelier_band()}
 <section class="sec sec-quote"><div class="wrap quote">
 <div class="quote-txt">{eyebrow('Offre de prix')}<h2>Un projet <strong>professionnel</strong> ?</h2><p>Envoyez-nous vos plans : nous revenons vers vous sous 48 heures ouvrables avec nos questions ou un premier chiffrage.</p>
 <ul class="ticks"><li>{ico('check')}Lecture des plans et des détails</li><li>{ico('check')}Chiffrage poste par poste</li><li>{ico('check')}Fabrication dans notre atelier de Heusy</li></ul></div>
 {pro_form()}</div></section>"""
-    page('architectes-professionnels/', 'Agencement sur mesure pour architectes et collectivités · Menuiserie HM',
+    page('professionnels/', 'Menuiserie et agencement sur mesure pour les professionnels · Menuiserie HM',
          'Agencements intérieurs, mobilier fixe et menuiserie sur plans pour architectes, entreprises générales, horeca et collectivités, en province de Liège et au Luxembourg.',
-         body, current='architectes-professionnels/', preload='atelier-scie',
-         schema=[org_schema(), crumb_schema([('Accueil', ''), ('Architectes et professionnels', 'architectes-professionnels/')])])
+         body, current='professionnels/', preload='atelier-scie',
+         schema=[org_schema(), crumb_schema([('Accueil', ''), ('Professionnels', 'professionnels/')])])
 
 def build_contact():
     body = f"""<section class="phero phero-sm"><div class="wrap">{crumbs([('Accueil', ''), ('Contact', 'contact/')])}{eyebrow('Contact')}
@@ -516,7 +517,7 @@ RewriteRule ^ https://www.menuiserie-hm.be%{REQUEST_URI} [L,R=301]
 RewriteRule ^fr/page/accueil/?$ / [L,R=301]
 RewriteRule ^fr/page/meuble-sur-mesure/?$ /mobilier-sur-mesure/ [L,R=301]
 RewriteRule ^fr/page/menuiserie-interieure/?$ /menuiserie-interieure/ [L,R=301]
-RewriteRule ^fr/page/service/?$ /architectes-professionnels/ [L,R=301]
+RewriteRule ^fr/page/service/?$ /professionnels/ [L,R=301]
 RewriteRule ^fr/page/contact/?$ /contact/ [L,R=301]
 RewriteRule ^fr/page/configurateur-3d-newood/?$ https://newood.be/ [L,R=301]
 <IfModule mod_expires.c>

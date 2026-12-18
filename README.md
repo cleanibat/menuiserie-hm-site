@@ -14,7 +14,7 @@ Site statique (HTML/CSS/JS, sans CMS) généré par `build.py` à partir de `src
 | Accueil | `/` | SEO, mobilier en tête |
 | Mobilier sur mesure | `/mobilier-sur-mesure/` | SEO, service n°1 (dressings, cuisines, bibliothèques, TV, salles de bain) |
 | Menuiserie intérieure | `/menuiserie-interieure/` | SEO : portes, parquets, habillages ; parachèvement en bref (Hugo veut le réduire), extérieur en une ligne |
-| Architectes et professionnels | `/architectes-professionnels/` | Formulaire pro avec plans joints |
+| Professionnels | `/professionnels/` | Architectes nommés en premier, puis entreprises générales, horeca, collectivités ; formulaire pro avec plans joints |
 | Contact | `/contact/` | |
 | 3 landing pages Google Ads | `/devis/meuble-sur-mesure/`, `/devis/dressing-sur-mesure/`, `/devis/menuiserie-interieure/` | Sans menu, formulaire en haut, noindex |
 | Mentions légales, Confidentialité, Merci, 404 | | |
