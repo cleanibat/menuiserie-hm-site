@@ -1,0 +1,50 @@
+# Menuiserie HM : refonte sur menuiserie-hm.be (V1)
+
+Client de Julien Favreau (Système Devis). Gérant : Hugo Michel. Dossier client : `../menuiserie-hm/README.md`.
+Site statique (HTML/CSS/JS, sans CMS) généré par `build.py` à partir de `src/data.py`. Remplace menuiserie-hm.com (CMS Vistalid, impossible d'y ajouter des pages).
+
+- Aperçu (non indexé, envoi du formulaire simulé) : https://cleanibat.github.io/menuiserie-hm-site/
+- Production : `python3 build.py` → `dist/` (`.htaccess` et `contact.php` inclus), envoyé sur l'hébergement OVH par `.github/workflows/deploy-ovh.yml` dès que les secrets FTP existent
+- Aperçu : `python3 build.py --preview` → `docs/` (servi par GitHub Pages)
+- Images : `python3 tools/images.py` (WebP depuis `sources/`) · Carte : `python3 tools/carte.py` (communes belges 2019)
+
+## Arborescence
+| Page | Adresse | Rôle |
+|---|---|---|
+| Accueil | `/` | SEO, mobilier en tête |
+| Mobilier sur mesure | `/mobilier-sur-mesure/` | SEO, service n°1 (dressings, cuisines, bibliothèques, TV, salles de bain) |
+| Menuiserie intérieure | `/menuiserie-interieure/` | SEO : portes, parquets, habillages ; parachèvement en bref (Hugo veut le réduire), extérieur en une ligne |
+| Architectes et professionnels | `/architectes-professionnels/` | Formulaire pro avec plans joints |
+| Contact | `/contact/` | |
+| 3 landing pages Google Ads | `/devis/meuble-sur-mesure/`, `/devis/dressing-sur-mesure/`, `/devis/menuiserie-interieure/` | Sans menu, formulaire en haut, noindex |
+| Mentions légales, Confidentialité, Merci, 404 | | |
+
+Redirections prévues dans `.htaccess` pour les anciennes adresses du .com (`/fr/page/...`), utiles si le .com est un jour pointé ici.
+Jamais d'escaliers (pose seulement sur demande) ni de fenêtres / châssis : demandé par Hugo à l'appel du 17/12.
+
+## Conversion et suivi
+- Formulaire en 4 étapes (`id="devis-form"`) : projet → **budget par tranches** (moins de 1 000 €, 1 000-5 000, 5 000-10 000, plus de 10 000, validées à l'appel) → commune, délai, photos → nom, téléphone, e-mail facultatif, case « recontact par WhatsApp ».
+- Moins de 1 000 € : le formulaire s'arrête et renvoie vers Newood (newood.be), comme convenu à l'appel.
+- `contact.php` : CSV hors du dossier public (`leads_menuiserie_hm.csv`), e-mail à hugo@menuiserie-hm.be avec photos jointes, copie cachée à Aymeric, sujet « Projet - Budget - Nom (Commune) », redirection `/merci/`. `?test=1` = envoi à Aymeric seulement. `$WEBHOOK` = scénario Make vers le CRM Google Sheet (à créer).
+- `gclid` / `utm_*` gardés 90 jours et joints à la demande. Barre mobile fixe Appeler / WhatsApp / Devis.
+- GTM : renseigner `GTM_ID` dans `src/data.py`, puis conteneur (déclencheurs natifs formulaire + clic `tel:`) avec le skill landing-page-client. Ajouter le bandeau cookies (Consent Mode v2) en même temps.
+
+## Photos : à remplacer dès réception du Drive d'Hugo
+Vraies photos utilisées (ancien site et newood.be) : dressing en chêne (3 vues, basse définition, filigrane TrustUp retiré par recadrage), plafond habillé de bois (haut de la photo seulement : le bas montre la salle en travaux), atelier de Heusy (photo + vidéo de 12 s de newood.be).
+Photos d'**illustration** reprises de l'ancien site, sans doute des banques d'images, à remplacer en priorité :
+- `illus-cuisine` (page mobilier, bloc cuisines)
+- `illus-portes` et `illus-parquet` (page menuiserie intérieure)
+Écartées : escaliers, fenêtre PVC, carport, piscine, terrasse, pergola, table, ciseau à bois (banques d'images ou hors des services à pousser).
+À demander à Hugo : cuisines posées, dressings (dont sous pente), bibliothèques, meubles TV, portes, parquets, l'atelier et l'équipe au travail.
+
+## À valider avec Aymeric ou Hugo
+1. Zone (carte) : 28 communes à moins de ~28 km de Heusy, sans Liège, Verviers ni Dison (exclusions demandées pour les pubs), sans la Communauté germanophone (site en français), sans le nord de Liège. À ajuster avec la liste d'Hugo (`EXCLUES`, `RAYON_KM` dans `tools/carte.py`).
+2. Repère de prix dans le formulaire et la FAQ : « un dressing sur mesure fabriqué et posé se situe en général entre 3 000 et 6 000 € » (chiffre affiché par Hugo sur newood.be).
+3. Délai 6 à 10 semaines, acompte 40/30/30, visite gratuite, réponse sous 48 h : repris de l'ancien site.
+4. Avis clients : aucun affiché. Hugo a une fiche TrustUp (filigrane des photos) et une fiche Google : récupérer les vrais avis.
+5. Adresse e-mail de réception (`$DEST` dans `src/contact.php`) : hugo@ ou info@ ?
+
+## Mise en ligne
+1. Accès FTP de l'hébergement web OVH de menuiserie-hm.be (l'hébergement existe : page OVH « Site en construction » sur 51.91.236.255). Aymeric est contact technique du **domaine** depuis le 18/12, pas encore de l'hébergement : demander à Hugo d'ajouter on67469-ovh aussi sur l'hébergement, ou les identifiants FTP.
+2. Créer les secrets FTP du dépôt → chaque push sur `main` met le site en ligne.
+3. Tester `contact.php?test=1`, la réception dans Gmail, puis Search Console + sitemap.

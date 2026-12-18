@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+"""Prépare les images du site depuis sources/ : WebP 480/960/1600 (sans agrandir), logos, favicon, image de partage.
+
+Photos réelles de Menuiserie HM (ancien site menuiserie-hm.com et newood.be) :
+  dressing-chene-*   dressing en chêne posé (photo TrustUp, filigrane retiré par recadrage)
+  plafond-bois       habillage bois d'un plafond (haut de la photo, le bas montre la salle en travaux)
+  atelier-scie       atelier de Heusy (image de la vidéo newood.be)
+Photos d'illustration de l'ancien site, probablement de banques d'images, à remplacer par celles d'Hugo :
+  illus-cuisine, illus-portes, illus-parquet
+"""
+import os, json
+from PIL import Image
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.join(ROOT, 'sources')
+OUT = os.path.join(ROOT, 'assets/img')
+os.makedirs(OUT, exist_ok=True)
+
+# nom : (fichier source, recadrage (gauche, haut, droite, bas) en fraction ou None)
+PHOTOS = {
+    'dressing-chene-face': ('dressing-chene-face.webp', (0, 0, 1, 0.93)),
+    'dressing-chene-haut': ('dressing-chene-haut.webp', None),
+    'dressing-chene-porte': ('dressing-chene-duo.webp', (0.5, 0, 1, 1)),
+    'plafond-bois': ('habillage-salle-4.webp', (0, 0, 1, 0.56)),
+    'atelier-scie': ('atelier-scie.jpg', (0, 0.12, 1, 0.92)),
+    'illus-cuisine': ('illus-cuisine.webp', None),
+    'illus-portes': ('illus-portes.webp', None),
+    'illus-parquet': ('illus-parquet.webp', None),
+}
+WIDTHS = (480, 960, 1600)
+
+def crop(im, box):
+    if not box: return im
+    w, h = im.size
+    l, t, r, b = box
+    return im.crop((round(l * w), round(t * h), round(r * w), round(b * h)))
+
+def main():
+    sizes = {}
+    for name, (f, box) in PHOTOS.items():
+        im = crop(Image.open(os.path.join(SRC, f)).convert('RGB'), box)
+        w, h = im.size
+        sizes[name] = [w, h]
+        made = [tw for tw in WIDTHS if tw < w] + ([w] if w <= WIDTHS[-1] else [])
+        for tw in made:
+            out = im if tw == w else im.resize((tw, round(h * tw / w)), Image.LANCZOS)
+            out.save(os.path.join(OUT, f'{name}-{tw}.webp'), 'WEBP', quality=82, method=6)
+        sizes[name].append(made)
+        print(name, (w, h), made)
+    json.dump(sizes, open(os.path.join(OUT, 'sizes.json'), 'w'))
+
+    # Logos : original (fond clair) et version claire pour fonds sombres, recadrés au plus juste
+    logo = Image.open(os.path.join(SRC, 'logo-hm.webp')).convert('RGBA')
+    px = logo.load(); W, H = logo.size
+    dark = Image.new('RGBA', logo.size, (0, 0, 0, 0)); dp = dark.load()
+    light = Image.new('RGBA', logo.size, (0, 0, 0, 0)); lp = light.load()
+    for y in range(H):
+        for x in range(W):
+            r, g, b, a = px[x, y]
+            lum = (r * 299 + g * 587 + b * 114) / 1000
+            orange = r > 150 and g < 150 and b < 110 and r - b > 90
+            if orange:
+                dp[x, y] = (r, g, b, 255); lp[x, y] = (r, g, b, 255)
+            elif lum < 200:
+                alpha = int(min(255, (200 - lum) * 255 / 170))
+                dp[x, y] = (24, 22, 20, alpha); lp[x, y] = (246, 242, 236, alpha)
+    bbox = dark.getbbox()
+    for im, n in ((dark, 'logo-hm'), (light, 'logo-hm-clair')):
+        c = im.crop(bbox); c.thumbnail((520, 520), Image.LANCZOS); c.save(os.path.join(OUT, f'{n}.png'), optimize=True)
+        print(n, c.size)
+    # Favicon et icônes : le monogramme sur fond clair
+    mono = dark.crop(bbox)
+    for s in (180, 192, 512):
+        bg = Image.new('RGBA', (s, s), (246, 242, 236, 255))
+        m = mono.copy(); m.thumbnail((int(s * 0.78), int(s * 0.78)), Image.LANCZOS)
+        bg.alpha_composite(m, ((s - m.width) // 2, (s - m.height) // 2))
+        bg.convert('RGB').save(os.path.join(OUT, f'icon-{s}.png'))
+    bg = Image.new('RGBA', (48, 48), (246, 242, 236, 255)); m = mono.copy(); m.thumbnail((42, 42), Image.LANCZOS)
+    bg.alpha_composite(m, ((48 - m.width) // 2, (48 - m.height) // 2))
+    bg.convert('RGB').save(os.path.join(ROOT, 'favicon.ico'), sizes=[(48, 48)])
+
+    # Image de partage 1200x630 : photo du dressing + logo clair sur bandeau sombre
+    og = Image.new('RGB', (1200, 630), (28, 26, 24))
+    ph = crop(Image.open(os.path.join(SRC, 'dressing-chene-haut.webp')).convert('RGB'), (0, 0.18, 1, 0.82))
+    ph = ph.resize((700, round(ph.height * 700 / ph.width)), Image.LANCZOS)
+    og.paste(ph.crop((0, (ph.height - 630) // 2, 700, (ph.height - 630) // 2 + 630)), (500, 0))
+    lg = light.crop(bbox); lg.thumbnail((340, 340), Image.LANCZOS)
+    og.paste(lg, (80, (630 - lg.height) // 2), lg)
+    og.save(os.path.join(OUT, 'og-menuiserie-hm.jpg'), quality=84)
+
+    # Vidéo de l'atelier : copiée telle quelle (12 s, 720x1280, sans son) + image d'attente
+    import shutil
+    os.makedirs(os.path.join(ROOT, 'assets/video'), exist_ok=True)
+    shutil.copy(os.path.join(SRC, 'atelier-scie.mp4'), os.path.join(ROOT, 'assets/video/atelier.mp4'))
+    Image.open(os.path.join(SRC, 'atelier-scie.jpg')).convert('RGB').save(os.path.join(ROOT, 'assets/video/atelier.webp'), 'WEBP', quality=78)
+
+if __name__ == '__main__':
+    main()

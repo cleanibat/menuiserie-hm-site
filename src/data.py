@@ -1,0 +1,117 @@
+# -*- coding: utf-8 -*-
+"""Contenu du site Menuiserie HM (menuiserie-hm.be).
+
+Sources : ancien site menuiserie-hm.com (textes d'Hugo), appel de lancement du 17/12/2026, newood.be.
+Règles d'Hugo : pousser le mobilier sur mesure ; ne jamais parler d'escaliers (pose seulement sur demande)
+ni de fenêtres, châssis ou portes extérieures ; viser le haut de gamme, les petits budgets vont vers Newood.
+"""
+
+BRAND = 'Menuiserie HM'
+DOMAIN = 'https://www.menuiserie-hm.be'
+PHONE_DISPLAY = '+32 492 06 08 10'
+PHONE_INTL = '+32492060810'
+WHATSAPP = 'https://wa.me/32492060810'
+EMAIL = 'info@menuiserie-hm.be'
+ADDRESS = ('47 Drève de Maison Bois', '4910', 'Theux')
+TVA = 'BE 0795.413.559'
+HOURS = 'du lundi au vendredi, de 7 h 30 à 17 h 30'
+NEWOOD = 'https://newood.be/'
+FACEBOOK = 'https://www.facebook.com/menuiseriehugomichel/'
+INSTAGRAM = 'https://www.instagram.com/menuiseriehm/'
+GTM_ID = ''   # ex. 'GTM-XXXXXXX' : vide = GTM désactivé
+
+ZONE_VILLES = ['Theux', 'Spa', 'Stavelot', 'Malmedy', 'Trois-Ponts', 'Aywaille', 'Jalhay', 'Pepinster',
+               'Sprimont', 'Esneux', 'Stoumont', 'Herve', 'Chaudfontaine', 'Waimes']
+
+# Réassurance : uniquement des faits tirés du site d'Hugo
+REASSURANCE = [
+    ('Fabriqué dans notre atelier', 'Dessiné et fabriqué par nos menuisiers, à Heusy.'),
+    ('Visite et métré gratuits', 'Nous venons mesurer chez vous, sans engagement.'),
+    ('Réponse sous 48 h', 'Chaque demande reçoit une réponse sous 48 heures ouvrables.'),
+    ('Délai annoncé', '6 à 10 semaines en moyenne pour un meuble sur mesure.'),
+]
+
+ETAPES = [
+    ('Votre demande', 'Par le formulaire, au téléphone ou avec des photos sur WhatsApp.', None),
+    ('Visite et métré', 'Nous venons mesurer, conseiller et comprendre l’usage. Gratuit.', None),
+    ('Devis détaillé', 'Chaque poste est chiffré clairement.', 'Acompte de 40 % à la signature'),
+    ('Fabrication', 'Dans notre atelier de Heusy, en 6 à 10 semaines en moyenne.', '30 % au lancement'),
+    ('Pose et réception', 'Notre équipe pose, nettoie et vérifie avec vous.', 'Solde de 30 % à la réception'),
+]
+
+MATERIAUX = [
+    ('Bois massif', 'Chêne, hêtre ou noyer, pour les pièces qui se touchent et qui durent.', 'massif'),
+    ('Plaqué bois', 'Le veinage du vrai bois sur un panneau stable, pour les grandes façades.', 'plaque'),
+    ('Mélaminé', 'Robuste et facile à entretenir, pour les intérieurs de dressings et de placards.', 'melamine'),
+    ('Laqué', 'Une couleur unie et mate ou satinée, assortie à vos murs.', 'laque'),
+]
+
+# Projets proposés dans le formulaire (étape 1)
+PROJETS = ['Dressing ou placard', 'Cuisine', 'Bibliothèque ou meuble TV', 'Salle de bain', 'Agencement complet',
+           'Portes ou parquet', 'Autre projet']
+
+# Tranches de budget validées à l'appel du 17/12/2026 (moins de 1 000 € : orienté vers Newood)
+BUDGETS = [('Moins de 1 000 €', 'petit'), ('1 000 à 5 000 €', ''), ('5 000 à 10 000 €', ''), ('Plus de 10 000 €', '')]
+DELAIS = ['Dans les 3 mois', 'Dans 3 à 6 mois', 'Plus tard, je me renseigne']
+
+MOBILIER = [
+    ('Dressings et placards', 'Jusqu’au plafond, même sous une pente de toit.', 'dressing'),
+    ('Cuisines', 'Dessinées, fabriquées et posées par la même équipe.', 'cuisine'),
+    ('Bibliothèques murales', 'Du sol au plafond, avec des étagères qui ne plient pas.', 'biblio'),
+    ('Meubles TV', 'Câbles cachés, rangements fermés, niches ouvertes.', 'tv'),
+    ('Salles de bain', 'Meubles adaptés à l’humidité et à vos sanitaires.', 'sdb'),
+    ('Meubles d’entrée', 'Vestiaire, banc et rangement à chaussures.', 'entree'),
+    ('Sous pente et sous escalier', 'Chaque centimètre utilisé, là où un meuble standard ne rentre pas.', 'pente'),
+    ('Bureaux, têtes de lit, banquettes', 'Le mobilier intégré qui finit une pièce.', 'bureau'),
+]
+
+FAQ_MOBILIER = [
+    ('Combien de temps faut-il pour un meuble sur mesure ?',
+     'En moyenne 6 à 10 semaines entre la signature du devis et la pose, selon la taille du projet. Nous annonçons le délai dès la signature.'),
+    ('Pourquoi le sur mesure plutôt qu’un meuble standard ?',
+     'Il utilise tout l’espace et rattrape les murs et les sols rarement d’équerre des maisons de la région. Le meuble est fait pour durer.'),
+    ('La visite à domicile est-elle payante ?', 'Non. La visite, le métré et le devis sont gratuits et sans engagement.'),
+    ('Quels matériaux utilisez-vous ?',
+     'Bois massif, panneaux plaqués bois, mélaminés ou laqués. Nous vous conseillons selon l’usage, l’humidité de la pièce et votre budget.'),
+    ('Combien coûte un meuble sur mesure ?',
+     'Le prix dépend des dimensions, des matériaux et des finitions. À titre de repère, un dressing sur mesure fabriqué et posé se situe en général entre 3 000 et 6 000 €. Le devis détaille chaque poste.'),
+    ('Comment se passe le paiement ?',
+     'Un acompte de 40 % à la signature, 30 % au lancement de la fabrication et le solde de 30 % à la réception des travaux.'),
+]
+
+FAQ_INTERIEUR = [
+    ('Posez-vous des portes de toutes dimensions ?',
+     'Oui. Quand l’ouverture n’a pas une taille courante, ce qui arrive souvent dans les maisons anciennes, nous fabriquons la porte sur mesure dans notre atelier.'),
+    ('Quels parquets posez-vous ?', 'Des parquets massifs, contrecollés ou flottants, avec les plinthes et les finitions assorties.'),
+    ('Pouvez-vous coordonner plusieurs travaux ?',
+     'Oui. Une seule équipe pour le mobilier, les portes, les sols et les finitions : moins d’intervenants et des raccords propres.'),
+    ('La visite est-elle gratuite ?', 'Oui. La visite, le métré et le devis sont gratuits et sans engagement.'),
+]
+
+# Landing pages Google Ads (/devis/<slug>/) : sans menu, formulaire dans le haut de page, noindex
+LPS = [
+    {
+        'slug': 'devis/meuble-sur-mesure/', 'source': 'LP Meuble sur mesure', 'preset': '',
+        'title': 'Meuble sur mesure en province de Liège · Devis gratuit · Menuiserie HM',
+        'desc': 'Dressings, cuisines, bibliothèques et meubles TV fabriqués dans notre atelier de Heusy et posés chez vous. Visite et devis gratuits.',
+        'h1': 'Votre meuble sur mesure, <strong>fabriqué dans notre atelier</strong> et posé chez vous',
+        'lead': 'Dressings, cuisines, bibliothèques et meubles TV dessinés pour votre pièce, de Theux à Spa, Stavelot et Malmedy. Visite et devis gratuits.',
+        'photo': 'dressing-chene-haut',
+    },
+    {
+        'slug': 'devis/dressing-sur-mesure/', 'source': 'LP Dressing sur mesure', 'preset': 'Dressing ou placard',
+        'title': 'Dressing sur mesure en province de Liège · Devis gratuit · Menuiserie HM',
+        'desc': 'Dressings et placards sur mesure jusqu’au plafond, même sous une pente de toit. Fabriqués à Heusy, posés par notre équipe. Visite gratuite.',
+        'h1': 'Un dressing sur mesure <strong>du sol au plafond</strong>, même sous une pente',
+        'lead': 'Penderies, tiroirs et étagères pensés pour ce que vous rangez. Fabriqué dans notre atelier de Heusy et posé par notre équipe.',
+        'photo': 'dressing-chene-face',
+    },
+    {
+        'slug': 'devis/menuiserie-interieure/', 'source': 'LP Menuiserie intérieure', 'preset': 'Portes ou parquet',
+        'title': 'Menuisier intérieur en province de Liège · Portes, parquets · Menuiserie HM',
+        'desc': 'Portes intérieures sur mesure, parquets et habillages bois posés par notre équipe autour de Theux, Spa et Stavelot. Visite et devis gratuits.',
+        'h1': 'Portes, parquets et habillages bois, <strong>posés par la même équipe</strong>',
+        'lead': 'Portes intérieures standards ou fabriquées sur mesure, parquets massifs ou contrecollés, habillages muraux. Visite et devis gratuits.',
+        'photo': 'plafond-bois',
+    },
+]
