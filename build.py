@@ -22,7 +22,7 @@ ZONE_SVG = open(os.path.join(ROOT, 'src/zone.svg')).read()
 E = html.escape
 SITEMAP = []
 # Point de cadrage (object-position) par photo
-FOCUS = {'menuisier': (62, 45), 'dressing-chene-haut': (40, 55), 'dressing-chene-face': (45, 50), 'plafond-bois': (50, 40),
+FOCUS = {'accueil-cuisine': (50, 58), 'dressing-chene-haut': (40, 55), 'dressing-chene-face': (45, 50), 'plafond-bois': (50, 40),
          'atelier-scie': (50, 60), 'biblio-fenetre': (45, 55), 'biblio-fenetre-haut': (50, 60), 'armoire-bois': (50, 62),
          'cuisine-ilot': (50, 75), 'cuisine-blanche': (50, 62), 'sous-escalier': (40, 55), 'banc-apres': (50, 60), 'banc-avant': (50, 60),
          'couloir-portes': (50, 60), 'sejour-parquet': (50, 68), 'salon-parquet': (50, 65), 'bureau-clair': (55, 55), 'bureau-orange': (55, 60),
@@ -174,7 +174,7 @@ def write(path, content, sitemap=True):
 
 # ------------------------------------------------------------------ blocs
 ALTS = {
-    'menuisier': 'Menuisier de Menuiserie HM ponçant une table en chêne dans l’atelier',
+    'accueil-cuisine': 'Cuisine sur mesure à façades bois contre un mur en pierre, réalisée par Menuiserie HM',
     'biblio-portes-fermees': 'Bibliothèque murale sur mesure, toutes portes fermées', 'biblio-portes-ouvertes': 'La même bibliothèque, portes et tiroirs ouverts',
     'bureau-face': 'Colonne de rangement, tiroirs et lavabo dans un cabinet', 'cadre-cuisine': 'Cadre vitré en bois entre une cuisine et une entrée',
     'biblio-large': 'Bibliothèque murale sur mesure, blanche et bois, construite autour d’une fenêtre',
@@ -326,13 +326,13 @@ def build_home():
     cartes = ''.join(f'<a href="{u(h)}"><figure>{im(n, "(max-width: 900px) 50vw, 30vw")}</figure><h3>{E(t)}</h3><p>{E(d)}</p></a>' for t, d, n, h in CARTES)
     body = f"""<section class="acc"><div class="acc-t"><h1>Votre menuisier à Heusy, Theux et Spa</h1><p>Cuisines, dressings, bibliothèques, portes et parquets sur mesure. Nous prenons les mesures chez vous, fabriquons dans notre atelier et venons poser.</p>
 <div class="duo-b"><a class="btn btn-w" href="#devis">Demander un devis gratuit</a><a class="btn btn-l" href="tel:{PHONE_INTL}">{PHONE_DISPLAY}</a></div>{note()}</div>
-<figure class="acc-v">{im('menuisier', '(max-width: 900px) 100vw, 54vw', eager=True)}</figure></section>
+<figure class="acc-v">{im('accueil-cuisine', '(max-width: 900px) 100vw, 54vw', eager=True)}</figure></section>
 {faits()}
 <section class="sec serv"><h2>Ce que nous faisons chez vous</h2><div class="cartes">{cartes}</div></section>
-{avis()}{bande(BANDE)}{atelier()}{compare()}{steps(h='Comment ça se passe')}{zone()}{faq(FAQ_MOBILIER[:1] + FAQ_MOBILIER[2:3] + FAQ_MOBILIER[4:], 'Les questions qu’on nous pose')}{deux()}{quote('Accueil')}"""
+{avis()}{bande(BANDE[1:] + BANDE[:1])}{atelier()}{compare()}{steps(h='Comment ça se passe')}{zone()}{faq(FAQ_MOBILIER[:1] + FAQ_MOBILIER[2:3] + FAQ_MOBILIER[4:], 'Les questions qu’on nous pose')}{deux()}{quote('Accueil')}"""
     page('', 'Menuisier en province de Liège · Mobilier sur mesure · Menuiserie HM',
          'Menuiserie HM : dressings, cuisines, bibliothèques, portes et parquets sur mesure, fabriqués dans notre atelier de Heusy (Theux) et posés en province de Liège. Visite et devis gratuits.',
-         body, home=True, schema=[org_schema()], preload='menuisier')
+         body, home=True, schema=[org_schema()], preload='accueil-cuisine')
 
 def build_mobilier():
     C = [('Accueil', ''), ('Mobilier sur mesure', 'mobilier-sur-mesure/')]

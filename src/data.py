@@ -129,7 +129,7 @@ AVIS = [
 ]
 # Cartes « Ce que nous faisons » de l'accueil : titre, phrase, photo, lien
 CARTES = [
-    ('Cuisines', 'Dessinées pour votre pièce, des meubles au plan de travail.', 'cuisine-pierre', 'mobilier-sur-mesure/#cuisines'),
+    ('Cuisines', 'Dessinées pour votre pièce, des meubles au plan de travail.', 'cuisine-blanche', 'mobilier-sur-mesure/#cuisines'),
     ('Dressings et placards', 'Jusqu’au plafond, même sous une pente de toit.', 'armoire-bois', 'mobilier-sur-mesure/#dressings'),
     ('Bibliothèques et meubles TV', 'Du sol au plafond, autour d’une fenêtre ou d’une télé.', 'biblio-fenetre-haut', 'mobilier-sur-mesure/#meubles'),
     ('Portes et parquets', 'Portes intérieures, parquets, plinthes et finitions.', 'couloir-portes', 'menuiserie-interieure/'),
