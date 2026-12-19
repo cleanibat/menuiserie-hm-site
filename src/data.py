@@ -8,7 +8,7 @@ ni de fenêtres, châssis ou portes extérieures ; viser le haut de gamme, les p
 
 BRAND = 'Menuiserie HM'
 DOMAIN = 'https://www.menuiserie-hm.be'
-PHONE_DISPLAY = '+32 492 06 08 10'
+PHONE_DISPLAY = '0492 06 08 10'
 PHONE_INTL = '+32492060810'
 WHATSAPP = 'https://wa.me/32492060810'
 EMAIL = 'info@menuiserie-hm.be'
@@ -95,7 +95,7 @@ LPS = [
         'title': 'Meuble sur mesure en province de Liège · Devis gratuit · Menuiserie HM',
         'desc': 'Dressings, cuisines, bibliothèques et meubles TV fabriqués dans notre atelier de Heusy et posés chez vous. Visite et devis gratuits.',
         'h1': 'Votre meuble sur mesure, <strong>fabriqué dans notre atelier</strong> et posé chez vous',
-        'lead': 'Dressings, cuisines, bibliothèques et meubles TV dessinés pour votre pièce, de Theux à Spa, Stavelot et Malmedy. Visite et devis gratuits.',
+        'lead': 'Dressings, cuisines, bibliothèques et meubles TV dessinés pour votre pièce, autour de Theux, Spa, Stavelot et Malmedy.',
         'photo': 'cuisine-pierre',
         'bande': ['cuisine-pierre', 'table-chene', 'bureau-orange', 'sous-escalier', 'dressing-chene-haut', 'cuisine-blanche', 'bureau-clair'],
     },
@@ -117,4 +117,22 @@ LPS = [
         'photo': 'sejour-parquet',
         'bande': ['couloir-portes', 'sous-escalier', 'table-chene', 'cuisine-blanche'],
     },
+]
+
+# Fiche Google « Menuiserie HM » relevée le 19/12/2026 : 5,0/5, 8 avis. Textes repris tels quels, coupes signalées par […].
+GOOGLE_NOTE, GOOGLE_NB = '5,0', 8
+GOOGLE_URL = 'https://www.google.com/maps/search/?api=1&query=Menuiserie+HM+Heusy'
+AVIS = [
+    ('Mathilde Sikora', 'Parquet et portes', 'Travail sérieux et impeccable ! Il est intervenu entre autre pour la pose de parquet et l’installation de portes. Le résultat est vraiment parfait. […] Il a travaillé avec soin et rapidité.'),
+    ('Marie-Pierre Crahay', 'Cuisine', 'Installation de volets de cuisine sur mesure : de bons conseils pour le choix, travail propre et finition top.'),
+    ('waltermoulart', 'Porte coulissante', 'J’ai fait appel à Hugo pour un souci avec une porte coulissante. […] Travail très propre, rapide et soigné. Je sais désormais qui rappeler si j’ai d’autres soucis du même type.'),
+]
+# Cartes « Ce que nous faisons » de l'accueil : titre, phrase, photo, lien
+CARTES = [
+    ('Cuisines', 'Dessinées pour votre pièce, des meubles au plan de travail.', 'cuisine-pierre', 'mobilier-sur-mesure/#cuisines'),
+    ('Dressings et placards', 'Jusqu’au plafond, même sous une pente de toit.', 'armoire-bois', 'mobilier-sur-mesure/#dressings'),
+    ('Bibliothèques et meubles TV', 'Du sol au plafond, autour d’une fenêtre ou d’une télé.', 'biblio-fenetre-haut', 'mobilier-sur-mesure/#meubles'),
+    ('Portes et parquets', 'Portes intérieures, parquets, plinthes et finitions.', 'couloir-portes', 'menuiserie-interieure/'),
+    ('Rangements sous escalier', 'Placards, bancs et tiroirs là où rien ne rentre.', 'sous-escalier', 'mobilier-sur-mesure/#meubles'),
+    ('Bureaux et commerces', 'Postes de travail, comptoirs et rangements.', 'bureau-orange', 'professionnels/'),
 ]

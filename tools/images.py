@@ -26,6 +26,7 @@ PHOTOS = {
     'biblio-montage': ('biblio-montage.jpg', (0, 0.12, 1, 0.87)),
     'biblio-portes-fermees': ('biblio-portes-fermees.jpg', None),
     'biblio-portes-ouvertes': ('biblio-portes-ouvertes.jpg', None),
+    'menuisier': ('menuisier.jpg', None),
     'cmp-avant': ('cmp-avant.jpg', None),
     'cmp-apres': ('cmp-apres.jpg', None),
     'biblio-fenetre': ('biblio-fenetre.jpg', None),

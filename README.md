@@ -26,9 +26,9 @@ Jamais d'escaliers (pose seulement sur demande) ni de fenêtres / châssis : dem
 ## Design (4e version, 19/12/2026)
 Aymeric a rejeté le fond noir, le fond crème à petits titres, puis la version blanche à photo rognée (« horrible »). Version actuelle faite avec Taste Skill 2.6 (github.com/Leonxlnx/taste-skill, licence MIT, installé sous `~/.claude/skills/design-taste-frontend`).
 - Couleur : l'orange du logo, en grands aplats. C'est presque celui du mur peint du bureau photographié chez un client.
-- Accueil : panneau orange entre deux photos pleine hauteur, qui s'écartent comme deux portes au chargement.
-- « Ouvrez les portes » : même bibliothèque photographiée fermée puis ouverte, calée au pixel (`tools/recaler.py`).
-- Liste des meubles en très grand, la photo change au survol. Bande de réalisations à hauteurs variées, posées sur la même ligne.
+- Retour du 19/12 : « du mieux mais pas assez adapté à une boîte locale ». L'accueil est donc celui d'un artisan du coin : vidéo du menuisier en t-shirt HM dans l'atelier, H1 avec les communes, téléphone au format belge partout, note et avis Google, cartes de services, communes en liste, coordonnées et horaires à côté du formulaire.
+- Avis : fiche Google « Menuiserie HM », 5,0/5, 8 avis (relevé du 19/12/2026, `AVIS` dans `src/data.py`). À mettre à jour quand de nouveaux avis arrivent.
+- « Ouvrez les portes » (bibliothèque fermée puis ouverte, calée par `tools/recaler.py`) est sur Mobilier, Réalisations et les pages Ads.
 - Règles : photos entières (jamais un bandeau rogné sous le titre), tailles variées, pas de petits titres au-dessus des titres, pas d'icônes décoratives, pas de numéros. Police Familjen Grotesk (OFL).
 
 ## Conversion et suivi
@@ -49,7 +49,7 @@ Depuis le 19/12/2026, toutes les photos sont de vraies réalisations (Drive d'Hu
 1. Zone (carte) : 32 communes à moins de ~31 km de l'atelier, sans Liège ville, sans la Communauté germanophone (site en français), sans le nord de Liège. Verviers et Dison restent dans la zone : Heusy fait partie de la commune de Verviers ; les exclusions d'Hugo (Liège centre, Verviers, Dison) ne valent que pour le ciblage des pubs. À ajuster avec Hugo (`EXCLUES`, `RAYON_KM` dans `tools/carte.py`).
 2. Repère de prix dans le formulaire et la FAQ : « un dressing sur mesure fabriqué et posé se situe en général entre 3 000 et 6 000 € » (chiffre affiché par Hugo sur newood.be).
 3. Délai 6 à 10 semaines, acompte 40/30/30, visite gratuite, réponse sous 48 h : repris de l'ancien site.
-4. Avis clients : aucun affiché. Hugo a une fiche TrustUp (filigrane des photos) et une fiche Google : récupérer les vrais avis.
+4. Avis Google affichés : prévenir Hugo. La fiche Google indique 4800 Heusy, le site 4910 Theux : même adresse, code postal à harmoniser.
 5. Adresse e-mail de réception (`$DEST` dans `src/contact.php`) : hugo@ ou info@ ?
 
 ## Mise en ligne

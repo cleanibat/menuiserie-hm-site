@@ -31,24 +31,11 @@
     r.addEventListener('input', function () { c.style.setProperty('--x', r.value + '%'); });
   });
 
-  // Accueil : l'en-tête apparaît après le premier écran
-  var hero = d.querySelector('.hero');
-  if (hero && 'IntersectionObserver' in window) new IntersectionObserver(function (e) { d.body.classList.toggle('vu', !e[0].isIntersecting); }, { rootMargin: '-90px 0px 0px' }).observe(hero);
-
   // Bibliothèque : ouvrir et refermer les portes
   d.querySelectorAll('[data-open]').forEach(function (s) {
     var b = s.querySelector('button');
     function go() { var on = s.classList.toggle('on'); b.setAttribute('aria-pressed', on); b.textContent = on ? b.dataset.on : b.dataset.off; }
     b.addEventListener('click', go); s.querySelector('.open-ph').addEventListener('click', go);
-  });
-
-  // Liste des meubles : la photo suit le nom survolé ou sélectionné au clavier
-  d.querySelectorAll('[data-noms]').forEach(function (s) {
-    var A = s.querySelectorAll('li a'), P = s.querySelectorAll('.noms-ph figure');
-    A.forEach(function (a, i) {
-      function on() { A.forEach(function (x, k) { x.classList.toggle('on', k === i); P[k].classList.toggle('on', k === i); }); }
-      a.addEventListener('mouseenter', on); a.addEventListener('focus', on);
-    });
   });
 
   // Bande de réalisations
@@ -73,7 +60,7 @@
   if (form.elements._t) form.elements._t.value = String(now);
 
   // Erreur renvoyée par contact.php
-  var codes = { formulaire: 'Merci d’indiquer votre nom et un numéro de téléphone valide.', taille: 'Les fichiers sont trop lourds (15 Mo au total au maximum).', envoi: 'L’envoi n’a pas abouti. Appelez-nous au +32 492 06 08 10 ou réessayez.' };
+  var codes = { formulaire: 'Merci d’indiquer votre nom et un numéro de téléphone valide.', taille: 'Les fichiers sont trop lourds (15 Mo au total au maximum).', envoi: 'L’envoi n’a pas abouti. Appelez-nous au 0492 06 08 10 ou réessayez.' };
   if (err && q.get('erreur')) { err.textContent = codes[q.get('erreur')] || codes.envoi; err.hidden = false; }
 
   function bad(el, on) { (el.classList.contains('chip') ? el.closest('.chips') : el).classList.toggle('bad', on); }

@@ -33,6 +33,7 @@ def absu(p=''): return DOMAIN + '/' + p.lstrip('/')
 
 # ------------------------------------------------------------------ icônes (traits simples, 24 px)
 ICONS = {
+    'star': '<path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.3l-5.7 3.1 1.2-6.4L2.8 9.500l6.4-.8z" fill="currentColor" stroke="none"/>',
     'phone': '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
     'wa': '<path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 7.8 19.6z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.6-2-1-1 .8a4 4 0 0 1-2.2-2.2l.8-1-1-2z"/>',
     'arrow': '<path d="M5 12h14M13 6l6 6-6 6"/>',
@@ -139,10 +140,11 @@ def logo(blanc=False):
 
 def header(current='', lp=False):
     tel = f'<a class="hdr-tel" href="tel:{PHONE_INTL}" aria-label="Appeler le {PHONE_DISPLAY}">{ico("phone")}<span>{PHONE_DISPLAY}</span></a>'
+    loc = f'<div class="loc"><span>Menuisier à Heusy et Theux</span><span class="loc-h">Du lundi au vendredi, 7 h 30 à 17 h 30</span><a href="{GOOGLE_URL}" rel="noopener">{ico("star")}<b>{GOOGLE_NOTE}</b> sur Google ({GOOGLE_NB} avis)</a></div>'
     if lp:
-        return f"""<header class="hdr hdr-lp" id="top"><a class="brand" href="#top" aria-label="Menuiserie HM">{logo()}</a><div class="hdr-act">{tel}</div></header>"""
+        return loc + f"""<header class="hdr hdr-lp" id="top"><a class="brand" href="#top" aria-label="Menuiserie HM">{logo()}</a><div class="hdr-act">{tel}</div></header>"""
     links = ''.join(f'<a href="{u(p)}"{" aria-current=page" if p == current else ""}>{E(n)}</a>' for n, p in NAV)
-    return f"""<header class="hdr"><a class="brand" href="{u()}" aria-label="Menuiserie HM, accueil">{logo()}</a>
+    return loc + f"""<header class="hdr"><a class="brand" href="{u()}" aria-label="Menuiserie HM, accueil">{logo()}</a>
 <nav class="nav" id="nav" aria-label="Menu principal">{links}<a class="nav-x" href="{NEWOOD}" rel="noopener">Newood, le sur mesure en kit</a></nav>
 <div class="hdr-act">{tel}<a class="btn" href="{u('contact/')}#devis">Devis gratuit</a>
 <button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Ouvrir le menu">{ico('menu')}{ico('close')}</button></div></header>"""
@@ -162,6 +164,7 @@ def footer(lp=False):
 </body></html>"""
 
 def page(path, title, desc, body, current='', lp=False, home=False, index=True, schema=None, preload=None, sitemap=True):
+    for a, b in ((' ?', '\u00a0?'), (' !', '\u00a0!'), (' :', '\u00a0:'), ('« ', '«\u00a0'), (' »', '\u00a0»'), (' €', '\u00a0€')): body = body.replace(a, b)
     content = head(title, desc, path, schema=schema, index=index and not lp, preload=preload)
     content += f'<body class="{"is-lp" if lp else "is-home" if home else ""}"><a class="skip" href="#main">Aller au contenu</a>{header(current, lp)}<main id="main">{body}</main>{footer(lp)}'
     if 'id="devis"' not in body: content = content.replace('href="#devis"', f'href="{u("contact/")}#devis"')
@@ -175,6 +178,7 @@ def write(path, content, sitemap=True):
 
 # ------------------------------------------------------------------ blocs
 ALTS = {
+    'menuisier': 'Menuisier de Menuiserie HM ponçant une table en chêne dans l’atelier',
     'biblio-portes-fermees': 'Bibliothèque murale sur mesure, toutes portes fermées', 'biblio-portes-ouvertes': 'La même bibliothèque, portes et tiroirs ouverts',
     'bureau-face': 'Colonne de rangement, tiroirs et lavabo dans un cabinet', 'cadre-cuisine': 'Cadre vitré en bois entre une cuisine et une entrée',
     'biblio-large': 'Bibliothèque murale sur mesure, blanche et bois, construite autour d’une fenêtre',
@@ -202,7 +206,22 @@ def im(n, sizes, eager=False): return img(n, ALTS[n], sizes=sizes, eager=eager)
 def phead(h1, lead, photos, crumb, btn='Demander un devis gratuit'):
     """Haut des pages intérieures : panneau orange et photos bord à bord, sur toute la largeur."""
     pics = ''.join(f'<figure>{im(n, "(max-width: 900px) 50vw, 33vw", eager=i == 0)}</figure>' for i, n in enumerate(photos))
-    return f"""<section class="phead n{len(photos)}"><div class="phead-t">{crumbs(crumb)}<div><h1>{h1}</h1><p>{lead}</p><a class="btn btn-w" href="#devis">{btn}</a></div></div>{pics}</section>"""
+    return f"""<section class="phead n{len(photos)}"><div class="phead-t">{crumbs(crumb)}<div><h1>{h1}</h1><p>{lead}</p><div class="duo-b"><a class="btn btn-w" href="#devis">{btn}</a><a class="btn btn-l" href="tel:{PHONE_INTL}">{PHONE_DISPLAY}</a></div></div></div>{pics}</section>"""
+
+def note(cls=''):
+    return f'<a class="note {cls}" href="{GOOGLE_URL}" rel="noopener"><span class="et" aria-hidden="true">{ico("star") * 5}</span><span><b>{GOOGLE_NOTE}/5</b> sur Google, {GOOGLE_NB} avis</span></a>'
+
+def avis():
+    c = ''.join(f'<figure><blockquote>« {E(t)} »</blockquote><figcaption><b>{E(a)}</b>, {E(s[0].lower() + s[1:])}</figcaption></figure>' for a, s, t in AVIS)
+    return f"""<section class="avis"><div class="avis-h"><h2>Ce que nos clients en disent</h2>{note()}</div><div class="avis-g">{c}</div></section>"""
+
+def coord():
+    return f"""<dl class="coord"><div><dt>Téléphone</dt><dd><a href="tel:{PHONE_INTL}">{PHONE_DISPLAY}</a></dd></div><div><dt>WhatsApp</dt><dd><a href="{WHATSAPP}" rel="noopener">Envoyer une photo de la pièce</a></dd></div>
+<div><dt>E-mail</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd></div><div><dt>Atelier</dt><dd>{ADDRESS[0]}<br>{ADDRESS[1]} {ADDRESS[2]} (Heusy)</dd></div><div><dt>Horaires</dt><dd>Du lundi au vendredi<br>7 h 30 à 17 h 30</dd></div></dl>"""
+
+def faits():
+    F = [('Visite et métré gratuits', 'Nous venons chez vous, sans engagement.'), ('Réponse sous 48 h', 'Jours ouvrables, par téléphone ou WhatsApp.'), ('Fabriqué à Heusy', 'Dans notre propre atelier.'), ('Posé par nous', 'La même équipe du début à la fin.')]
+    return '<ul class="faits">' + ''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in F) + '</ul>'
 
 def ouvrir(h='Ouvrez les portes'):
     sz = '(max-width: 900px) 100vw, 66vw'
@@ -216,7 +235,7 @@ def compare(h='Un dessous d’escalier devenu banc d’entrée', p='Le mur abîm
 <span class="tag">Avant</span><span class="tag tag-ap">Après</span><span class="cmp-bar" aria-hidden="true"></span><input type="range" min="0" max="100" value="52" aria-label="Comparer avant et après"></div>
 <div class="avap-t"><h2>{h}</h2><p>{p}</p>{f'<a class="lien" href="{u("realisations/")}">Voir toutes les réalisations</a>' if lien else ''}</div></section>"""
 
-def bande(items, h='Réalisations récentes'):
+def bande(items, h='Nos réalisations'):
     """Bande de photos posées sur une même ligne de base, de hauteurs différentes, à faire défiler."""
     f = ''.join(f'<figure class="{c}">{im(n, "(max-width: 900px) 70vw, 34vw")}<figcaption>{t}</figcaption></figure>' for n, t, c in items)
     return f"""<section class="bande" data-bande><div class="bande-h"><h2>{h}</h2><div class="fl"><button type="button" aria-label="Photos précédentes" data-d="-1">{ico('arrow')}</button><button type="button" aria-label="Photos suivantes" data-d="1">{ico('arrow')}</button></div></div><div class="bande-s" tabindex="0" role="region" aria-label="{h}">{f}</div></section>"""
@@ -226,8 +245,8 @@ BANDE = [('cuisine-pierre', 'Cuisine contre un mur en pierre', 't1'), ('table-ch
          ('cuisine-blanche', 'Cuisine blanche et bois', 't2'), ('couloir-portes', 'Portes et parquet', 't3'), ('bureau-clair', 'Cabinet professionnel', 't1')]
 
 def atelier():
-    return f"""<section class="atel"><div class="atel-v">{video_atelier()}</div><div class="atel-t"><h2>Fabriqué chez nous, à Heusy</h2><p>Chaque meuble est découpé et assemblé dans notre atelier avant d’être posé chez vous. Voici la bibliothèque, montée une première fois entre nos machines.</p></div>
-<figure class="atel-p">{im('biblio-montage', '(max-width: 900px) 100vw, 56vw')}</figure></section>"""
+    return f"""<section class="atel"><figure>{im('biblio-montage', '(max-width: 900px) 100vw, 58vw')}</figure><div><h2>Notre atelier est à Heusy</h2><p>Vos meubles y sont découpés et assemblés, puis nous venons les poser. Ici, une bibliothèque montée une première fois avant de partir chez son propriétaire.</p>
+<p><b>{ADDRESS[0]}, {ADDRESS[1]} {ADDRESS[2]}</b><br>Une question sur un projet ? Le plus simple est de nous appeler.</p><a class="lien" href="tel:{PHONE_INTL}">Appeler l’atelier au {PHONE_DISPLAY}</a></div></section>"""
 
 def steps(items=None, h='De la première visite à la pose'):
     li = ''.join(f'<li><h3>{E(t)}</h3><p>{E(p)}</p>{f"<b>{E(pay)}</b>" if pay else ""}</li>' for t, p, pay in (items or ETAPES))
@@ -237,7 +256,8 @@ def faq(items, h='Vos questions'):
     return f'<section class="sec faq-in"><h2>{h}</h2><div class="faq">' + ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in items) + '</div></section>'
 
 def zone():
-    return f"""<section class="zone" id="zone"><div class="zone-t"><h2>Nous venons chez vous, de Herve à Trois-Ponts</h2><p>Environ 30 km autour de l’atelier : {', '.join(ZONE_VILLES[:-1])} et {ZONE_VILLES[-1]}.</p></div><figure>{ZONE_SVG}</figure></section>"""
+    li = ''.join(f'<li>{E(v)}</li>' for v in ZONE_VILLES)
+    return f"""<section class="zone" id="zone"><div class="zone-t"><h2>Nous nous déplaçons dans votre commune</h2><p>Environ 30 km autour de l’atelier, entre le pays de Herve, la vallée de l’Ourthe et les Hautes Fagnes.</p><ul>{li}</ul><p>Votre commune n’est pas dans la liste ? <a href="tel:{PHONE_INTL}">Appelez-nous</a>, nous vous dirons si c’est possible.</p></div><figure>{ZONE_SVG}</figure></section>"""
 
 def deux():
     return f"""<section class="deux"><a class="deux-a" href="{u('professionnels/')}"><figure>{im('bureau-face', '(max-width: 900px) 100vw, 25vw')}</figure><div><h2>Vous êtes professionnel</h2><p>Architectes, entreprises générales, horeca, collectivités : nous réalisons vos plans.</p><span class="lien">Espace professionnels</span></div></a>
@@ -301,26 +321,22 @@ def pro_form():
 <div class="hp" aria-hidden="true"><label>Site web<input name="website" tabindex="-1" autocomplete="off"></label></div>
 <button class="btn btn-block" type="submit">Envoyer ma demande {ico('arrow')}</button></form></div>"""
 
-def quote(source, preset='', h='Parlez-nous de votre projet', form=None, p='Quatre questions, moins d’une minute. Nous vous rappelons pour fixer la visite, gratuite et sans engagement.'):
-    return f"""<section class="quote"><div class="quote-t"><h2>{h}</h2><p>{p}</p><p>Vous pouvez aussi <a href="{WHATSAPP}" rel="noopener">envoyer une photo de la pièce sur WhatsApp</a> ou appeler le <a href="tel:{PHONE_INTL}">{PHONE_DISPLAY}</a>.</p></div>
+def quote(source, preset='', h='Parlez-nous de votre projet', form=None, p='Nous vous rappelons pour convenir d’une visite, gratuite et sans engagement.'):
+    return f"""<section class="quote"><div class="quote-t"><h2>{h}</h2><p>{p}</p>{coord()}</div>
 {form or form_card(source, preset)}</section>"""
 
 # ------------------------------------------------------------------ pages
 def build_home():
-    nav = ''.join(f'<a href="{u(p)}">{t}</a>' for t, p in (('Mobilier', 'mobilier-sur-mesure/'), ('Intérieur', 'menuiserie-interieure/'), ('Réalisations', 'realisations/'), ('Pros', 'professionnels/'), ('Contact', 'contact/')))
-    T = [('Cuisines', 'cuisine-blanche', 'mobilier-sur-mesure/#cuisines'), ('Dressings', 'armoire-bois', 'mobilier-sur-mesure/#dressings'), ('Bibliothèques', 'biblio-fenetre-haut', 'mobilier-sur-mesure/#meubles'),
-         ('Bureaux', 'bureau-clair', 'mobilier-sur-mesure/#meubles'), ('Sous l’escalier', 'sous-escalier', 'mobilier-sur-mesure/#meubles'), ('Portes et parquets', 'couloir-portes', 'menuiserie-interieure/')]
-    li = ''.join(f'<li><a href="{u(h)}" data-i="{i}"{" class=on" if i == 0 else ""}><figure>{im(n, "50vw")}</figure><span>{t}</span></a></li>' for i, (t, n, h) in enumerate(T))
-    ph = ''.join(f'<figure{" class=on" if i == 0 else ""}>{im(n, "40vw")}</figure>' for i, (t, n, h) in enumerate(T))
-    body = f"""<section class="hero"><figure class="hero-l">{im('cuisine-pierre', '(max-width: 900px) 50vw, 32vw', eager=True)}</figure>
-<div class="hero-c"><nav aria-label="Menu">{nav}</nav><div><h1>Des meubles à la mesure de votre maison</h1><p>Menuiserie sur mesure à Heusy, en province de Liège. Nous dessinons, fabriquons et posons.</p><a class="btn btn-w" href="#devis">Demander un devis gratuit</a></div><a class="hero-logo" href="{u()}" aria-label="Menuiserie HM">{logo(True)}</a></div>
-<figure class="hero-r">{im('bureau-orange', '(max-width: 900px) 50vw, 32vw', eager=True)}</figure></section>
-{ouvrir()}
-<section class="noms" data-noms><div class="noms-l"><h2>Que voulez-vous faire fabriquer ?</h2><ul>{li}</ul></div><div class="noms-ph" aria-hidden="true">{ph}</div></section>
-{compare()}{bande(BANDE)}{atelier()}{steps()}{zone()}{deux()}{quote('Accueil')}"""
+    cartes = ''.join(f'<a href="{u(h)}"><figure>{im(n, "(max-width: 900px) 50vw, 30vw")}</figure><h3>{E(t)}</h3><p>{E(d)}</p></a>' for t, d, n, h in CARTES)
+    body = f"""<section class="acc"><div class="acc-t"><h1>Votre menuisier à Heusy, Theux et Spa</h1><p>Cuisines, dressings, bibliothèques, portes et parquets sur mesure. Nous prenons les mesures chez vous, fabriquons dans notre atelier et venons poser.</p>
+<div class="duo-b"><a class="btn btn-w" href="#devis">Demander un devis gratuit</a><a class="btn btn-l" href="tel:{PHONE_INTL}">{PHONE_DISPLAY}</a></div>{note()}</div>
+<div class="acc-v"><video src="{u('assets/video/menuisier.mp4')}" poster="{u('assets/img/menuisier-1280.webp')}" muted loop playsinline preload="none" data-autoplay aria-label="Menuisier de l’équipe en train de poncer une table en chêne dans l’atelier de Heusy"></video></div></section>
+{faits()}
+<section class="sec serv"><h2>Ce que nous faisons chez vous</h2><div class="cartes">{cartes}</div></section>
+{avis()}{bande(BANDE)}{atelier()}{compare()}{steps(h='Comment ça se passe')}{zone()}{faq(FAQ_MOBILIER[:1] + FAQ_MOBILIER[2:3] + FAQ_MOBILIER[4:], 'Les questions qu’on nous pose')}{deux()}{quote('Accueil')}"""
     page('', 'Menuisier en province de Liège · Mobilier sur mesure · Menuiserie HM',
          'Menuiserie HM : dressings, cuisines, bibliothèques, portes et parquets sur mesure, fabriqués dans notre atelier de Heusy (Theux) et posés en province de Liège. Visite et devis gratuits.',
-         body, home=True, schema=[org_schema()], preload='cuisine-pierre')
+         body, home=True, schema=[org_schema()], preload='menuisier')
 
 def build_mobilier():
     C = [('Accueil', ''), ('Mobilier sur mesure', 'mobilier-sur-mesure/')]
@@ -331,7 +347,7 @@ def build_mobilier():
                     ['Penderies, tiroirs, étagères à chaussures', 'Portes battantes ou coulissantes', 'Poignées et finitions au choix'], 'dressing-chene-haut', 'dressing-chene-face', 'Devis pour mon dressing', True)
     body += f'<div id="meubles">{ouvrir("Une bibliothèque qui disparaît dans le mur")}</div>' + bande([x for x in BANDE if x[0] not in ('cuisine-pierre', 'couloir-portes', 'cuisine-blanche')], 'Bureaux, tables et rangements')
     body += f"""<section class="sec mats"><h2>Quatre matériaux, selon l’usage</h2><dl>{''.join(f'<div><dt>{E(t)}</dt><dd>{E(d)}</dd></div>' for t, d, _ in MATERIAUX)}</dl></section>
-{atelier()}{steps()}{faq(FAQ_MOBILIER)}{zone()}{quote('Mobilier sur mesure', h='Décrivez-nous votre meuble')}"""
+{avis()}{atelier()}{steps()}{faq(FAQ_MOBILIER)}{zone()}{quote('Mobilier sur mesure', h='Décrivez-nous votre meuble')}"""
     page('mobilier-sur-mesure/', 'Meuble sur mesure, dressing et cuisine · Province de Liège · Menuiserie HM',
          'Dressings, cuisines, bibliothèques, meubles TV et salles de bain sur mesure, fabriqués dans notre atelier de Heusy et posés en province de Liège. Visite et devis gratuits.',
          body, current='mobilier-sur-mesure/', preload='cuisine-pierre', schema=[org_schema(), faq_schema(FAQ_MOBILIER), crumb_schema(C)])
@@ -344,7 +360,7 @@ def build_interieur():
     body += feature('parquets', 'Un parquet assorti à vos meubles', 'Massif, contrecollé ou flottant : nous posons le sol avec ses plinthes et ses finitions.',
                     ['Plinthes et seuils compris', 'Toute la maison ou une seule pièce', 'Conseil selon le support et l’usage'], 'salon-parquet', 'sejour-parquet', 'Devis pour mon parquet', True)
     body += f"""<div id="habillages">{compare('Le bois sur les murs, les plafonds et sous l’escalier', 'Tasseaux, lames et niches sont dessinés avec le reste de la pièce. Nous réalisons aussi les cloisons, faux plafonds et greniers qui accompagnent vos meubles et, à l’extérieur, terrasses en bois, bardages et carports.')}</div>
-{steps()}{faq(FAQ_INTERIEUR)}{zone()}{quote('Menuiserie intérieure', 'Portes ou parquet')}"""
+{avis()}{steps()}{faq(FAQ_INTERIEUR)}{zone()}{quote('Menuiserie intérieure', 'Portes ou parquet')}"""
     page('menuiserie-interieure/', 'Menuiserie intérieure · Portes, parquets, habillages bois · Liège · Menuiserie HM',
          'Portes intérieures sur mesure, parquets massifs ou contrecollés et habillages bois posés par notre équipe autour de Theux, Spa et Stavelot. Visite et devis gratuits.',
          body, current='menuiserie-interieure/', preload='banc-apres', schema=[org_schema(), faq_schema(FAQ_INTERIEUR), crumb_schema(C)])
@@ -379,24 +395,23 @@ def build_pro():
          ('Validation', 'Matériaux, finitions et détails d’exécution validés avec vous.', None), ('Fabrication', 'Dans notre atelier de Heusy, selon le planning convenu.', None), ('Pose et réception', 'Coordonnée avec les autres corps de métier.', None)]
     body = phead('Agencement sur mesure pour les professionnels', 'Architectes, entreprises générales, horeca et collectivités : un atelier et une équipe pour réaliser vos plans, en province de Liège et au Luxembourg.', ['bureau-face', 'bureau-orange'], C, 'Envoyer vos plans')
     body += f"""<section class="sec mats"><h2>Nous travaillons avec</h2><dl>{''.join(f'<div><dt>{E(t)}</dt><dd>{E(d)}</dd></div>' for t, d in D)}</dl></section>
-{ouvrir('Un agencement, fermé puis ouvert')}{atelier()}{steps(S, 'Du plan à la réception')}{quote('', h='Un projet à chiffrer', form=pro_form(), p='Envoyez-nous vos plans. Nous revenons vers vous sous 48 heures ouvrables avec nos questions ou un premier chiffrage.')}"""
+{bande([x for x in BANDE if x[0] in ('bureau-orange', 'bureau-clair', 'biblio-ouverte', 'table-chene', 'cuisine-pierre')])}{atelier()}{steps(S, 'Du plan à la réception')}{quote('', h='Un projet à chiffrer', form=pro_form(), p='Envoyez-nous vos plans. Nous revenons vers vous sous 48 heures ouvrables avec nos questions ou un premier chiffrage.')}"""
     page('professionnels/', 'Menuiserie et agencement sur mesure pour les professionnels · Menuiserie HM',
          'Agencements intérieurs, mobilier fixe et menuiserie sur plans pour architectes, entreprises générales, horeca et collectivités, en province de Liège et au Luxembourg.',
          body, current='professionnels/', preload='bureau-face', schema=[org_schema(), crumb_schema(C)])
 
 def build_contact():
     body = f"""<section class="quote contact"><div class="quote-t">{crumbs([('Accueil', ''), ('Contact', 'contact/')])}<h1>Contact</h1><p>La visite et le devis sont gratuits. Nous répondons sous 48 heures ouvrables.</p>
-<dl><div><dt>Téléphone</dt><dd><a href="tel:{PHONE_INTL}">{PHONE_DISPLAY}</a></dd></div><div><dt>WhatsApp</dt><dd><a href="{WHATSAPP}" rel="noopener">Envoyer une photo de la pièce</a></dd></div>
-<div><dt>E-mail</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd></div><div><dt>Adresse</dt><dd>{ADDRESS[0]}, {ADDRESS[1]} {ADDRESS[2]}<br>Atelier à Heusy</dd></div><div><dt>Horaires</dt><dd>{HOURS[0].upper() + HOURS[1:]}</dd></div></dl></div>
+{coord()}</div>
 {form_card('Contact')}</section>{zone()}"""
     page('contact/', 'Contact et devis gratuit · Menuiserie HM · Theux', 'Contactez Menuiserie HM à Theux (Heusy) : téléphone, WhatsApp, e-mail ou formulaire de devis. Visite et devis gratuits.',
          body, current='contact/', schema=[org_schema()])
 
 def build_lp(lp):
     body = f"""<section class="lp"><figure>{im(lp['photo'], '(max-width: 900px) 100vw, 33vw', eager=True)}</figure><div class="lp-t"><h1>{lp['h1'].replace('<strong>', '').replace('</strong>', '')}</h1><p>{lp['lead']}</p>
-<ul><li>Visite et métré gratuits</li><li>Réponse sous 48 h ouvrables</li><li>Fabriqué dans notre atelier de Heusy</li></ul></div><div class="lp-f">{form_card(lp['source'], lp['preset'])}</div></section>
+<ul><li>Visite et métré gratuits</li><li>Réponse sous 48 h ouvrables</li><li>Fabriqué dans notre atelier de Heusy</li></ul>{note()}</div><div class="lp-f">{form_card(lp['source'], lp['preset'])}</div></section>
 {compare(lien=False) if 'interieure' in lp['slug'] else ouvrir()}{bande([x for x in BANDE if x[0] in lp['bande']], 'Fabriqués et posés par notre équipe')}
-{atelier()}{steps()}{faq(FAQ_INTERIEUR if 'interieure' in lp['slug'] else FAQ_MOBILIER)}{zone()}
+{avis()}{atelier()}{steps()}{faq(FAQ_INTERIEUR if 'interieure' in lp['slug'] else FAQ_MOBILIER)}{zone()}
 <section class="fin"><h2>La visite et le devis sont gratuits</h2><a class="btn btn-w" href="#devis">Demander mon devis</a><p>Un budget de moins de 1 000 € ? <a href="{NEWOOD}" rel="noopener">Newood, notre sur mesure en kit</a>, est fait pour vous.</p></section>"""
     page(lp['slug'], lp['title'], lp['desc'], body, lp=True, index=False, preload=lp['photo'])
 
