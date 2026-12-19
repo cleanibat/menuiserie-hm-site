@@ -125,6 +125,7 @@ GOOGLE_URL = 'https://www.google.com/maps/search/?api=1&query=Menuiserie+HM+Heus
 AVIS = [
     ('Mathilde Sikora', 'Parquet et portes', 'Travail sérieux et impeccable ! Il est intervenu entre autre pour la pose de parquet et l’installation de portes. Le résultat est vraiment parfait. […] Il a travaillé avec soin et rapidité.'),
     ('Marie-Pierre Crahay', 'Cuisine', 'Installation de volets de cuisine sur mesure : de bons conseils pour le choix, travail propre et finition top.'),
+    ('Cathy Carnier', 'Avis Google', 'Travail soigné et de qualité. Je recommande vivement.'),
     ('waltermoulart', 'Porte coulissante', 'J’ai fait appel à Hugo pour un souci avec une porte coulissante. […] Travail très propre, rapide et soigné. Je sais désormais qui rappeler si j’ai d’autres soucis du même type.'),
 ]
 # Cartes « Ce que nous faisons » de l'accueil : titre, phrase, photo, lien

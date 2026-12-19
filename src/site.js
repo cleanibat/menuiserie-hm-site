@@ -11,6 +11,11 @@
     burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
   });
 
+  // Ombre sous l'en-tête une fois la page défilée
+  var hdr = d.querySelector('.hdr');
+  function ombre() { hdr.classList.toggle('scr', scrollY > 8); }
+  addEventListener('scroll', ombre, { passive: true }); ombre();
+
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Comparateur avant / après

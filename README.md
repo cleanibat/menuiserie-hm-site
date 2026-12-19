@@ -56,3 +56,7 @@ Depuis le 19/12/2026, toutes les photos sont de vraies réalisations (Drive d'Hu
 1. Accès FTP de l'hébergement web OVH de menuiserie-hm.be (l'hébergement existe : page OVH « Site en construction » sur 51.91.236.255). Aymeric est contact technique du **domaine** depuis le 18/12, pas encore de l'hébergement : demander à Hugo d'ajouter on67469-ovh aussi sur l'hébergement, ou les identifiants FTP.
 2. Créer les secrets FTP du dépôt → chaque push sur `main` met le site en ligne.
 3. Tester `contact.php?test=1`, la réception dans Gmail, puis Search Console + sitemap.
+
+## Design v6 (19/12/2026)
+
+Refait après « trop Old School Divi 2021 » ; référence donnée par Aymeric : le site de Frédéric (Novéo Clean). Mise en page contenue à 1 240 px, photos arrondies en mosaïque, note Google posée sur la photo, titres en Fraunces avec accent orange, textes en DM Sans. Plus aucun aplat orange pleine largeur, plus de ligne sombre au-dessus du menu. Les sections ci-dessus qui décrivent l'ancien style sont historiques.
