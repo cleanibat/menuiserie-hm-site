@@ -64,11 +64,14 @@ def main():
     lon0, lon1, lat0, lat1 = 5.30, 6.32, 50.19, 50.73
     W = 800; kx = W / ((lon1 - lon0) * math.cos(math.radians(50.5))); H = round((lat1 - lat0) * kx)
     def P(p): return ((p[0] - lon0) * math.cos(math.radians(50.5)) * kx, (lat1 - p[1]) * kx)
-    def path(polys):
+    def path(polys, name=''):
         d = ''
         for poly in polys:
             for r in poly:
                 pts = [P(p) for p in r]
+                if name == 'Weismes': pts = [q for q in pts if not (q[0] > 706 and q[1] < 260)]   # bande de l'ancien chemin de fer, large de quelques mètres
+                aire = abs(sum(x1 * y2 - x2 * y1 for (x1, y1), (x2, y2) in zip(pts, pts[1:] + pts[:1]))) / 2
+                if aire < 400: continue   # enclaves minuscules le long de la frontière allemande
                 d += 'M' + 'L'.join(f'{x:.1f},{y:.1f}' for x, y in pts) + 'Z'
         return d
     zone, autres, labels = [], [], []
@@ -77,7 +80,7 @@ def main():
         if not (lon0 - .2 < cx < lon1 + .2 and lat0 - .2 < cy < lat1 + .2): continue
         name = props['namefr']
         inzone = km((cx, cy), ATELIER) <= RAYON_KM and name not in EXCLUES and name not in GERMANO and str(props['NISCODE_2019'])[0] in '68' and (str(props['NISCODE_2019']).startswith('63') or cy < 50.615)
-        (zone if inzone else autres).append((name, path(polys)))
+        (zone if inzone else autres).append((name, path(polys, name)))
         if name in REPERES and inzone:
             x, y = P((cx, cy)); labels.append((name, x, y))
     ax, ay = P(ATELIER)

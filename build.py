@@ -57,7 +57,7 @@ def srcset(name):
 
 def img(name, alt='', sizes='(max-width: 760px) 100vw, 50vw', eager=False, cls=''):
     w, h, widths = SIZES[name]
-    src = max([x for x in widths if x <= 960] or widths)
+    src = max([x for x in widths if x <= 960] or widths[:1])
     attrs = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
     fx, fy = FOCUS.get(name, (50, 50))
     style = f' style="object-position:{fx}% {fy}%"' if (fx, fy) != (50, 50) else ''
@@ -90,7 +90,7 @@ def head(title, desc, path, schema=None, index=True, preload=None):
 <meta name="description" content="{E(desc)}">
 <meta name="robots" content="{robots}">
 <link rel="canonical" href="{canon}">
-<meta name="theme-color" content="#1b1917">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_BE">
 <meta property="og:site_name" content="{BRAND}">
@@ -101,7 +101,7 @@ def head(title, desc, path, schema=None, index=True, preload=None):
 <link rel="icon" href="{u('favicon.ico')}" sizes="48x48">
 <link rel="icon" href="{u('assets/img/icon-192.png')}" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="{u('assets/img/icon-180.png')}">
-<link rel="preload" href="{u('assets/fonts/outfit.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{u('assets/fonts/instrument.woff2')}" as="font" type="font/woff2" crossorigin>
 {pre}<link rel="stylesheet" href="{u('assets/css/site.css')}?v={VER}">
 <script src="{u('assets/js/site.js')}?v={VER}" defer></script>
 {gtm}
@@ -133,50 +133,33 @@ def crumb_schema(items):
 NAV = [('Mobilier sur mesure', 'mobilier-sur-mesure/'), ('Menuiserie intérieure', 'menuiserie-interieure/'),
        ('Réalisations', 'realisations/'), ('Professionnels', 'professionnels/'), ('Contact', 'contact/')]
 
-def logo(clair=False):
-    n = 'logo-hm-clair' if clair else 'logo-hm'
-    return f'<img src="{u(f"assets/img/{n}.png")}" width="130" height="90" alt="Menuiserie HM">'
+def logo():
+    return f'<img src="{u("assets/img/logo-hm.png")}" width="130" height="90" alt="Menuiserie HM">'
 
 def header(current='', lp=False):
-    tel = f'<a class="hdr-tel" href="tel:{PHONE_INTL}">{ico("phone")}<span>{PHONE_DISPLAY}</span></a>'
+    tel = f'<a class="hdr-tel" href="tel:{PHONE_INTL}" aria-label="Appeler le {PHONE_DISPLAY}">{ico("phone")}<span>{PHONE_DISPLAY}</span></a>'
     if lp:
-        return f"""<header class="hdr hdr-lp"><div class="wrap hdr-in">
-<a class="brand" href="#top" aria-label="Menuiserie HM">{logo()}</a>
+        return f"""<header class="hdr hdr-lp" id="top"><div class="w hdr-in"><a class="brand" href="#top" aria-label="Menuiserie HM">{logo()}</a>
 <div class="hdr-act">{tel}<a class="btn btn-sm" href="#devis">Devis gratuit</a></div></div></header>"""
     links = ''.join(f'<a href="{u(p)}"{" aria-current=page" if p == current else ""}>{E(n)}</a>' for n, p in NAV)
-    return f"""<header class="hdr"><div class="wrap hdr-in">
-<a class="brand" href="{u()}" aria-label="Menuiserie HM, accueil">{logo()}</a>
+    return f"""<header class="hdr"><div class="w hdr-in"><a class="brand" href="{u()}" aria-label="Menuiserie HM, accueil">{logo()}</a>
 <nav class="nav" id="nav" aria-label="Menu principal">{links}<a class="nav-newood" href="{NEWOOD}" rel="noopener">Newood, le sur mesure en kit</a></nav>
 <div class="hdr-act">{tel}<a class="btn btn-sm" href="{u('contact/')}#devis">Devis gratuit</a>
-<button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Ouvrir le menu">{ico('menu')}{ico('close')}</button></div>
-</div></header>"""
+<button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Ouvrir le menu">{ico('menu')}{ico('close')}</button></div></div></header>"""
 
 def mbar():
-    return f"""<div class="mbar" role="navigation" aria-label="Contact rapide">
-<a href="tel:{PHONE_INTL}">{ico('phone')}<span>Appeler</span></a>
-<a href="{WHATSAPP}" rel="noopener">{ico('wa')}<span>WhatsApp</span></a>
-<a class="mbar-cta" href="#devis">Devis gratuit</a></div>"""
+    return f"""<div class="mbar" role="navigation" aria-label="Contact rapide"><a href="tel:{PHONE_INTL}">{ico('phone')}<span>Appeler</span></a>
+<a href="{WHATSAPP}" rel="noopener">{ico('wa')}<span>WhatsApp</span></a><a class="mbar-cta" href="#devis">Devis gratuit</a></div>"""
 
 def footer(lp=False):
     year = datetime.date.today().year
-    cols = ''
-    if not lp:
-        cols = f"""<div class="ftr-col"><h3>Nos savoir-faire</h3>
-<a href="{u('mobilier-sur-mesure/')}">Mobilier sur mesure</a><a href="{u('mobilier-sur-mesure/')}#dressings">Dressings et placards</a>
-<a href="{u('mobilier-sur-mesure/')}#cuisines">Cuisines sur mesure</a><a href="{u('menuiserie-interieure/')}">Portes et parquets</a>
-<a href="{u('menuiserie-interieure/')}#habillages">Habillages bois</a><a href="{u('professionnels/')}">Professionnels et architectes</a></div>"""
-    return f"""<footer class="ftr"><div class="wrap">
-<div class="ftr-grid">
-<div class="ftr-brand">{logo(clair=True)}<p>Mobilier et menuiserie intérieure sur mesure, dessinés et fabriqués dans notre atelier de Heusy, posés par notre équipe en province de Liège.</p>
-<p class="ftr-newood">Un petit budget ? <a href="{NEWOOD}" rel="noopener">Newood</a>, notre sur mesure en kit à monter vous-même.</p></div>
-{cols}
-<div class="ftr-col"><h3>Contact</h3>
-<a href="tel:{PHONE_INTL}">{ico('phone')} {PHONE_DISPLAY}</a><a href="{WHATSAPP}" rel="noopener">{ico('wa')} WhatsApp</a>
-<a href="mailto:{EMAIL}">{ico('mail')} {EMAIL}</a><span>{ico('pin')} {ADDRESS[0]}, {ADDRESS[1]} {ADDRESS[2]}</span>
-<span>{ico('clock')} {HOURS[0].upper() + HOURS[1:]}</span></div>
-</div>
-<div class="ftr-bottom"><span>© {year} {BRAND} · N° d’entreprise {TVA}</span>
-<span><a href="{FACEBOOK}" rel="noopener">Facebook</a> · <a href="{INSTAGRAM}" rel="noopener">Instagram</a> · <a href="{u('mentions-legales/')}">Mentions légales</a> · <a href="{u('confidentialite/')}">Confidentialité</a></span></div>
+    nav = '' if lp else '<div class="ftr-col">' + ''.join(f'<a href="{u(p)}">{E(n)}</a>' for n, p in NAV) + '</div>'
+    return f"""<footer class="ftr"><div class="w"><div class="ftr-grid">
+<div class="ftr-brand">{logo()}<p>Mobilier et menuiserie intérieure sur mesure, dessinés, fabriqués et posés par la même équipe.</p></div>
+{nav}
+<div class="ftr-col"><a href="tel:{PHONE_INTL}">{PHONE_DISPLAY}</a><a href="{WHATSAPP}" rel="noopener">WhatsApp</a><a href="mailto:{EMAIL}">{EMAIL}</a></div>
+<div class="ftr-col"><span>{ADDRESS[0]}<br>{ADDRESS[1]} {ADDRESS[2]}</span><span>{HOURS[0].upper() + HOURS[1:]}</span></div></div>
+<div class="ftr-bottom"><span>© {year} {BRAND}, {TVA}</span><span><a href="{FACEBOOK}" rel="noopener">Facebook</a><a href="{INSTAGRAM}" rel="noopener">Instagram</a><a href="{NEWOOD}" rel="noopener">Newood</a><a href="{u('mentions-legales/')}">Mentions légales</a><a href="{u('confidentialite/')}">Confidentialité</a></span></div>
 </div></footer>
 {mbar()}
 </body></html>"""
@@ -184,6 +167,7 @@ def footer(lp=False):
 def page(path, title, desc, body, current='', lp=False, index=True, schema=None, preload=None, sitemap=True):
     content = head(title, desc, path, schema=schema, index=index and not lp, preload=preload)
     content += f'<body class="{"is-lp" if lp else ""}"><a class="skip" href="#main">Aller au contenu</a>{header(current, lp)}<main id="main">{body}</main>{footer(lp)}'
+    if 'id="devis"' not in body: content = content.replace('href="#devis"', f'href="{u("contact/")}#devis"')
     write(path, content, sitemap=sitemap and index and not lp)
 
 def write(path, content, sitemap=True):
@@ -193,28 +177,11 @@ def write(path, content, sitemap=True):
     if sitemap: SITEMAP.append(path)
 
 # ------------------------------------------------------------------ blocs
-def eyebrow(t): return f'<span class="eyebrow">{E(t)}</span>'
-
-def intro(eb, h2, p='', cls=''):
-    return f'<div class="intro {cls}">{eyebrow(eb)}<h2>{h2}</h2>{f"<p>{p}</p>" if p else ""}</div>'
-
-def reas(dark=False):
-    return '<ul class="reas">' + ''.join(f'<li>{ico(REAS_ICONS[i])}<div><strong>{E(t)}</strong><span>{E(d)}</span></div></li>' for i, (t, d) in enumerate(REASSURANCE)) + '</ul>'
-
-def cta_pair(devis='#devis'):
-    return (f'<div class="ctas"><a class="btn" href="{devis}">Demander un devis gratuit {ico("arrow")}</a>'
-            f'<a class="btn btn-ghost" href="tel:{PHONE_INTL}">{ico("phone")} {PHONE_DISPLAY}</a></div>')
-
-def steps():
-    out = '<ol class="steps">'
-    for i, (t, p, pay) in enumerate(ETAPES):
-        out += f'<li class="step"><span class="step-n">{i + 1:02d}</span><h3>{E(t)}</h3><p>{E(p)}</p>{f"<span class=pay>{E(pay)}</span>" if pay else ""}</li>'
-    return out + '</ol>'
-
-def materiaux():
-    return '<div class="mats">' + ''.join(f'<div class="mat"><span class="mat-sw sw-{k}" aria-hidden="true"></span><h3>{E(t)}</h3><p>{E(p)}</p></div>' for t, p, k in MATERIAUX) + '</div>'
-
 ALTS = {
+    'bureau-face': 'Colonne de rangement, tiroirs et lavabo dans un cabinet', 'cadre-cuisine': 'Cadre vitré en bois entre une cuisine et une entrée',
+    'biblio-large': 'Bibliothèque murale sur mesure, blanche et bois, construite autour d’une fenêtre',
+    'biblio-montage': 'La même bibliothèque assemblée dans l’atelier de Heusy',
+    'portillon-avant': 'Ancien portillon abîmé', 'portillon-apres': 'Portillon refait',
     'biblio-fenetre-haut': 'Bibliothèque murale sur mesure, vue de côté',
     'biblio-fenetre': 'Bibliothèque murale blanche et bois autour d’une fenêtre', 'biblio-ouverte': 'Bibliothèque murale, portes et tiroirs ouverts',
     'biblio-atelier': 'Bibliothèque assemblée dans l’atelier de Heusy', 'cuisine-pierre': 'Cuisine en angle à façades bois contre un mur en pierre',
@@ -225,63 +192,64 @@ ALTS = {
     'salon-parquet': 'Salon avec parquet', 'couloir-portes': 'Couloir avec portes intérieures et parquet', 'cadre-vitre': 'Cadre vitré intérieur en bois',
     'dressing-chene-haut': 'Dressing en chêne', 'dressing-chene-face': 'Dressing en chêne avec niches ouvertes'}
 
-def galerie(names, cls=''):
-    """Grille de photos : la première en grand quand il y en a cinq."""
-    return f'<div class="gal {cls}">' + ''.join(
-        f'<figure>{img(n, ALTS[n], sizes="(max-width: 760px) 50vw, " + ("50vw" if i == 0 and len(names) == 5 else "25vw"))}</figure>' for i, n in enumerate(names)) + '</div>'
+def ph(name, sizes='(max-width: 760px) 50vw, 33vw', eager=False, cls=''):
+    return f'<figure class="ph {cls}">{img(name, ALTS[name], sizes=sizes, eager=eager)}</figure>'
 
-def avap(avant, apres, sujet):
-    return (f'<div class="avap"><figure>{img(avant, sujet + " avant les travaux", sizes="(max-width: 760px) 50vw, 25vw")}<figcaption>Avant</figcaption></figure>'
-            f'<figure>{img(apres, sujet + " après les travaux", sizes="(max-width: 760px) 50vw, 25vw")}<figcaption class="ap">Après</figcaption></figure></div>')
+def head2(h, p=''):
+    return f'<div class="h2"><h2>{h}</h2>{f"<p>{p}</p>" if p else ""}</div>'
 
-def build_realisations():
-    P = [('Bibliothèque murale autour d’une fenêtre', 'Assemblée une première fois à l’atelier, puis posée : portes, grands tiroirs et niches bois.', ['biblio-fenetre', 'biblio-ouverte', 'biblio-atelier'], 'gal-l3'),
-         ('Cuisine et rangements à façades bois', 'Cuisine en angle contre le mur en pierre, îlot et armoire murale assortis.', ['cuisine-pierre', 'cuisine-ilot', 'armoire-bois', 'ilot-niches'], 'gal-4'),
-         ('Cuisine blanche et bois, placard sous escalier', 'La cuisine et les placards se suivent dans le même passage, sans espace perdu.', ['cuisine-blanche', 'sous-escalier'], 'gal-2'),
-         ('Bureaux et cabinets', 'Plans de travail, tiroirs et rangements adaptés à chaque poste.', ['bureau-orange', 'bureau-clair'], 'gal-2'),
-         ('Grande table en chêne', 'Plateau aux angles arrondis et pied habillé avec une trappe.', ['table-chene', 'table-detail'], 'gal-2'),
-         ('Séjour rénové', 'Parquet, plinthes et portes intérieures.', ['sejour-parquet', 'salon-parquet', 'couloir-portes'], 'gal-3'),
-         ('Dressing en chêne', 'Portes, niches et tiroirs sur toute la longueur du mur.', ['dressing-chene-haut', 'dressing-chene-face'], 'gal-2')]
-    body = f"""<section class="phero phero-sm"><div class="wrap">{crumbs([('Accueil', ''), ('Réalisations', 'realisations/')])}{eyebrow('Réalisations')}
-<h1>Nos projets, <strong>de l’atelier à chez vous</strong></h1><p class="lead">Des meubles et des aménagements dessinés, fabriqués et posés par notre équipe.</p></div></section>
-<section class="sec"><div class="wrap">{intro('Avant, après', 'Le même endroit, <strong>transformé</strong>')}
-<div class="avap-row"><div>{avap('banc-avant', 'banc-apres', 'Dessous d’escalier')}<h3>Banc et rangement sous escalier</h3></div>
-<div>{avap('portillon-avant', 'portillon-apres', 'Portillon en bois')}<h3>Portillon refait à neuf</h3></div></div></div></section>"""
-    for i, (t, d, ph, c) in enumerate(P):
-        side = ' proj-side' if c == 'gal-2' else ''
-        body += f'<section class="sec sec-proj{" sec-paper" if i % 2 == 0 else ""}"><div class="wrap{side}"><div class="proj-hd"><h2>{E(t)}</h2><p>{E(d)}</p></div>{galerie(ph, c)}</div></section>'
-    body += quote_section('Réalisations', h2='Le prochain projet, <strong>c’est le vôtre ?</strong>')
-    page('realisations/', 'Réalisations : cuisines, bibliothèques, bureaux sur mesure · Menuiserie HM',
-         'Cuisines, bibliothèques, dressings, bureaux, tables et parquets réalisés par Menuiserie HM en province de Liège, avec photos avant et après.',
-         body, current='realisations/', schema=[org_schema(), crumb_schema([('Accueil', ''), ('Réalisations', 'realisations/')])])
+def link(href, t, ext=False): return f'<a class="more" href="{href}"{" rel=noopener" if ext else ""}>{t} {ico("arrow")}</a>'
 
-def faq(items):
-    return '<div class="faq">' + ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in items) + '</div>'
+def cta(t='Demander un devis', href='#devis'):
+    return f'<div class="ctas"><a class="btn" href="{href}">{t}</a><a class="btn btn-2" href="tel:{PHONE_INTL}">{PHONE_DISPLAY}</a></div>'
 
-def zone_section(cls=''):
-    villes = ''.join(f'<li>{E(v)}</li>' for v in ZONE_VILLES)
-    return f"""<section class="sec sec-zone {cls}" id="zone"><div class="wrap zone">
-<div class="zone-txt">{eyebrow('Zone d’intervention')}<h2>Autour de notre atelier de <strong>Heusy</strong></h2>
-<p>Nous intervenons dans un rayon d’environ 30 km autour de Theux : le pays de Herve, la vallée de l’Ourthe et de l’Amblève, les Hautes Fagnes et les Ardennes liégeoises.</p>
-<ul class="villes">{villes}</ul>
-<p class="zone-note">Projet d’agencement en dehors de cette zone ? <a href="{u('professionnels/')}">Parlons-en</a>.</p></div>
-<figure class="zone-fig">{ZONE_SVG}<figcaption><span class="lg lg-in"></span>Zone d’intervention <span class="lg lg-at"></span>Atelier</figcaption></figure>
-</div></section>"""
+def facts():
+    F = [('Visite et métré gratuits', 'Nous venons mesurer chez vous, sans engagement.'), ('Réponse sous 48 h', 'Jours ouvrables, par téléphone ou WhatsApp.'),
+         ('6 à 10 semaines', 'Délai moyen, annoncé dès la signature.'), ('Une seule équipe', 'Du dessin à la pose, le même interlocuteur.')]
+    return '<ul class="facts w">' + ''.join(f'<li><strong>{t}</strong><span>{d}</span></li>' for t, d in F) + '</ul>'
 
-def newood_band():
-    return f"""<section class="sec-newood"><div class="wrap nw">
-<div class="nw-txt"><span class="eyebrow">Un budget plus serré ?</span><h2>Newood : notre sur mesure <strong>en kit</strong>, à monter vous-même</h2>
-<p>Dressings, meubles d’entrée et bibliothèques découpés dans notre atelier aux dimensions de votre mur, livrés avec leur notice. Vous composez le meuble en 3D et voyez le prix tout de suite.</p></div>
-<a class="btn btn-light" href="{NEWOOD}" rel="noopener">Configurer mon meuble sur Newood {ico('arrow')}</a>
-</div></section>"""
+def crumbs(items):
+    return '<nav class="crumbs" aria-label="Fil d’Ariane">' + ''.join(
+        f'<a href="{u(p)}">{E(n)}</a>' if i < len(items) - 1 else f'<span aria-current="page">{E(n)}</span>' for i, (n, p) in enumerate(items)) + '</nav>'
 
-def atelier_band():
-    return f"""<section class="sec sec-dark"><div class="wrap atelier">
-<div class="atelier-media">{video_atelier()}</div>
-<div class="atelier-txt">{eyebrow('Notre atelier')}<h2>Tout est fabriqué <strong>chez nous, à Heusy</strong></h2>
-<p>Découpe, usinage, assemblage et finitions : chaque meuble sort de notre atelier, préparé pour une pose rapide et propre chez vous.</p>
-<ul class="ticks"><li>{ico('check')}Un seul interlocuteur, du métré à la réception</li><li>{ico('check')}Des panneaux et une quincaillerie professionnels</li><li>{ico('check')}Un délai annoncé dès la signature</li></ul></div>
-</div></section>"""
+def top(h1, lead, photos, crumb=None, btn='Demander un devis'):
+    """Haut de page : le titre d'abord, puis une très grande photo ou trois photos côte à côte."""
+    wide = len(photos) == 1
+    pics = ''.join(ph(n, '100vw' if wide else '(max-width: 760px) 60vw, 33vw', eager=i == 0) for i, n in enumerate(photos))
+    return f"""<section class="top"><div class="w">{crumbs(crumb) if crumb else ''}<div class="top-txt"><h1>{h1}</h1><div><p class="lead">{lead}</p>{cta(btn)}</div></div></div>
+<div class="{'top-wide' if wide else 'top-trio'}">{pics}</div></section>"""
+
+def compare(avant, apres, sujet):
+    """Comparateur à glisser : les deux photos doivent avoir le même cadre (tools/recaler.py)."""
+    sz = '(max-width: 760px) 100vw, 50vw'
+    return (f'<div class="cmp">{img(apres, sujet + " après les travaux", sizes=sz)}<div class="cmp-av">{img(avant, sujet + " avant les travaux", sizes=sz)}</div>'
+            f'<span class="tag">Avant</span><span class="tag tag-ap">Après</span><span class="cmp-bar" aria-hidden="true"></span>'
+            f'<input type="range" min="0" max="100" value="50" aria-label="Comparer avant et après"></div>')
+
+def gal(names, cls=''):
+    return f'<div class="gal g{len(names)} {cls}">' + ''.join(ph(n, '(max-width: 760px) 50vw, 45vw') for n in names) + '</div>'
+
+def atelier():
+    """Le même meuble à l'atelier puis chez le client."""
+    return f"""<section class="sec story"><div class="w">{head2('Monté à l’atelier, puis posé chez vous', 'Cette bibliothèque a d’abord été assemblée dans notre atelier de Heusy. Elle a ensuite été posée autour de la fenêtre, avec ses niches, ses placards et ses grands tiroirs.')}
+<div class="story-ph"><figure class="ph">{img('biblio-montage', ALTS['biblio-montage'], sizes='(max-width: 760px) 100vw, 45vw')}<figcaption class="tag">À l’atelier</figcaption></figure>
+<figure class="ph">{img('biblio-ouverte', ALTS['biblio-ouverte'], sizes='(max-width: 760px) 100vw, 55vw')}<figcaption class="tag">Chez le client</figcaption></figure></div></div></section>"""
+
+def steps(items=None, h='Comment se passe un projet'):
+    rows = ''.join(f'<li><h3>{E(t)}</h3><p>{E(p)}{f" <b>{E(pay)}.</b>" if pay else ""}</p></li>' for t, p, pay in (items or ETAPES))
+    return f"""<section class="sec"><div class="w method"><div class="method-v">{video_atelier()}</div><div><h2>{h}</h2><ol class="steps">{rows}</ol></div></div></section>"""
+
+def faq(items, h='Questions fréquentes'):
+    return f'<section class="sec"><div class="w faq-in"><h2>{h}</h2><div class="faq">' + ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in items) + '</div></div></section>'
+
+def zone():
+    return f"""<section class="sec" id="zone"><div class="w zone"><div><h2>Autour de Heusy, jusqu’à Malmedy et Trois-Ponts</h2>
+<p>Nous travaillons dans un rayon d’environ 30 km autour de l’atelier.</p><p class="villes">{', '.join(ZONE_VILLES)} et les communes voisines.</p></div>
+<figure class="zone-fig">{ZONE_SVG}</figure></div></section>"""
+
+def duo_pro_newood():
+    return f"""<section class="sec"><div class="w pair"><a class="pan" href="{u('professionnels/')}">{ph('bureau-orange', '(max-width: 760px) 100vw, 50vw')}<h3>Vous êtes professionnel ?</h3><p>Architectes, entreprises générales, horeca et collectivités : nous réalisons vos plans, avec un devis poste par poste.</p><span class="more">Espace professionnels {ico('arrow')}</span></a>
+<a class="pan" href="{NEWOOD}" rel="noopener"><figure class="ph pan-nw"><img src="{u('assets/img/logo-newood.png')}" width="420" height="105" alt="Newood" loading="lazy"></figure><h3>Votre budget est plus serré ?</h3><p>Newood, notre sur mesure en kit : vous composez le meuble en 3D, nous le découpons à l’atelier, vous le montez.</p><span class="more">Découvrir Newood {ico('arrow')}</span></a></div></section>"""
 
 def form_card(source, preset='', title='Votre devis gratuit', sub='Réponse sous 48 heures ouvrables. Gratuit et sans engagement.'):
     action = '#' if PREVIEW else u('contact.php')
@@ -336,209 +304,126 @@ def pro_form():
 <div class="hp" aria-hidden="true"><label>Site web<input name="website" tabindex="-1" autocomplete="off"></label></div>
 <button class="btn btn-block" type="submit">Envoyer ma demande {ico('arrow')}</button></form></div>"""
 
-def quote_section(source, preset='', h2='Parlons de <strong>votre projet</strong>'):
-    return f"""<section class="sec sec-quote"><div class="wrap quote">
-<div class="quote-txt">{eyebrow('Devis gratuit')}<h2>{h2}</h2>
-<p>Quatre questions, moins d’une minute. Nous vous rappelons pour fixer la visite et le métré, gratuits et sans engagement.</p>
-<ul class="ticks"><li>{ico('check')}Réponse sous 48 heures ouvrables</li><li>{ico('check')}Visite et métré gratuits</li><li>{ico('check')}Devis détaillé poste par poste</li></ul>
-<p class="quote-alt">Vous préférez écrire ? <a href="{WHATSAPP}" rel="noopener">{ico('wa')} Envoyez une photo de la pièce sur WhatsApp</a></p></div>
-{form_card(source, preset)}</div></section>"""
-
-def crumbs(items):
-    return '<nav class="crumbs" aria-label="Fil d’Ariane">' + ' <span>/</span> '.join(
-        f'<a href="{u(p)}">{E(n)}</a>' if i < len(items) - 1 else f'<span aria-current="page">{E(n)}</span>' for i, (n, p) in enumerate(items)) + '</nav>'
-
-def phero(eb, h1, lead, photo, alt, crumb=None):
-    """Haut de page intérieur : texte sur fond sombre, photo encadrée à droite."""
-    return f"""<section class="phero"><div class="wrap phero-in">
-<div class="phero-txt">{crumbs(crumb) if crumb else ''}{eyebrow(eb)}<h1>{h1}</h1><p class="lead">{lead}</p>{cta_pair()}</div>
-<figure class="phero-ph">{img(photo, alt, sizes='(max-width: 900px) 100vw, 40vw', eager=True)}</figure>
-</div></section><div class="reas-strip"><div class="wrap">{reas()}</div></div>"""
+def quote(source, preset='', h='Parlez-nous de votre projet', form=None, p='Quatre questions, moins d’une minute. Nous vous rappelons pour fixer la visite et le métré, gratuits et sans engagement.'):
+    return f"""<section class="sec alt quote-sec"><div class="w quote"><div class="quote-txt"><h2>{h}</h2><p>{p}</p>
+<p>Vous préférez écrire ?<br><a class="more" href="{WHATSAPP}" rel="noopener">Envoyez une photo de la pièce sur WhatsApp {ico('arrow')}</a></p></div>
+{form or form_card(source, preset)}</div></section>"""
 
 # ------------------------------------------------------------------ pages
 def build_home():
-    body = f"""<section class="hero"><div class="wrap hero-in">
-<div class="hero-txt">{eyebrow('Menuisier en province de Liège')}
-<h1>Mobilier et agencement <strong>sur mesure</strong>, fabriqués dans notre atelier</h1>
-<p class="lead">Dressings, cuisines, bibliothèques, portes et parquets : dessinés pour votre maison, fabriqués à Heusy et posés par notre équipe, de Theux à Spa, Stavelot et Malmedy.</p>
-{cta_pair('#devis')}</div>
-<div class="hero-media"><figure class="hm-a">{img('biblio-fenetre-haut', 'Bibliothèque murale sur mesure autour d’une fenêtre, par Menuiserie HM', sizes='(max-width: 900px) 70vw, 30vw', eager=True)}</figure>
-<figure class="hm-b">{video_atelier()}<figcaption>L’atelier, à Heusy</figcaption></figure></div>
-</div></section>
-<div class="reas-strip"><div class="wrap">{reas()}</div></div>
-
-<section class="sec"><div class="wrap">{intro('Nos savoir-faire', 'Tout le bois de votre intérieur, <strong>par la même équipe</strong>')}
-<div class="svc">
-<a class="svc-row svc-main" href="{u('mobilier-sur-mesure/')}"><span class="svc-n">01</span><div class="svc-t"><h3>Mobilier sur mesure</h3><p>Dressings, cuisines, bibliothèques, meubles TV et salles de bain, jusqu’au plafond et sans place perdue.</p></div><figure>{img('biblio-ouverte', 'Bibliothèque murale sur mesure, portes et tiroirs ouverts', sizes='(max-width: 760px) 100vw, 30vw')}</figure>{ico('arrow', 'i svc-go')}</a>
-<a class="svc-row" href="{u('menuiserie-interieure/')}"><span class="svc-n">02</span><div class="svc-t"><h3>Portes, parquets et habillages</h3><p>Portes intérieures standards ou sur mesure, parquets massifs ou contrecollés, habillages muraux et plafonds bois.</p></div><figure>{img('sejour-parquet', 'Séjour avec parquet et portes intérieures posés par Menuiserie HM', sizes='(max-width: 760px) 100vw, 30vw')}</figure>{ico('arrow', 'i svc-go')}</a>
-<a class="svc-row" href="{u('professionnels/')}"><span class="svc-n">03</span><div class="svc-t"><h3>Professionnels</h3><p>Architectes, entreprises générales, horeca et collectivités : agencements sur plans, avec un devis poste par poste.</p></div><figure>{img('bureau-clair', 'Bureau et rangements sur mesure dans un cabinet professionnel', sizes='(max-width: 760px) 100vw, 30vw')}</figure>{ico('arrow', 'i svc-go')}</a>
-</div></div></section>
-
-<section class="sec sec-paper"><div class="wrap split">
-<div>{intro('Pour les particuliers', 'Des meubles faits pour <strong>vos murs</strong>, au millimètre près', 'Sous un escalier, sous une pente de toit, autour d’une fenêtre : là où un meuble standard laisse de la place perdue, nous dessinons un meuble qui utilise chaque centimètre.')}
-<ul class="ticks"><li>{ico('check')}Bois massif ou panneaux, selon l’usage et votre budget</li><li>{ico('check')}Des maisons rarement d’équerre : chaque meuble est ajusté sur place</li><li>{ico('check')}Une première idée suffit : une photo de la pièce et quelques mesures</li></ul>
-<a class="btn" href="{u('mobilier-sur-mesure/')}">Le mobilier sur mesure {ico('arrow')}</a></div>
-<figure class="split-ph tall">{img('sous-escalier', 'Placard sur mesure sous un escalier', sizes='(max-width: 760px) 100vw, 35vw')}</figure>
-</div></section>
-
-<section class="sec"><div class="wrap">{intro('Réalisations', 'Des projets <strong>fabriqués et posés</strong> par notre équipe')}
-{galerie(['biblio-fenetre', 'cuisine-ilot', 'bureau-orange', 'cuisine-blanche', 'table-chene'])}
-<div class="ctas"><a class="btn" href="{u('realisations/')}">Voir toutes les réalisations {ico('arrow')}</a></div></div></section>
-<section class="sec sec-paper"><div class="wrap split">
-<div>{intro('Avant, après', 'Un dessous d’escalier <strong>devenu une entrée</strong>', 'Un mur abîmé et un espace perdu, remplacés par un banc avec rangement et un habillage en tasseaux.')}
-<a class="btn" href="#devis">Parler de mon projet {ico('arrow')}</a></div>
-{avap('banc-avant', 'banc-apres', 'Dessous d’escalier')}</div></section>
-
-{atelier_band()}
-
-<section class="sec"><div class="wrap">{intro('Notre méthode', 'Votre projet en <strong>cinq étapes</strong>', 'Un déroulé clair, un délai annoncé et un paiement réparti sur le chantier.')}{steps()}</div></section>
-
-<section class="sec sec-paper"><div class="wrap">{intro('Matériaux', 'Le bon matériau pour <strong>chaque usage</strong>')}{materiaux()}</div></section>
-
-{zone_section()}
-{newood_band()}
-<section class="sec sec-dark"><div class="wrap pro-band">
-<div>{eyebrow('Professionnels')}<h2>Un atelier taillé pour les <strong>projets d’envergure</strong></h2>
-<p>Agencements complets, mobilier pour crèches, écoles et bâtiments publics, réalisations pour architectes et bureaux d’études : nous travaillons sur plans, dans le respect de votre planning.</p></div>
-<a class="btn btn-light" href="{u('professionnels/')}">Espace professionnels {ico('arrow')}</a></div></section>
-{quote_section('Accueil')}"""
+    T = [('cuisine-pierre', 'Cuisines', 'mobilier-sur-mesure/#cuisines'), ('armoire-bois', 'Dressings et placards', 'mobilier-sur-mesure/#dressings'),
+         ('biblio-fenetre-haut', 'Bibliothèques et meubles TV', 'mobilier-sur-mesure/#meubles'), ('bureau-clair', 'Bureaux', 'mobilier-sur-mesure/#meubles'),
+         ('sous-escalier', 'Rangements sous escalier', 'mobilier-sur-mesure/#meubles'), ('couloir-portes', 'Portes et parquets', 'menuiserie-interieure/')]
+    tiles = ''.join(f'<a class="tl" href="{u(h)}">{ph(n, "(max-width: 760px) 50vw, 33vw")}<h3>{t}</h3></a>' for n, t, h in T)
+    body = top('Mobilier sur mesure, fabriqué dans notre atelier de Heusy', 'Cuisines, dressings, bibliothèques, portes et parquets. Nous dessinons, fabriquons et posons chez vous, de Theux à Spa, Stavelot et Malmedy.', ['biblio-large'])
+    body += facts()
+    body += f"""<section class="sec"><div class="w">{head2('Ce que nous fabriquons', 'Chaque meuble est dessiné pour la pièce où il va vivre.')}<div class="tls">{tiles}</div></div></section>
+<section class="sec alt"><div class="w cmp-sec">{compare('cmp-avant', 'cmp-apres', 'Dessous d’escalier')}<div><h2>D’un dessous d’escalier à un banc d’entrée</h2>
+<p>Un banc, des rangements fermés et un habillage en tasseaux, à la place d’un mur abîmé. Glissez pour comparer.</p>{link(u('realisations/'), 'Toutes les réalisations')}</div></div></section>
+{atelier()}{steps()}{duo_pro_newood()}{zone()}{quote('Accueil')}"""
     page('', 'Menuisier en province de Liège · Mobilier sur mesure · Menuiserie HM',
          'Menuiserie HM : dressings, cuisines, bibliothèques, portes et parquets sur mesure, fabriqués dans notre atelier de Heusy (Theux) et posés en province de Liège. Visite et devis gratuits.',
-         body, current='', schema=[org_schema()], preload='biblio-fenetre-haut')
+         body, schema=[org_schema()], preload='biblio-large')
+
+def feature(id_, h, txt, pts, photos, btn, flip=False):
+    li = ''.join(f'<li>{x}</li>' for x in pts)
+    pics = ''.join(ph(n, '(max-width: 760px) 50vw, 30vw') for n in photos)
+    return f"""<section class="sec{' alt' if flip else ''}" id="{id_}"><div class="w feat{' flip' if flip else ''}"><div class="feat-ph f{len(photos)}">{pics}</div>
+<div class="feat-txt"><h2>{h}</h2><p>{txt}</p><ul>{li}</ul><a class="btn" href="#devis">{btn}</a></div></div></section>"""
 
 def build_mobilier():
-    tiles = ''.join(f'<li class="tile"><h3>{E(t)}</h3><p>{E(p)}</p></li>' for t, p, _ in MOBILIER)
-    body = phero('Mobilier sur mesure', 'Meubles sur mesure en <strong>province de Liège</strong>',
-                 'Dressings, cuisines, bibliothèques et meubles TV, dessinés pour votre pièce, fabriqués dans notre atelier de Heusy et posés chez vous.',
-                 'biblio-fenetre', 'Bibliothèque murale sur mesure autour d’une fenêtre', [('Accueil', ''), ('Mobilier sur mesure', 'mobilier-sur-mesure/')])
-    body += f"""<section class="sec"><div class="wrap">{intro('Ce que nous fabriquons', 'Du rangement d’entrée à <strong>l’agencement complet</strong>', 'Chaque pièce est dessinée pour votre intérieur, fabriquée dans notre atelier et posée par notre équipe.')}
-<ul class="tiles">{tiles}</ul></div></section>
-
-<section class="sec sec-paper" id="dressings"><div class="wrap split">
-<div>{intro('Dressings et placards', 'Chaque centimètre utilisé, <strong>même sous une pente</strong>', 'Un dressing standard s’arrête à une hauteur fixe et laisse des vides sur les côtés. Le nôtre monte jusqu’au plafond, suit la pente du toit et s’adapte à ce que vous rangez.')}
-<ul class="ticks"><li>{ico('check')}Penderies longues et courtes, tiroirs, étagères à chaussures</li><li>{ico('check')}Portes battantes ou coulissantes, poignées au choix</li><li>{ico('check')}Intérieur mélaminé, façades en plaqué bois ou laquées</li></ul>
-<a class="btn" href="#devis">Devis pour mon dressing {ico('arrow')}</a></div>
-<div class="duo duo-eq"><figure>{img('armoire-bois', 'Armoire murale sur mesure, quatre portes façades bois', sizes='(max-width: 760px) 50vw, 25vw')}</figure><figure>{img('dressing-chene-haut', 'Dressing sur mesure en chêne avec niches et tiroirs', sizes='(max-width: 760px) 50vw, 20vw')}</figure></div>
-</div></section>
-
-<section class="sec" id="cuisines"><div class="wrap split split-rev">
-<div class="duo duo-eq"><figure>{img('cuisine-ilot', 'Cuisine sur mesure avec îlot, façades bois', sizes='(max-width: 760px) 50vw, 25vw')}</figure><figure>{img('cuisine-blanche', 'Cuisine sur mesure blanche et bois, plan de travail noir', sizes='(max-width: 760px) 50vw, 25vw')}</figure></div>
-<div>{intro('Cuisines', 'Dessinées, fabriquées et posées <strong>par la même équipe</strong>', 'Nous dessinons votre cuisine selon votre pièce et votre façon de cuisiner, fabriquons caissons et façades dans notre atelier, puis posons l’ensemble : plan de travail, électroménager intégré, finitions.')}
-<p class="note">Pour l’eau et l’électricité, nous coordonnons des artisans partenaires : vous gardez un seul interlocuteur.</p>
-<a class="btn" href="#devis">Devis pour ma cuisine {ico('arrow')}</a></div>
-</div></section>
-
-<section class="sec sec-paper"><div class="wrap">{intro('Bibliothèques, bureaux, tables', 'Le meuble <strong>dessiné pour la pièce</strong>')}
-{galerie(['biblio-ouverte', 'table-chene', 'bureau-orange', 'sous-escalier', 'banc-apres'])}
-<div class="ctas"><a class="btn" href="{u('realisations/')}">Voir toutes les réalisations {ico('arrow')}</a></div></div></section>
-<section class="sec"><div class="wrap">{intro('Matériaux', 'Le bon matériau pour <strong>chaque usage</strong>', 'Bois massif ou panneaux, nous vous conseillons selon l’usage, l’humidité de la pièce et votre budget.')}{materiaux()}</div></section>
-{atelier_band()}
-<section class="sec"><div class="wrap">{intro('Notre méthode', 'Du métré <strong>à la pose</strong>')}{steps()}</div></section>
-<section class="sec sec-paper"><div class="wrap narrow">{intro('Questions fréquentes', 'Tout savoir sur votre <strong>meuble sur mesure</strong>')}{faq(FAQ_MOBILIER)}</div></section>
-{zone_section()}
-{newood_band()}
-{quote_section('Mobilier sur mesure', h2='Votre meuble <strong>sur mesure</strong>')}"""
+    body = top('Meubles sur mesure en province de Liège', 'Cuisines, dressings, bibliothèques et meubles TV, dessinés pour votre pièce, fabriqués à Heusy et posés par notre équipe.',
+               ['cuisine-pierre', 'armoire-bois', 'biblio-fenetre-haut'], [('Accueil', ''), ('Mobilier sur mesure', 'mobilier-sur-mesure/')])
+    body += facts()
+    body += feature('cuisines', 'Cuisines', 'Nous dessinons votre cuisine selon votre pièce et votre façon de cuisiner, puis nous la fabriquons et la posons entièrement.',
+                    ['Caissons et façades fabriqués à l’atelier', 'Plan de travail et électroménager intégré', 'Eau et électricité coordonnées avec nos partenaires'], ['cuisine-blanche', 'cuisine-ilot'], 'Devis pour ma cuisine')
+    body += feature('dressings', 'Dressings et placards', 'Un dressing standard s’arrête à une hauteur fixe. Le nôtre monte jusqu’au plafond, suit la pente du toit et s’adapte à ce que vous rangez.',
+                    ['Penderies, tiroirs, étagères à chaussures', 'Portes battantes ou coulissantes', 'Poignées et finitions au choix'], ['dressing-chene-haut', 'dressing-chene-face'], 'Devis pour mon dressing', True)
+    body += f"""<section class="sec" id="meubles"><div class="w">{head2('Bibliothèques, bureaux, tables et rangements', 'Meubles TV, salles de bain, entrées, têtes de lit : si la pièce est compliquée, le sur mesure a d’autant plus de sens.')}
+{gal(['biblio-ouverte', 'table-chene', 'sous-escalier', 'bureau-orange', 'banc-apres'])}<p class="after">{link(u('realisations/'), 'Toutes les réalisations')}</p></div></section>
+<section class="sec alt"><div class="w">{head2('Les matériaux', 'Nous vous conseillons selon l’usage, l’humidité de la pièce et votre budget.')}<dl class="mats">{''.join(f'<div><dt>{E(t)}</dt><dd>{E(d)}</dd></div>' for t, d, _ in MATERIAUX)}</dl></div></section>
+{steps()}{faq(FAQ_MOBILIER)}{zone()}{quote('Mobilier sur mesure', h='Votre meuble sur mesure')}"""
     page('mobilier-sur-mesure/', 'Meuble sur mesure, dressing et cuisine · Province de Liège · Menuiserie HM',
          'Dressings, cuisines, bibliothèques, meubles TV et salles de bain sur mesure, fabriqués dans notre atelier de Heusy et posés en province de Liège. Visite et devis gratuits.',
-         body, current='mobilier-sur-mesure/', preload='biblio-fenetre',
+         body, current='mobilier-sur-mesure/', preload='cuisine-pierre',
          schema=[org_schema(), faq_schema(FAQ_MOBILIER), crumb_schema([('Accueil', ''), ('Mobilier sur mesure', 'mobilier-sur-mesure/')])])
 
 def build_interieur():
-    body = phero('Menuiserie intérieure', 'Portes, parquets et habillages, <strong>posés avec soin</strong>',
-                 'Portes intérieures, parquets et habillages bois fabriqués ou posés par notre équipe en province de Liège, assortis à vos meubles.',
-                 'sejour-parquet', 'Séjour rénové avec parquet posé par Menuiserie HM', [('Accueil', ''), ('Menuiserie intérieure', 'menuiserie-interieure/')])
-    body += f"""<section class="sec" id="portes"><div class="wrap split">
-<div>{intro('Portes intérieures', 'À la mesure de <strong>chaque ouverture</strong>', 'Nous posons vos portes intérieures, standards ou fabriquées sur mesure dans notre atelier quand l’ouverture n’a pas une taille courante, ce qui arrive souvent dans les maisons anciennes.')}
-<ul class="ticks"><li>{ico('check')}Portes battantes ou coulissantes</li><li>{ico('check')}Chambranles et ébrasements ajustés sur place</li><li>{ico('check')}Assorties à vos meubles et à vos sols</li></ul></div>
-<figure class="split-ph">{img('couloir-portes', 'Couloir avec portes intérieures et parquet', sizes='(max-width: 760px) 100vw, 45vw')}</figure>
-</div></section>
-<section class="sec sec-paper" id="parquets"><div class="wrap split split-rev">
-<figure class="split-ph">{img('salon-parquet', 'Salon avec parquet posé par Menuiserie HM', sizes='(max-width: 760px) 100vw, 45vw')}</figure>
-<div>{intro('Parquets', 'Massifs, contrecollés ou flottants', 'Nous posons des parquets assortis à vos meubles et à vos portes, avec des plinthes et des finitions soignées.')}
-<a class="btn" href="#devis">Devis pour mon parquet {ico('arrow')}</a></div>
-</div></section>
-<section class="sec" id="habillages"><div class="wrap split">
-<div>{intro('Habillages bois', 'Le bois qui donne du <strong>caractère</strong> à une pièce', 'Habillages muraux, plafonds en lames, niches et mobilier intégré : nous les dessinons comme un ensemble avec le reste de la pièce.')}</div>
-<figure class="split-ph">{img('banc-apres', 'Habillage en tasseaux de bois et banc sous un escalier', sizes='(max-width: 760px) 100vw, 45vw')}</figure>
-</div></section>
-<section class="sec sec-paper"><div class="wrap">{intro('Pour finir vos aménagements', 'Les travaux qui <strong>accompagnent</strong> vos meubles')}
-<ul class="tiles tiles-3"><li class="tile"><h3>Cloisons</h3><p>Pour redécouper une pièce ou créer un dressing fermé.</p></li><li class="tile"><h3>Faux plafonds</h3><p>Pour intégrer l’éclairage et cacher les gaines.</p></li><li class="tile"><h3>Aménagement de grenier</h3><p>Isolation des rampants, habillage et rangements sous pente.</p></li></ul>
-<p class="note center">À l’extérieur aussi : terrasses en bois, bardages, carports et pergolas. <a href="#devis">Demandez-nous</a>.</p></div></section>
-<section class="sec"><div class="wrap narrow">{intro('Questions fréquentes', 'Portes, parquets et <strong>habillages</strong>')}{faq(FAQ_INTERIEUR)}</div></section>
-{zone_section('sec-paper')}
-{quote_section('Menuiserie intérieure', 'Portes ou parquet')}"""
+    body = top('Portes, parquets et habillages bois', 'Une seule équipe pour les portes, les sols et les finitions, assortis à vos meubles, en province de Liège.',
+               ['sejour-parquet', 'banc-apres', 'cadre-vitre'], [('Accueil', ''), ('Menuiserie intérieure', 'menuiserie-interieure/')])
+    body += facts()
+    body += feature('portes', 'Portes intérieures', 'Dans les maisons anciennes, les ouvertures ont rarement une taille courante. Nous posons des portes standards ou nous les fabriquons à la bonne mesure.',
+                    ['Portes battantes ou coulissantes', 'Chambranles et ébrasements ajustés sur place', 'Cadres vitrés intérieurs en bois'], ['couloir-portes', 'cadre-cuisine'], 'Devis pour mes portes')
+    body += feature('parquets', 'Parquets', 'Nous posons des parquets massifs, contrecollés ou flottants, avec les plinthes et les finitions.',
+                    ['Assortis à vos portes et à vos meubles', 'Plinthes et seuils compris', 'Pose dans toute la maison ou pièce par pièce'], ['salon-parquet'], 'Devis pour mon parquet', True)
+    body += f"""<section class="sec" id="habillages"><div class="w cmp-sec">{compare('cmp-avant', 'cmp-apres', 'Dessous d’escalier')}<div><h2>Habillages bois</h2><p>Murs, plafonds en lames, tasseaux et niches : nous les dessinons avec le reste de la pièce. Ici, un habillage en tasseaux autour d’un banc de rangement.</p>
+<p>Nous réalisons aussi les cloisons, les faux plafonds et l’aménagement de grenier qui accompagnent vos meubles. À l’extérieur : terrasses en bois, bardages, carports et pergolas.</p></div></div></section>
+{steps()}{faq(FAQ_INTERIEUR)}{zone()}{quote('Menuiserie intérieure', 'Portes ou parquet')}"""
     page('menuiserie-interieure/', 'Menuiserie intérieure · Portes, parquets, habillages bois · Liège · Menuiserie HM',
          'Portes intérieures sur mesure, parquets massifs ou contrecollés et habillages bois posés par notre équipe autour de Theux, Spa et Stavelot. Visite et devis gratuits.',
          body, current='menuiserie-interieure/', preload='sejour-parquet',
          schema=[org_schema(), faq_schema(FAQ_INTERIEUR), crumb_schema([('Accueil', ''), ('Menuiserie intérieure', 'menuiserie-interieure/')])])
 
+def build_realisations():
+    P = [('Bibliothèque murale autour d’une fenêtre', 'Portes, grands tiroirs et niches bois, assemblés une première fois à l’atelier.', ['biblio-large', 'biblio-ouverte', 'biblio-montage'], 'lead'),
+         ('Cuisine et rangements assortis', 'Cuisine en angle contre le mur en pierre, îlot et armoire murale.', ['cuisine-pierre', 'cuisine-ilot', 'armoire-bois', 'ilot-niches'], ''),
+         ('Bureaux et cabinets', 'Plans de travail, tiroirs et rangements adaptés à chaque poste.', ['bureau-orange', 'bureau-clair', 'bureau-face'], ''),
+         ('Cuisine blanche et bois', 'La cuisine et les placards sous l’escalier se suivent dans le même passage.', ['cuisine-blanche', 'sous-escalier'], ''),
+         ('Grande table en chêne', 'Plateau aux angles arrondis, pied habillé avec une trappe.', ['table-chene', 'table-detail'], ''),
+         ('Séjour rénové', 'Parquet, plinthes et portes intérieures.', ['sejour-parquet', 'salon-parquet', 'couloir-portes'], ''),
+         ('Portillon refait', 'L’ancien portillon à gauche, le nouveau à droite.', ['portillon-avant', 'portillon-apres'], ''),
+         ('Dressing en chêne', 'Portes, niches et tiroirs sur toute la longueur du mur.', ['dressing-chene-haut', 'dressing-chene-face'], '')]
+    body = f"""<section class="top top-only"><div class="w">{crumbs([('Accueil', ''), ('Réalisations', 'realisations/')])}<div class="top-txt"><h1>Réalisations</h1><div><p class="lead">Des meubles et des aménagements dessinés, fabriqués et posés par notre équipe.</p></div></div></div></section>
+<section class="sec sec-first"><div class="w cmp-sec">{compare('cmp-avant', 'cmp-apres', 'Dessous d’escalier')}<div><h2>Banc d’entrée sous escalier</h2><p>Un banc, des rangements fermés et un habillage en tasseaux. Glissez pour comparer avant et après.</p></div></div></section>"""
+    small = []
+    def flush():
+        nonlocal body, small
+        if small: body += '<section class="sec proj"><div class="w pair-proj">' + ''.join(small) + '</div></section>'; small = []
+    for t, d, n, c in P:
+        if len(n) == 2:
+            small.append(f'<article>{gal(n)}<h2>{E(t)}</h2><p>{E(d)}</p></article>')
+            if len(small) == 2: flush()
+        else:
+            flush(); body += f'<section class="sec proj"><div class="w"><article>{gal(n, c)}<h2>{E(t)}</h2><p>{E(d)}</p></article></div></section>'
+    flush()
+    body += quote('Réalisations')
+    page('realisations/', 'Réalisations : cuisines, bibliothèques, bureaux sur mesure · Menuiserie HM',
+         'Cuisines, bibliothèques, dressings, bureaux, tables et parquets réalisés par Menuiserie HM en province de Liège, avec photos avant et après.',
+         body, current='realisations/', schema=[org_schema(), crumb_schema([('Accueil', ''), ('Réalisations', 'realisations/')])])
+
 def build_pro():
-    domaines = [('Architectes et bureaux d’études', 'Nous réalisons vos plans au millimètre : lecture des détails, validation des finitions, pose coordonnée avec les autres corps de métier.'),
-                ('Maisons haut de gamme', 'Agencement complet : cuisine, dressings, bibliothèques, portes et habillages, dessinés comme un ensemble.'),
-                ('Horeca et commerces', 'Comptoirs, banquettes, étagères et habillages qui tiennent le rythme d’un usage intensif.'),
-                ('Collectivités', 'Rangements, casiers, bancs et comptoirs d’accueil pour crèches, écoles et bâtiments publics.'),
-                ('Sous-traitance', 'Menuiserie intérieure et mobilier pour les entreprises générales, sur plans et dans votre planning.')]
-    tiles = ''.join(f'<li class="tile"><h3>{E(t)}</h3><p>{E(p)}</p></li>' for t, p in domaines)
-    etapes = [('Vos plans', 'Plans, détails et cahier des charges. Réponse sous 48 heures ouvrables.'), ('Offre de prix', 'Un chiffrage poste par poste, avec nos remarques techniques.'),
-              ('Validation', 'Matériaux, finitions et détails d’exécution validés avec vous.'), ('Fabrication', 'Dans notre atelier de Heusy, selon le planning convenu.'),
-              ('Pose et réception', 'Coordonnée avec les autres corps de métier.')]
-    st = '<ol class="steps">' + ''.join(f'<li class="step"><span class="step-n">{i + 1:02d}</span><h3>{E(t)}</h3><p>{E(p)}</p></li>' for i, (t, p) in enumerate(etapes)) + '</ol>'
-    body = f"""<section class="phero phero-pro"><div class="wrap phero-in">
-<div class="phero-txt">{crumbs([('Accueil', ''), ('Professionnels', 'professionnels/')])}{eyebrow('Professionnels')}
-<h1>Agencement sur mesure pour <strong>les professionnels</strong></h1>
-<p class="lead">Architectes, bureaux d’études, entreprises générales, horeca et collectivités : un atelier et une équipe pour réaliser vos plans au millimètre, en province de Liège et au Grand-Duché de Luxembourg. Un interlocuteur unique et un devis clair poste par poste.</p>
-<div class="ctas"><a class="btn" href="#devis">Nous envoyer vos plans {ico('arrow')}</a><a class="btn btn-ghost" href="tel:{PHONE_INTL}">{ico('phone')} {PHONE_DISPLAY}</a></div></div>
-<figure class="phero-ph">{img('atelier-scie', 'Atelier de Menuiserie HM à Heusy', sizes='(max-width: 900px) 100vw, 40vw', eager=True)}</figure>
-</div></section>
-<section class="sec"><div class="wrap">{intro('Nos domaines', 'Des projets <strong>de toutes tailles</strong>')}<ul class="tiles tiles-3">{tiles}</ul></div></section>
-<section class="sec sec-paper"><div class="wrap">{intro('Réalisations', 'Des aménagements <strong>faits pour leur lieu</strong>')}{galerie(['bureau-orange', 'bureau-clair', 'biblio-fenetre-haut'], 'gal-3')}</div></section>
-<section class="sec"><div class="wrap">{intro('Notre méthode', 'Un déroulé clair, <strong>du plan à la réception</strong>')}{st}</div></section>
-{atelier_band()}
-<section class="sec sec-quote"><div class="wrap quote">
-<div class="quote-txt">{eyebrow('Offre de prix')}<h2>Un projet <strong>professionnel</strong> ?</h2><p>Envoyez-nous vos plans : nous revenons vers vous sous 48 heures ouvrables avec nos questions ou un premier chiffrage.</p>
-<ul class="ticks"><li>{ico('check')}Lecture des plans et des détails</li><li>{ico('check')}Chiffrage poste par poste</li><li>{ico('check')}Fabrication dans notre atelier de Heusy</li></ul></div>
-{pro_form()}</div></section>"""
+    D = [('Architectes et bureaux d’études', 'Nous réalisons vos plans : lecture des détails, validation des finitions, pose coordonnée avec les autres corps de métier.'),
+         ('Entreprises générales', 'Menuiserie intérieure et mobilier en sous-traitance, sur plans et dans votre planning.'),
+         ('Horeca et commerces', 'Comptoirs, banquettes, étagères et habillages prévus pour un usage intensif.'),
+         ('Collectivités', 'Rangements, casiers, bancs et comptoirs d’accueil pour crèches, écoles et bâtiments publics.')]
+    S = [('Vos plans', 'Plans, détails et cahier des charges. Réponse sous 48 heures ouvrables.', None), ('Offre de prix', 'Un chiffrage poste par poste, avec nos remarques techniques.', None),
+         ('Validation', 'Matériaux, finitions et détails d’exécution validés avec vous.', None), ('Fabrication', 'Dans notre atelier de Heusy, selon le planning convenu.', None), ('Pose et réception', 'Coordonnée avec les autres corps de métier.', None)]
+    body = top('Agencement sur mesure pour les professionnels', 'Architectes, entreprises générales, horeca et collectivités : un atelier et une équipe pour réaliser vos plans, en province de Liège et au Grand-Duché de Luxembourg.',
+               ['bureau-clair', 'biblio-fenetre-haut', 'bureau-orange'], [('Accueil', ''), ('Professionnels', 'professionnels/')], 'Envoyer vos plans')
+    body += f"""<section class="sec"><div class="w">{head2('Pour qui nous travaillons')}<dl class="mats">{''.join(f'<div><dt>{E(t)}</dt><dd>{E(d)}</dd></div>' for t, d in D)}</dl></div></section>
+{atelier()}{steps(S, 'Du plan à la réception')}{quote('', h='Un projet à chiffrer ?', form=pro_form(), p='Envoyez-nous vos plans. Nous revenons vers vous sous 48 heures ouvrables avec nos questions ou un premier chiffrage.')}"""
     page('professionnels/', 'Menuiserie et agencement sur mesure pour les professionnels · Menuiserie HM',
          'Agencements intérieurs, mobilier fixe et menuiserie sur plans pour architectes, entreprises générales, horeca et collectivités, en province de Liège et au Luxembourg.',
-         body, current='professionnels/', preload='atelier-scie',
-         schema=[org_schema(), crumb_schema([('Accueil', ''), ('Professionnels', 'professionnels/')])])
+         body, current='professionnels/', preload='bureau-clair', schema=[org_schema(), crumb_schema([('Accueil', ''), ('Professionnels', 'professionnels/')])])
 
 def build_contact():
-    body = f"""<section class="phero phero-sm"><div class="wrap">{crumbs([('Accueil', ''), ('Contact', 'contact/')])}{eyebrow('Contact')}
-<h1>Parlons de <strong>votre projet</strong></h1><p class="lead">La visite et le devis sont gratuits. Réponse sous 48 heures ouvrables.</p></div></section>
-<section class="sec sec-quote"><div class="wrap quote">
-<div class="quote-txt"><ul class="contact-list">
-<li>{ico('phone')}<div><strong>Téléphone</strong><a href="tel:{PHONE_INTL}">{PHONE_DISPLAY}</a></div></li>
-<li>{ico('wa')}<div><strong>WhatsApp</strong><a href="{WHATSAPP}" rel="noopener">Envoyer une photo de la pièce</a></div></li>
-<li>{ico('mail')}<div><strong>E-mail</strong><a href="mailto:{EMAIL}">{EMAIL}</a></div></li>
-<li>{ico('pin')}<div><strong>Adresse</strong><span>{ADDRESS[0]}, {ADDRESS[1]} {ADDRESS[2]}</span><span class="muted">Atelier à Heusy</span></div></li>
-<li>{ico('clock')}<div><strong>Horaires</strong><span>{HOURS[0].upper() + HOURS[1:]}</span></div></li></ul></div>
-{form_card('Contact')}</div></section>
-{zone_section('sec-paper')}"""
+    body = f"""<section class="sec quote-sec contact"><div class="w quote"><div class="quote-txt">{crumbs([('Accueil', ''), ('Contact', 'contact/')])}<h1>Contact</h1><p class="lead">La visite et le devis sont gratuits. Nous répondons sous 48 heures ouvrables.</p>
+<dl class="coord"><div><dt>Téléphone</dt><dd><a href="tel:{PHONE_INTL}">{PHONE_DISPLAY}</a></dd></div><div><dt>WhatsApp</dt><dd><a href="{WHATSAPP}" rel="noopener">Envoyer une photo de la pièce</a></dd></div>
+<div><dt>E-mail</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd></div><div><dt>Adresse</dt><dd>{ADDRESS[0]}, {ADDRESS[1]} {ADDRESS[2]}<br>Atelier à Heusy</dd></div><div><dt>Horaires</dt><dd>{HOURS[0].upper() + HOURS[1:]}</dd></div></dl></div>
+{form_card('Contact')}</div></section>{zone()}"""
     page('contact/', 'Contact et devis gratuit · Menuiserie HM · Theux', 'Contactez Menuiserie HM à Theux (Heusy) : téléphone, WhatsApp, e-mail ou formulaire de devis. Visite et devis gratuits.',
          body, current='contact/', schema=[org_schema()])
 
 def build_lp(lp):
-    body = f"""<section class="lp-hero" id="top"><div class="wrap lp-in">
-<div class="lp-head">{eyebrow('Menuisier en province de Liège')}<h1>{lp['h1']}</h1><p class="lead">{lp['lead']}</p></div>
-<div class="lp-form">{form_card(lp['source'], lp['preset'])}</div>
-<div class="lp-more"><figure class="lp-ph">{img(lp['photo'], 'Réalisation Menuiserie HM', sizes='(max-width: 900px) 100vw, 45vw', eager=True)}</figure>
-{reas()}</div>
-</div></section>
-<section class="sec"><div class="wrap">{intro('Réalisations', 'Fabriqués et posés <strong>par notre équipe</strong>')}{galerie(lp['galerie'], 'gal-' + str(len(lp['galerie'])))}</div></section>
-{atelier_band()}
-<section class="sec"><div class="wrap">{intro('Notre méthode', 'Du métré <strong>à la pose</strong>')}{steps()}</div></section>
-<section class="sec sec-paper"><div class="wrap">{intro('Matériaux', 'Le bon matériau pour <strong>chaque usage</strong>')}{materiaux()}</div></section>
-{zone_section()}
-<section class="sec sec-paper"><div class="wrap narrow">{intro('Questions fréquentes', 'Avant de <strong>demander votre devis</strong>')}{faq(FAQ_INTERIEUR if 'interieure' in lp['slug'] else FAQ_MOBILIER)}</div></section>
-{newood_band()}
-<section class="sec sec-dark lp-end"><div class="wrap center">{eyebrow('Devis gratuit')}<h2>Votre projet mérite <strong>un vrai sur mesure</strong></h2>
-<div class="ctas center"><a class="btn" href="#devis">Demander mon devis {ico('arrow')}</a><a class="btn btn-ghost" href="tel:{PHONE_INTL}">{ico('phone')} {PHONE_DISPLAY}</a></div></div></section>"""
+    body = f"""<section class="lp"><div class="w lp-in"><div class="lp-head"><h1>{lp['h1'].replace('<strong>', '').replace('</strong>', '')}</h1><p class="lead">{lp['lead']}</p></div>
+<div class="lp-form">{form_card(lp['source'], lp['preset'])}</div>{ph(lp['photo'], '(max-width: 900px) 100vw, 50vw', eager=True, cls='lp-ph')}</div></section>
+{facts()}<section class="sec"><div class="w">{head2('Fabriqués et posés par notre équipe')}{gal(lp['galerie'])}</div></section>
+{atelier()}{steps()}{faq(FAQ_INTERIEUR if 'interieure' in lp['slug'] else FAQ_MOBILIER)}{zone()}
+<section class="sec lp-end"><div class="w"><h2>La visite et le devis sont gratuits</h2>{cta('Demander mon devis')}<p>Un budget de moins de 1 000 € ? <a href="{NEWOOD}" rel="noopener">Newood, notre sur mesure en kit</a>, est fait pour vous.</p></div></section>"""
     page(lp['slug'], lp['title'], lp['desc'], body, lp=True, index=False, preload=lp['photo'])
 
 def simple(path, title, desc, h1, content, index=True):
-    body = f'<section class="phero phero-sm"><div class="wrap">{eyebrow(BRAND)}<h1>{h1}</h1></div></section><section class="sec"><div class="wrap narrow prose">{content}</div></section>'
-    page(path, title, desc, body, index=index)
+    page(path, title, desc, f'<section class="sec"><div class="w prose"><h1>{h1}</h1>{content}</div></section>', index=index)
 
 def build_legal():
     simple('mentions-legales/', 'Mentions légales · Menuiserie HM', 'Mentions légales du site de Menuiserie HM.', 'Mentions légales', f"""
@@ -553,15 +438,12 @@ def build_legal():
 <h2>Mesure d’audience</h2><p>Ce site peut utiliser des outils de mesure d’audience et de suivi publicitaire (Google) qui ne s’activent qu’avec votre accord.</p>""")
 
 def build_merci():
-    body = f"""<section class="phero phero-sm merci"><div class="wrap center">{ico('check', 'i merci-i')}<h1>Merci, votre demande <strong>est bien envoyée</strong></h1>
-<p class="lead">Nous vous recontactons sous 48 heures ouvrables pour fixer la visite et le métré.</p>
-<p>Vous pouvez déjà nous envoyer des photos de la pièce sur WhatsApp : ça nous aide à préparer la visite.</p>
-<div class="ctas center"><a class="btn" href="{WHATSAPP}" rel="noopener">{ico('wa')} Envoyer des photos</a><a class="btn btn-ghost" href="{u()}">Retour à l’accueil</a></div></div></section>"""
+    body = f"""<section class="sec msg"><div class="w"><h1>Merci, votre demande est envoyée</h1><p class="lead">Nous vous recontactons sous 48 heures ouvrables pour fixer la visite et le métré. En attendant, des photos de la pièce nous aident à la préparer.</p>
+<div class="ctas"><a class="btn" href="{WHATSAPP}" rel="noopener">Envoyer des photos sur WhatsApp</a><a class="btn btn-2" href="{u()}">Retour à l’accueil</a></div></div></section>"""
     page('merci/', 'Merci · Menuiserie HM', 'Votre demande de devis est bien envoyée.', body, index=False)
 
 def build_404():
-    body = f'<section class="phero phero-sm"><div class="wrap center"><h1>Page <strong>introuvable</strong></h1><p class="lead">Cette page n’existe pas ou a été déplacée.</p><div class="ctas center"><a class="btn" href="{u()}">Retour à l’accueil</a></div></div></section>'
-    page('404.html', 'Page introuvable · Menuiserie HM', 'Page introuvable.', body, index=False)
+    page('404.html', 'Page introuvable · Menuiserie HM', 'Page introuvable.', f'<section class="sec msg"><div class="w"><h1>Page introuvable</h1><p class="lead">Cette page n’existe pas ou a été déplacée.</p><div class="ctas"><a class="btn" href="{u()}">Retour à l’accueil</a></div></div></section>', index=False)
 
 HTACCESS = """ErrorDocument 404 /404.html
 Options -Indexes

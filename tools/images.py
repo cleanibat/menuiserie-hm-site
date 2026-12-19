@@ -8,7 +8,7 @@ Photos réelles de Menuiserie HM (ancien site menuiserie-hm.com et newood.be) :
 Photos du Drive d'Hugo (19/12/2026) : toutes les autres. Copiées en 1800 px sans EXIF ni GPS (maisons de clients).
 """
 import os, json
-from PIL import Image
+from PIL import Image, ImageEnhance
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'sources')
@@ -22,6 +22,10 @@ PHOTOS = {
     'dressing-chene-porte': ('dressing-chene-duo.webp', (0.5, 0, 1, 1)),
     'plafond-bois': ('habillage-salle-4.webp', (0, 0, 1, 0.56)),
     'atelier-scie': ('atelier-scie.jpg', (0, 0.12, 1, 0.92)),
+    'biblio-large': ('biblio-large.jpg', (0, 0.06, 1, 0.97)),
+    'biblio-montage': ('biblio-montage.jpg', (0, 0.12, 1, 0.87)),
+    'cmp-avant': ('cmp-avant.jpg', None),
+    'cmp-apres': ('cmp-apres.jpg', None),
     'biblio-fenetre': ('biblio-fenetre.jpg', None),
     'biblio-fenetre-haut': ('biblio-fenetre-haut.jpg', None),
     'biblio-ouverte': ('biblio-ouverte.jpg', None),
@@ -43,9 +47,13 @@ PHOTOS = {
     'sejour-parquet': ('sejour-parquet.jpg', None),
     'salon-parquet': ('salon-parquet.jpg', None),
     'couloir-portes': ('couloir-portes.jpg', None),
+    'bureau-face': ('bureau-face.jpg', None),
+    'cadre-cuisine': ('cadre-cuisine.jpg', None),
     'cadre-vitre': ('cadre-vitre.jpg', None),
 }
-WIDTHS = (480, 960, 1600)
+# Correction d'exposition légère pour les photos prises dans une pièce sombre
+LUM = {'biblio-large': 1.14, 'biblio-ouverte': 1.08, 'biblio-fenetre-haut': 1.1, 'cuisine-pierre': 1.06}
+WIDTHS = (480, 960, 1600, 2400)
 
 def crop(im, box):
     if not box: return im
@@ -57,6 +65,7 @@ def main():
     sizes = {}
     for name, (f, box) in PHOTOS.items():
         im = crop(Image.open(os.path.join(SRC, f)).convert('RGB'), box)
+        if name in LUM: im = ImageEnhance.Brightness(im).enhance(LUM[name])
         w, h = im.size
         sizes[name] = [w, h]
         made = [tw for tw in WIDTHS if tw < w] + ([w] if w <= WIDTHS[-1] else [])
@@ -89,11 +98,11 @@ def main():
     # Favicon et icônes : le monogramme sur fond clair
     mono = dark.crop(bbox)
     for s in (180, 192, 512):
-        bg = Image.new('RGBA', (s, s), (246, 242, 236, 255))
+        bg = Image.new('RGBA', (s, s), (255, 255, 255, 255))
         m = mono.copy(); m.thumbnail((int(s * 0.78), int(s * 0.78)), Image.LANCZOS)
         bg.alpha_composite(m, ((s - m.width) // 2, (s - m.height) // 2))
         bg.convert('RGB').save(os.path.join(OUT, f'icon-{s}.png'))
-    bg = Image.new('RGBA', (48, 48), (246, 242, 236, 255)); m = mono.copy(); m.thumbnail((42, 42), Image.LANCZOS)
+    bg = Image.new('RGBA', (48, 48), (255, 255, 255, 255)); m = mono.copy(); m.thumbnail((42, 42), Image.LANCZOS)
     bg.alpha_composite(m, ((48 - m.width) // 2, (48 - m.height) // 2))
     bg.convert('RGB').save(os.path.join(ROOT, 'favicon.ico'), sizes=[(48, 48)])
 

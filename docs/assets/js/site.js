@@ -25,6 +25,12 @@
     vids.forEach(function (v) { io.observe(v); });
   }
 
+  // Comparateur avant / après
+  d.querySelectorAll('.cmp').forEach(function (c) {
+    var r = c.querySelector('input');
+    r.addEventListener('input', function () { c.style.setProperty('--x', r.value + '%'); });
+  });
+
   // Origine de la visite (gclid, utm) gardée 90 jours et jointe à la demande
   var KEY = 'hm_origine', now = Date.now(), q = new URLSearchParams(location.search);
   try {

@@ -23,6 +23,12 @@ Site statique (HTML/CSS/JS, sans CMS) généré par `build.py` à partir de `src
 Redirections prévues dans `.htaccess` pour les anciennes adresses du .com (`/fr/page/...`), utiles si le .com est un jour pointé ici.
 Jamais d'escaliers (pose seulement sur demande) ni de fenêtres / châssis : demandé par Hugo à l'appel du 17/12.
 
+## Design (refait le 19/12/2026, 3e version)
+Aymeric a rejeté le fond noir puis le fond crème avec petits titres espacés, icônes et numéros. Parti pris actuel : fond blanc, grandes photos d'Hugo, police Instrument Sans, orange du logo réservé aux boutons, aucun effet décoratif.
+- Comparateur avant/après à glisser (`.cmp`) : les deux photos doivent avoir le même cadre, voir `tools/recaler.py`.
+- Section « Monté à l'atelier, puis posé chez vous » : le même meuble photographié aux deux endroits.
+- Deux sections blanches qui se suivent n'ont qu'une marge entre elles (règle dans `site.css`).
+
 ## Conversion et suivi
 - Formulaire en 4 étapes (`id="devis-form"`) : projet → **budget par tranches** (moins de 1 000 €, 1 000-5 000, 5 000-10 000, plus de 10 000, validées à l'appel) → commune, délai, photos → nom, téléphone, e-mail facultatif, case « recontact par WhatsApp ».
 - Moins de 1 000 € : le formulaire s'arrête et renvoie vers Newood (newood.be), comme convenu à l'appel.
