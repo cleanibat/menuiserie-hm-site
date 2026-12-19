@@ -118,11 +118,5 @@ def main():
     og.paste(lg, (80, (630 - lg.height) // 2), lg)
     og.save(os.path.join(OUT, 'og-menuiserie-hm.jpg'), quality=84)
 
-    # Vidéo de l'atelier : copiée telle quelle (12 s, 720x1280, sans son) + image d'attente
-    import shutil
-    os.makedirs(os.path.join(ROOT, 'assets/video'), exist_ok=True)
-    shutil.copy(os.path.join(SRC, 'atelier-scie.mp4'), os.path.join(ROOT, 'assets/video/atelier.mp4'))
-    Image.open(os.path.join(SRC, 'atelier-scie.jpg')).convert('RGB').save(os.path.join(ROOT, 'assets/video/atelier.webp'), 'WEBP', quality=78)
-
 if __name__ == '__main__':
     main()

@@ -22,7 +22,7 @@ ZONE_SVG = open(os.path.join(ROOT, 'src/zone.svg')).read()
 E = html.escape
 SITEMAP = []
 # Point de cadrage (object-position) par photo
-FOCUS = {'dressing-chene-haut': (40, 55), 'dressing-chene-face': (45, 50), 'plafond-bois': (50, 40),
+FOCUS = {'menuisier': (62, 45), 'dressing-chene-haut': (40, 55), 'dressing-chene-face': (45, 50), 'plafond-bois': (50, 40),
          'atelier-scie': (50, 60), 'biblio-fenetre': (45, 55), 'biblio-fenetre-haut': (50, 60), 'armoire-bois': (50, 62),
          'cuisine-ilot': (50, 75), 'cuisine-blanche': (50, 62), 'sous-escalier': (40, 55), 'banc-apres': (50, 60), 'banc-avant': (50, 60),
          'couloir-portes': (50, 60), 'sejour-parquet': (50, 68), 'salon-parquet': (50, 65), 'bureau-clair': (55, 55), 'bureau-orange': (55, 60),
@@ -64,10 +64,6 @@ def img(name, alt='', sizes='(max-width: 760px) 100vw, 50vw', eager=False, cls='
     style = f' style="object-position:{fx}% {fy}%"' if (fx, fy) != (50, 50) else ''
     c = f' class="{cls}"' if cls else ''
     return f'<img{c} src="{u(f"assets/img/{name}-{src}.webp")}" srcset="{srcset(name)}" sizes="{sizes}" width="{w}" height="{h}" alt="{E(alt)}" {attrs}{style}>'
-
-def video_atelier(cls='atelier-video'):
-    return (f'<video class="{cls}" src="{u("assets/video/atelier.mp4")}" poster="{u("assets/video/atelier.webp")}" '
-            'muted loop playsinline preload="none" data-autoplay aria-label="Notre atelier de Heusy : la scie à format"></video>')
 
 # ------------------------------------------------------------------ tête de page
 def head(title, desc, path, schema=None, index=True, preload=None):
@@ -330,7 +326,7 @@ def build_home():
     cartes = ''.join(f'<a href="{u(h)}"><figure>{im(n, "(max-width: 900px) 50vw, 30vw")}</figure><h3>{E(t)}</h3><p>{E(d)}</p></a>' for t, d, n, h in CARTES)
     body = f"""<section class="acc"><div class="acc-t"><h1>Votre menuisier à Heusy, Theux et Spa</h1><p>Cuisines, dressings, bibliothèques, portes et parquets sur mesure. Nous prenons les mesures chez vous, fabriquons dans notre atelier et venons poser.</p>
 <div class="duo-b"><a class="btn btn-w" href="#devis">Demander un devis gratuit</a><a class="btn btn-l" href="tel:{PHONE_INTL}">{PHONE_DISPLAY}</a></div>{note()}</div>
-<div class="acc-v"><video src="{u('assets/video/menuisier.mp4')}" poster="{u('assets/img/menuisier-1280.webp')}" muted loop playsinline preload="none" data-autoplay aria-label="Menuisier de l’équipe en train de poncer une table en chêne dans l’atelier de Heusy"></video></div></section>
+<figure class="acc-v">{im('menuisier', '(max-width: 900px) 100vw, 54vw', eager=True)}</figure></section>
 {faits()}
 <section class="sec serv"><h2>Ce que nous faisons chez vous</h2><div class="cartes">{cartes}</div></section>
 {avis()}{bande(BANDE)}{atelier()}{compare()}{steps(h='Comment ça se passe')}{zone()}{faq(FAQ_MOBILIER[:1] + FAQ_MOBILIER[2:3] + FAQ_MOBILIER[4:], 'Les questions qu’on nous pose')}{deux()}{quote('Accueil')}"""
@@ -455,7 +451,6 @@ RewriteRule ^fr/page/configurateur-3d-newood/?$ https://newood.be/ [L,R=301]
   ExpiresActive On
   ExpiresByType image/webp "access plus 1 year"
   ExpiresByType image/png "access plus 1 year"
-  ExpiresByType video/mp4 "access plus 1 year"
   ExpiresByType font/woff2 "access plus 1 year"
   ExpiresByType text/css "access plus 1 year"
   ExpiresByType application/javascript "access plus 1 year"
@@ -486,7 +481,6 @@ def main():
     os.makedirs(OUT)
     shutil.copytree(os.path.join(ROOT, 'assets/img'), os.path.join(OUT, 'assets/img'), ignore=shutil.ignore_patterns('sizes.json'))
     shutil.copytree(os.path.join(ROOT, 'assets/fonts'), os.path.join(OUT, 'assets/fonts'))
-    shutil.copytree(os.path.join(ROOT, 'assets/video'), os.path.join(OUT, 'assets/video'))
     os.makedirs(os.path.join(OUT, 'assets/css')); os.makedirs(os.path.join(OUT, 'assets/js'))
     shutil.copy(os.path.join(ROOT, 'src/site.css'), os.path.join(OUT, 'assets/css/site.css'))
     shutil.copy(os.path.join(ROOT, 'src/site.js'), os.path.join(OUT, 'assets/js/site.js'))

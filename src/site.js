@@ -11,19 +11,7 @@
     burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
   });
 
-  // Vidéo de l'atelier : lecture quand elle est visible, jamais si l'utilisateur limite les animations
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var vids = d.querySelectorAll('video[data-autoplay]');
-  if (!still && 'IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        var v = e.target;
-        if (e.isIntersecting) { if (v.preload === 'none') { v.preload = 'auto'; } var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-        else v.pause();
-      });
-    }, { threshold: 0.25 });
-    vids.forEach(function (v) { io.observe(v); });
-  }
 
   // Comparateur avant / après
   d.querySelectorAll('.cmp').forEach(function (c) {
