@@ -23,11 +23,13 @@ Site statique (HTML/CSS/JS, sans CMS) généré par `build.py` à partir de `src
 Redirections prévues dans `.htaccess` pour les anciennes adresses du .com (`/fr/page/...`), utiles si le .com est un jour pointé ici.
 Jamais d'escaliers (pose seulement sur demande) ni de fenêtres / châssis : demandé par Hugo à l'appel du 17/12.
 
-## Design (refait le 19/12/2026, 3e version)
-Aymeric a rejeté le fond noir puis le fond crème avec petits titres espacés, icônes et numéros. Parti pris actuel : fond blanc, grandes photos d'Hugo, police Instrument Sans, orange du logo réservé aux boutons, aucun effet décoratif.
-- Comparateur avant/après à glisser (`.cmp`) : les deux photos doivent avoir le même cadre, voir `tools/recaler.py`.
-- Section « Monté à l'atelier, puis posé chez vous » : le même meuble photographié aux deux endroits.
-- Deux sections blanches qui se suivent n'ont qu'une marge entre elles (règle dans `site.css`).
+## Design (4e version, 19/12/2026)
+Aymeric a rejeté le fond noir, le fond crème à petits titres, puis la version blanche à photo rognée (« horrible »). Version actuelle faite avec Taste Skill 2.6 (github.com/Leonxlnx/taste-skill, licence MIT, installé sous `~/.claude/skills/design-taste-frontend`).
+- Couleur : l'orange du logo, en grands aplats. C'est presque celui du mur peint du bureau photographié chez un client.
+- Accueil : panneau orange entre deux photos pleine hauteur, qui s'écartent comme deux portes au chargement.
+- « Ouvrez les portes » : même bibliothèque photographiée fermée puis ouverte, calée au pixel (`tools/recaler.py`).
+- Liste des meubles en très grand, la photo change au survol. Bande de réalisations à hauteurs variées, posées sur la même ligne.
+- Règles : photos entières (jamais un bandeau rogné sous le titre), tailles variées, pas de petits titres au-dessus des titres, pas d'icônes décoratives, pas de numéros. Police Familjen Grotesk (OFL).
 
 ## Conversion et suivi
 - Formulaire en 4 étapes (`id="devis-form"`) : projet → **budget par tranches** (moins de 1 000 €, 1 000-5 000, 5 000-10 000, plus de 10 000, validées à l'appel) → commune, délai, photos → nom, téléphone, e-mail facultatif, case « recontact par WhatsApp ».

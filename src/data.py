@@ -96,8 +96,8 @@ LPS = [
         'desc': 'Dressings, cuisines, bibliothèques et meubles TV fabriqués dans notre atelier de Heusy et posés chez vous. Visite et devis gratuits.',
         'h1': 'Votre meuble sur mesure, <strong>fabriqué dans notre atelier</strong> et posé chez vous',
         'lead': 'Dressings, cuisines, bibliothèques et meubles TV dessinés pour votre pièce, de Theux à Spa, Stavelot et Malmedy. Visite et devis gratuits.',
-        'photo': 'biblio-fenetre',
-        'galerie': ['cuisine-ilot', 'armoire-bois', 'bureau-orange', 'sous-escalier'],
+        'photo': 'cuisine-pierre',
+        'bande': ['cuisine-pierre', 'table-chene', 'bureau-orange', 'sous-escalier', 'dressing-chene-haut', 'cuisine-blanche', 'bureau-clair'],
     },
     {
         'slug': 'devis/dressing-sur-mesure/', 'source': 'LP Dressing sur mesure', 'preset': 'Dressing ou placard',
@@ -106,7 +106,7 @@ LPS = [
         'h1': 'Un dressing sur mesure <strong>du sol au plafond</strong>, même sous une pente',
         'lead': 'Penderies, tiroirs et étagères pensés pour ce que vous rangez. Fabriqué dans notre atelier de Heusy et posé par notre équipe.',
         'photo': 'dressing-chene-haut',
-        'galerie': ['armoire-bois', 'dressing-chene-face', 'sous-escalier'],
+        'bande': ['sous-escalier', 'dressing-chene-haut', 'biblio-ouverte', 'bureau-clair'],
     },
     {
         'slug': 'devis/menuiserie-interieure/', 'source': 'LP Menuiserie intérieure', 'preset': 'Portes ou parquet',
@@ -115,6 +115,6 @@ LPS = [
         'h1': 'Portes, parquets et habillages bois, <strong>posés par la même équipe</strong>',
         'lead': 'Portes intérieures standards ou fabriquées sur mesure, parquets massifs ou contrecollés, habillages muraux. Visite et devis gratuits.',
         'photo': 'sejour-parquet',
-        'galerie': ['couloir-portes', 'salon-parquet', 'banc-apres'],
+        'bande': ['couloir-portes', 'sous-escalier', 'table-chene', 'cuisine-blanche'],
     },
 ]

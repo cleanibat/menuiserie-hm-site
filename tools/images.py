@@ -24,6 +24,8 @@ PHOTOS = {
     'atelier-scie': ('atelier-scie.jpg', (0, 0.12, 1, 0.92)),
     'biblio-large': ('biblio-large.jpg', (0, 0.06, 1, 0.97)),
     'biblio-montage': ('biblio-montage.jpg', (0, 0.12, 1, 0.87)),
+    'biblio-portes-fermees': ('biblio-portes-fermees.jpg', None),
+    'biblio-portes-ouvertes': ('biblio-portes-ouvertes.jpg', None),
     'cmp-avant': ('cmp-avant.jpg', None),
     'cmp-apres': ('cmp-apres.jpg', None),
     'biblio-fenetre': ('biblio-fenetre.jpg', None),
@@ -52,7 +54,7 @@ PHOTOS = {
     'cadre-vitre': ('cadre-vitre.jpg', None),
 }
 # Correction d'exposition légère pour les photos prises dans une pièce sombre
-LUM = {'biblio-large': 1.14, 'biblio-ouverte': 1.08, 'biblio-fenetre-haut': 1.1, 'cuisine-pierre': 1.06}
+LUM = {'biblio-portes-fermees': 1.12, 'biblio-portes-ouvertes': 1.12, 'biblio-large': 1.14, 'biblio-ouverte': 1.08, 'biblio-fenetre-haut': 1.1, 'cuisine-pierre': 1.06}
 WIDTHS = (480, 960, 1600, 2400)
 
 def crop(im, box):

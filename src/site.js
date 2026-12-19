@@ -31,6 +31,32 @@
     r.addEventListener('input', function () { c.style.setProperty('--x', r.value + '%'); });
   });
 
+  // Accueil : l'en-tête apparaît après le premier écran
+  var hero = d.querySelector('.hero');
+  if (hero && 'IntersectionObserver' in window) new IntersectionObserver(function (e) { d.body.classList.toggle('vu', !e[0].isIntersecting); }, { rootMargin: '-90px 0px 0px' }).observe(hero);
+
+  // Bibliothèque : ouvrir et refermer les portes
+  d.querySelectorAll('[data-open]').forEach(function (s) {
+    var b = s.querySelector('button');
+    function go() { var on = s.classList.toggle('on'); b.setAttribute('aria-pressed', on); b.textContent = on ? b.dataset.on : b.dataset.off; }
+    b.addEventListener('click', go); s.querySelector('.open-ph').addEventListener('click', go);
+  });
+
+  // Liste des meubles : la photo suit le nom survolé ou sélectionné au clavier
+  d.querySelectorAll('[data-noms]').forEach(function (s) {
+    var A = s.querySelectorAll('li a'), P = s.querySelectorAll('.noms-ph figure');
+    A.forEach(function (a, i) {
+      function on() { A.forEach(function (x, k) { x.classList.toggle('on', k === i); P[k].classList.toggle('on', k === i); }); }
+      a.addEventListener('mouseenter', on); a.addEventListener('focus', on);
+    });
+  });
+
+  // Bande de réalisations
+  d.querySelectorAll('[data-bande]').forEach(function (s) {
+    var z = s.querySelector('.bande-s');
+    s.querySelectorAll('[data-d]').forEach(function (b) { b.addEventListener('click', function () { z.scrollBy({ left: +b.dataset.d * innerWidth * 0.6, behavior: still ? 'auto' : 'smooth' }); }); });
+  });
+
   // Origine de la visite (gclid, utm) gardée 90 jours et jointe à la demande
   var KEY = 'hm_origine', now = Date.now(), q = new URLSearchParams(location.search);
   try {
