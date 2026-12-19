@@ -23,7 +23,10 @@ E = html.escape
 SITEMAP = []
 # Point de cadrage (object-position) par photo
 FOCUS = {'dressing-chene-haut': (40, 55), 'dressing-chene-face': (45, 50), 'plafond-bois': (50, 40),
-         'atelier-scie': (50, 60), 'illus-cuisine': (60, 70), 'illus-portes': (35, 50), 'illus-parquet': (50, 70)}
+         'atelier-scie': (50, 60), 'biblio-fenetre': (45, 55), 'biblio-fenetre-haut': (50, 60), 'armoire-bois': (50, 62),
+         'cuisine-ilot': (50, 75), 'cuisine-blanche': (50, 62), 'sous-escalier': (40, 55), 'banc-apres': (50, 60), 'banc-avant': (50, 60),
+         'couloir-portes': (50, 60), 'sejour-parquet': (50, 68), 'salon-parquet': (50, 65), 'bureau-clair': (55, 55), 'bureau-orange': (55, 60),
+         'table-chene': (50, 48), 'cuisine-pierre': (50, 60), 'ilot-niches': (50, 70)}
 
 def u(p=''): return BASE + p.lstrip('/')
 def absu(p=''): return DOMAIN + '/' + p.lstrip('/')
@@ -128,7 +131,7 @@ def crumb_schema(items):
 
 # ------------------------------------------------------------------ en-tête, pied de page
 NAV = [('Mobilier sur mesure', 'mobilier-sur-mesure/'), ('Menuiserie intérieure', 'menuiserie-interieure/'),
-       ('Professionnels', 'professionnels/'), ('Contact', 'contact/')]
+       ('Réalisations', 'realisations/'), ('Professionnels', 'professionnels/'), ('Contact', 'contact/')]
 
 def logo(clair=False):
     n = 'logo-hm-clair' if clair else 'logo-hm'
@@ -210,6 +213,47 @@ def steps():
 
 def materiaux():
     return '<div class="mats">' + ''.join(f'<div class="mat"><span class="mat-sw sw-{k}" aria-hidden="true"></span><h3>{E(t)}</h3><p>{E(p)}</p></div>' for t, p, k in MATERIAUX) + '</div>'
+
+ALTS = {
+    'biblio-fenetre-haut': 'Bibliothèque murale sur mesure, vue de côté',
+    'biblio-fenetre': 'Bibliothèque murale blanche et bois autour d’une fenêtre', 'biblio-ouverte': 'Bibliothèque murale, portes et tiroirs ouverts',
+    'biblio-atelier': 'Bibliothèque assemblée dans l’atelier de Heusy', 'cuisine-pierre': 'Cuisine en angle à façades bois contre un mur en pierre',
+    'cuisine-ilot': 'Cuisine avec îlot, façades bois', 'armoire-bois': 'Armoire murale à quatre portes, façades bois', 'ilot-niches': 'Îlot de cuisine avec niches ouvertes',
+    'cuisine-blanche': 'Cuisine blanche et bois, plan de travail noir', 'sous-escalier': 'Placard sur mesure sous un escalier',
+    'banc-apres': 'Banc avec rangement et tasseaux sous un escalier', 'table-chene': 'Grande table en chêne', 'table-detail': 'Pied de table en chêne avec trappe',
+    'bureau-clair': 'Bureau, rangements et lavabo dans un cabinet', 'bureau-orange': 'Bureau sur mesure bois et noir', 'sejour-parquet': 'Séjour avec parquet',
+    'salon-parquet': 'Salon avec parquet', 'couloir-portes': 'Couloir avec portes intérieures et parquet', 'cadre-vitre': 'Cadre vitré intérieur en bois',
+    'dressing-chene-haut': 'Dressing en chêne', 'dressing-chene-face': 'Dressing en chêne avec niches ouvertes'}
+
+def galerie(names, cls=''):
+    """Grille de photos : la première en grand quand il y en a cinq."""
+    return f'<div class="gal {cls}">' + ''.join(
+        f'<figure>{img(n, ALTS[n], sizes="(max-width: 760px) 50vw, " + ("50vw" if i == 0 and len(names) == 5 else "25vw"))}</figure>' for i, n in enumerate(names)) + '</div>'
+
+def avap(avant, apres, sujet):
+    return (f'<div class="avap"><figure>{img(avant, sujet + " avant les travaux", sizes="(max-width: 760px) 50vw, 25vw")}<figcaption>Avant</figcaption></figure>'
+            f'<figure>{img(apres, sujet + " après les travaux", sizes="(max-width: 760px) 50vw, 25vw")}<figcaption class="ap">Après</figcaption></figure></div>')
+
+def build_realisations():
+    P = [('Bibliothèque murale autour d’une fenêtre', 'Assemblée une première fois à l’atelier, puis posée : portes, grands tiroirs et niches bois.', ['biblio-fenetre', 'biblio-ouverte', 'biblio-atelier'], 'gal-l3'),
+         ('Cuisine et rangements à façades bois', 'Cuisine en angle contre le mur en pierre, îlot et armoire murale assortis.', ['cuisine-pierre', 'cuisine-ilot', 'armoire-bois', 'ilot-niches'], 'gal-4'),
+         ('Cuisine blanche et bois, placard sous escalier', 'La cuisine et les placards se suivent dans le même passage, sans espace perdu.', ['cuisine-blanche', 'sous-escalier'], 'gal-2'),
+         ('Bureaux et cabinets', 'Plans de travail, tiroirs et rangements adaptés à chaque poste.', ['bureau-orange', 'bureau-clair'], 'gal-2'),
+         ('Grande table en chêne', 'Plateau aux angles arrondis et pied habillé avec une trappe.', ['table-chene', 'table-detail'], 'gal-2'),
+         ('Séjour rénové', 'Parquet, plinthes et portes intérieures.', ['sejour-parquet', 'salon-parquet', 'couloir-portes'], 'gal-3'),
+         ('Dressing en chêne', 'Portes, niches et tiroirs sur toute la longueur du mur.', ['dressing-chene-haut', 'dressing-chene-face'], 'gal-2')]
+    body = f"""<section class="phero phero-sm"><div class="wrap">{crumbs([('Accueil', ''), ('Réalisations', 'realisations/')])}{eyebrow('Réalisations')}
+<h1>Nos projets, <strong>de l’atelier à chez vous</strong></h1><p class="lead">Des meubles et des aménagements dessinés, fabriqués et posés par notre équipe.</p></div></section>
+<section class="sec"><div class="wrap">{intro('Avant, après', 'Le même endroit, <strong>transformé</strong>')}
+<div class="avap-row"><div>{avap('banc-avant', 'banc-apres', 'Dessous d’escalier')}<h3>Banc et rangement sous escalier</h3></div>
+<div>{avap('portillon-avant', 'portillon-apres', 'Portillon en bois')}<h3>Portillon refait à neuf</h3></div></div></div></section>"""
+    for i, (t, d, ph, c) in enumerate(P):
+        side = ' proj-side' if c == 'gal-2' else ''
+        body += f'<section class="sec sec-proj{" sec-paper" if i % 2 == 0 else ""}"><div class="wrap{side}"><div class="proj-hd"><h2>{E(t)}</h2><p>{E(d)}</p></div>{galerie(ph, c)}</div></section>'
+    body += quote_section('Réalisations', h2='Le prochain projet, <strong>c’est le vôtre ?</strong>')
+    page('realisations/', 'Réalisations : cuisines, bibliothèques, bureaux sur mesure · Menuiserie HM',
+         'Cuisines, bibliothèques, dressings, bureaux, tables et parquets réalisés par Menuiserie HM en province de Liège, avec photos avant et après.',
+         body, current='realisations/', schema=[org_schema(), crumb_schema([('Accueil', ''), ('Réalisations', 'realisations/')])])
 
 def faq(items):
     return '<div class="faq">' + ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in items) + '</div>'
@@ -318,24 +362,32 @@ def build_home():
 <h1>Mobilier et agencement <strong>sur mesure</strong>, fabriqués dans notre atelier</h1>
 <p class="lead">Dressings, cuisines, bibliothèques, portes et parquets : dessinés pour votre maison, fabriqués à Heusy et posés par notre équipe, de Theux à Spa, Stavelot et Malmedy.</p>
 {cta_pair('#devis')}</div>
-<div class="hero-media"><figure class="hm-a">{img('dressing-chene-haut', 'Dressing sur mesure en chêne fabriqué et posé par Menuiserie HM', sizes='(max-width: 900px) 70vw, 30vw', eager=True)}</figure>
+<div class="hero-media"><figure class="hm-a">{img('biblio-fenetre-haut', 'Bibliothèque murale sur mesure autour d’une fenêtre, par Menuiserie HM', sizes='(max-width: 900px) 70vw, 30vw', eager=True)}</figure>
 <figure class="hm-b">{video_atelier()}<figcaption>L’atelier, à Heusy</figcaption></figure></div>
 </div></section>
 <div class="reas-strip"><div class="wrap">{reas()}</div></div>
 
 <section class="sec"><div class="wrap">{intro('Nos savoir-faire', 'Tout le bois de votre intérieur, <strong>par la même équipe</strong>')}
 <div class="svc">
-<a class="svc-row svc-main" href="{u('mobilier-sur-mesure/')}"><span class="svc-n">01</span><div class="svc-t"><h3>Mobilier sur mesure</h3><p>Dressings, cuisines, bibliothèques, meubles TV et salles de bain, jusqu’au plafond et sans place perdue.</p></div><figure>{img('dressing-chene-face', 'Dressing en chêne sur mesure', sizes='(max-width: 760px) 100vw, 30vw')}</figure>{ico('arrow', 'i svc-go')}</a>
-<a class="svc-row" href="{u('menuiserie-interieure/')}"><span class="svc-n">02</span><div class="svc-t"><h3>Portes, parquets et habillages</h3><p>Portes intérieures standards ou sur mesure, parquets massifs ou contrecollés, habillages muraux et plafonds bois.</p></div><figure>{img('plafond-bois', 'Plafond habillé de bois', sizes='(max-width: 760px) 100vw, 30vw')}</figure>{ico('arrow', 'i svc-go')}</a>
-<a class="svc-row" href="{u('professionnels/')}"><span class="svc-n">03</span><div class="svc-t"><h3>Professionnels</h3><p>Architectes, entreprises générales, horeca et collectivités : agencements sur plans, avec un devis poste par poste.</p></div><figure>{img('atelier-scie', 'Atelier de Menuiserie HM à Heusy', sizes='(max-width: 760px) 100vw, 30vw')}</figure>{ico('arrow', 'i svc-go')}</a>
+<a class="svc-row svc-main" href="{u('mobilier-sur-mesure/')}"><span class="svc-n">01</span><div class="svc-t"><h3>Mobilier sur mesure</h3><p>Dressings, cuisines, bibliothèques, meubles TV et salles de bain, jusqu’au plafond et sans place perdue.</p></div><figure>{img('biblio-ouverte', 'Bibliothèque murale sur mesure, portes et tiroirs ouverts', sizes='(max-width: 760px) 100vw, 30vw')}</figure>{ico('arrow', 'i svc-go')}</a>
+<a class="svc-row" href="{u('menuiserie-interieure/')}"><span class="svc-n">02</span><div class="svc-t"><h3>Portes, parquets et habillages</h3><p>Portes intérieures standards ou sur mesure, parquets massifs ou contrecollés, habillages muraux et plafonds bois.</p></div><figure>{img('sejour-parquet', 'Séjour avec parquet et portes intérieures posés par Menuiserie HM', sizes='(max-width: 760px) 100vw, 30vw')}</figure>{ico('arrow', 'i svc-go')}</a>
+<a class="svc-row" href="{u('professionnels/')}"><span class="svc-n">03</span><div class="svc-t"><h3>Professionnels</h3><p>Architectes, entreprises générales, horeca et collectivités : agencements sur plans, avec un devis poste par poste.</p></div><figure>{img('bureau-clair', 'Bureau et rangements sur mesure dans un cabinet professionnel', sizes='(max-width: 760px) 100vw, 30vw')}</figure>{ico('arrow', 'i svc-go')}</a>
 </div></div></section>
 
 <section class="sec sec-paper"><div class="wrap split">
 <div>{intro('Pour les particuliers', 'Des meubles faits pour <strong>vos murs</strong>, au millimètre près', 'Sous un escalier, sous une pente de toit, autour d’une fenêtre : là où un meuble standard laisse de la place perdue, nous dessinons un meuble qui utilise chaque centimètre.')}
 <ul class="ticks"><li>{ico('check')}Bois massif ou panneaux, selon l’usage et votre budget</li><li>{ico('check')}Des maisons rarement d’équerre : chaque meuble est ajusté sur place</li><li>{ico('check')}Une première idée suffit : une photo de la pièce et quelques mesures</li></ul>
 <a class="btn" href="{u('mobilier-sur-mesure/')}">Le mobilier sur mesure {ico('arrow')}</a></div>
-<figure class="split-ph tall">{img('dressing-chene-porte', 'Intérieur d’un dressing en chêne : étagères réglables', sizes='(max-width: 760px) 100vw, 35vw')}</figure>
+<figure class="split-ph tall">{img('sous-escalier', 'Placard sur mesure sous un escalier', sizes='(max-width: 760px) 100vw, 35vw')}</figure>
 </div></section>
+
+<section class="sec"><div class="wrap">{intro('Réalisations', 'Des projets <strong>fabriqués et posés</strong> par notre équipe')}
+{galerie(['biblio-fenetre', 'cuisine-ilot', 'bureau-orange', 'cuisine-blanche', 'table-chene'])}
+<div class="ctas"><a class="btn" href="{u('realisations/')}">Voir toutes les réalisations {ico('arrow')}</a></div></div></section>
+<section class="sec sec-paper"><div class="wrap split">
+<div>{intro('Avant, après', 'Un dessous d’escalier <strong>devenu une entrée</strong>', 'Un mur abîmé et un espace perdu, remplacés par un banc avec rangement et un habillage en tasseaux.')}
+<a class="btn" href="#devis">Parler de mon projet {ico('arrow')}</a></div>
+{avap('banc-avant', 'banc-apres', 'Dessous d’escalier')}</div></section>
 
 {atelier_band()}
 
@@ -352,13 +404,13 @@ def build_home():
 {quote_section('Accueil')}"""
     page('', 'Menuisier en province de Liège · Mobilier sur mesure · Menuiserie HM',
          'Menuiserie HM : dressings, cuisines, bibliothèques, portes et parquets sur mesure, fabriqués dans notre atelier de Heusy (Theux) et posés en province de Liège. Visite et devis gratuits.',
-         body, current='', schema=[org_schema()], preload='dressing-chene-haut')
+         body, current='', schema=[org_schema()], preload='biblio-fenetre-haut')
 
 def build_mobilier():
     tiles = ''.join(f'<li class="tile"><h3>{E(t)}</h3><p>{E(p)}</p></li>' for t, p, _ in MOBILIER)
     body = phero('Mobilier sur mesure', 'Meubles sur mesure en <strong>province de Liège</strong>',
                  'Dressings, cuisines, bibliothèques et meubles TV, dessinés pour votre pièce, fabriqués dans notre atelier de Heusy et posés chez vous.',
-                 'dressing-chene-haut', 'Dressing sur mesure en chêne', [('Accueil', ''), ('Mobilier sur mesure', 'mobilier-sur-mesure/')])
+                 'biblio-fenetre', 'Bibliothèque murale sur mesure autour d’une fenêtre', [('Accueil', ''), ('Mobilier sur mesure', 'mobilier-sur-mesure/')])
     body += f"""<section class="sec"><div class="wrap">{intro('Ce que nous fabriquons', 'Du rangement d’entrée à <strong>l’agencement complet</strong>', 'Chaque pièce est dessinée pour votre intérieur, fabriquée dans notre atelier et posée par notre équipe.')}
 <ul class="tiles">{tiles}</ul></div></section>
 
@@ -366,17 +418,20 @@ def build_mobilier():
 <div>{intro('Dressings et placards', 'Chaque centimètre utilisé, <strong>même sous une pente</strong>', 'Un dressing standard s’arrête à une hauteur fixe et laisse des vides sur les côtés. Le nôtre monte jusqu’au plafond, suit la pente du toit et s’adapte à ce que vous rangez.')}
 <ul class="ticks"><li>{ico('check')}Penderies longues et courtes, tiroirs, étagères à chaussures</li><li>{ico('check')}Portes battantes ou coulissantes, poignées au choix</li><li>{ico('check')}Intérieur mélaminé, façades en plaqué bois ou laquées</li></ul>
 <a class="btn" href="#devis">Devis pour mon dressing {ico('arrow')}</a></div>
-<div class="duo"><figure>{img('dressing-chene-face', 'Dressing en chêne avec niches ouvertes', sizes='(max-width: 760px) 50vw, 25vw')}</figure><figure>{img('dressing-chene-porte', 'Dressing en chêne, porte ouverte sur les étagères', sizes='(max-width: 760px) 50vw, 20vw')}</figure></div>
+<div class="duo duo-eq"><figure>{img('armoire-bois', 'Armoire murale sur mesure, quatre portes façades bois', sizes='(max-width: 760px) 50vw, 25vw')}</figure><figure>{img('dressing-chene-haut', 'Dressing sur mesure en chêne avec niches et tiroirs', sizes='(max-width: 760px) 50vw, 20vw')}</figure></div>
 </div></section>
 
 <section class="sec" id="cuisines"><div class="wrap split split-rev">
-<figure class="split-ph">{img('illus-cuisine', 'Cuisine sur mesure en bois clair avec îlot', sizes='(max-width: 760px) 100vw, 45vw')}</figure>
+<div class="duo duo-eq"><figure>{img('cuisine-ilot', 'Cuisine sur mesure avec îlot, façades bois', sizes='(max-width: 760px) 50vw, 25vw')}</figure><figure>{img('cuisine-blanche', 'Cuisine sur mesure blanche et bois, plan de travail noir', sizes='(max-width: 760px) 50vw, 25vw')}</figure></div>
 <div>{intro('Cuisines', 'Dessinées, fabriquées et posées <strong>par la même équipe</strong>', 'Nous dessinons votre cuisine selon votre pièce et votre façon de cuisiner, fabriquons caissons et façades dans notre atelier, puis posons l’ensemble : plan de travail, électroménager intégré, finitions.')}
 <p class="note">Pour l’eau et l’électricité, nous coordonnons des artisans partenaires : vous gardez un seul interlocuteur.</p>
 <a class="btn" href="#devis">Devis pour ma cuisine {ico('arrow')}</a></div>
 </div></section>
 
-<section class="sec sec-paper"><div class="wrap">{intro('Matériaux', 'Le bon matériau pour <strong>chaque usage</strong>', 'Bois massif ou panneaux, nous vous conseillons selon l’usage, l’humidité de la pièce et votre budget.')}{materiaux()}</div></section>
+<section class="sec sec-paper"><div class="wrap">{intro('Bibliothèques, bureaux, tables', 'Le meuble <strong>dessiné pour la pièce</strong>')}
+{galerie(['biblio-ouverte', 'table-chene', 'bureau-orange', 'sous-escalier', 'banc-apres'])}
+<div class="ctas"><a class="btn" href="{u('realisations/')}">Voir toutes les réalisations {ico('arrow')}</a></div></div></section>
+<section class="sec"><div class="wrap">{intro('Matériaux', 'Le bon matériau pour <strong>chaque usage</strong>', 'Bois massif ou panneaux, nous vous conseillons selon l’usage, l’humidité de la pièce et votre budget.')}{materiaux()}</div></section>
 {atelier_band()}
 <section class="sec"><div class="wrap">{intro('Notre méthode', 'Du métré <strong>à la pose</strong>')}{steps()}</div></section>
 <section class="sec sec-paper"><div class="wrap narrow">{intro('Questions fréquentes', 'Tout savoir sur votre <strong>meuble sur mesure</strong>')}{faq(FAQ_MOBILIER)}</div></section>
@@ -385,26 +440,26 @@ def build_mobilier():
 {quote_section('Mobilier sur mesure', h2='Votre meuble <strong>sur mesure</strong>')}"""
     page('mobilier-sur-mesure/', 'Meuble sur mesure, dressing et cuisine · Province de Liège · Menuiserie HM',
          'Dressings, cuisines, bibliothèques, meubles TV et salles de bain sur mesure, fabriqués dans notre atelier de Heusy et posés en province de Liège. Visite et devis gratuits.',
-         body, current='mobilier-sur-mesure/', preload='dressing-chene-haut',
+         body, current='mobilier-sur-mesure/', preload='biblio-fenetre',
          schema=[org_schema(), faq_schema(FAQ_MOBILIER), crumb_schema([('Accueil', ''), ('Mobilier sur mesure', 'mobilier-sur-mesure/')])])
 
 def build_interieur():
     body = phero('Menuiserie intérieure', 'Portes, parquets et habillages, <strong>posés avec soin</strong>',
                  'Portes intérieures, parquets et habillages bois fabriqués ou posés par notre équipe en province de Liège, assortis à vos meubles.',
-                 'plafond-bois', 'Plafond habillé de lames de bois', [('Accueil', ''), ('Menuiserie intérieure', 'menuiserie-interieure/')])
+                 'sejour-parquet', 'Séjour rénové avec parquet posé par Menuiserie HM', [('Accueil', ''), ('Menuiserie intérieure', 'menuiserie-interieure/')])
     body += f"""<section class="sec" id="portes"><div class="wrap split">
 <div>{intro('Portes intérieures', 'À la mesure de <strong>chaque ouverture</strong>', 'Nous posons vos portes intérieures, standards ou fabriquées sur mesure dans notre atelier quand l’ouverture n’a pas une taille courante, ce qui arrive souvent dans les maisons anciennes.')}
 <ul class="ticks"><li>{ico('check')}Portes battantes ou coulissantes</li><li>{ico('check')}Chambranles et ébrasements ajustés sur place</li><li>{ico('check')}Assorties à vos meubles et à vos sols</li></ul></div>
-<figure class="split-ph">{img('illus-portes', 'Couloir avec portes intérieures en bois', sizes='(max-width: 760px) 100vw, 45vw')}</figure>
+<figure class="split-ph">{img('couloir-portes', 'Couloir avec portes intérieures et parquet', sizes='(max-width: 760px) 100vw, 45vw')}</figure>
 </div></section>
 <section class="sec sec-paper" id="parquets"><div class="wrap split split-rev">
-<figure class="split-ph">{img('illus-parquet', 'Parquet en chêne posé dans un séjour', sizes='(max-width: 760px) 100vw, 45vw')}</figure>
+<figure class="split-ph">{img('salon-parquet', 'Salon avec parquet posé par Menuiserie HM', sizes='(max-width: 760px) 100vw, 45vw')}</figure>
 <div>{intro('Parquets', 'Massifs, contrecollés ou flottants', 'Nous posons des parquets assortis à vos meubles et à vos portes, avec des plinthes et des finitions soignées.')}
 <a class="btn" href="#devis">Devis pour mon parquet {ico('arrow')}</a></div>
 </div></section>
 <section class="sec" id="habillages"><div class="wrap split">
 <div>{intro('Habillages bois', 'Le bois qui donne du <strong>caractère</strong> à une pièce', 'Habillages muraux, plafonds en lames, niches et mobilier intégré : nous les dessinons comme un ensemble avec le reste de la pièce.')}</div>
-<figure class="split-ph">{img('plafond-bois', 'Plafond en lames de bois avec lustre', sizes='(max-width: 760px) 100vw, 45vw')}</figure>
+<figure class="split-ph">{img('banc-apres', 'Habillage en tasseaux de bois et banc sous un escalier', sizes='(max-width: 760px) 100vw, 45vw')}</figure>
 </div></section>
 <section class="sec sec-paper"><div class="wrap">{intro('Pour finir vos aménagements', 'Les travaux qui <strong>accompagnent</strong> vos meubles')}
 <ul class="tiles tiles-3"><li class="tile"><h3>Cloisons</h3><p>Pour redécouper une pièce ou créer un dressing fermé.</p></li><li class="tile"><h3>Faux plafonds</h3><p>Pour intégrer l’éclairage et cacher les gaines.</p></li><li class="tile"><h3>Aménagement de grenier</h3><p>Isolation des rampants, habillage et rangements sous pente.</p></li></ul>
@@ -414,7 +469,7 @@ def build_interieur():
 {quote_section('Menuiserie intérieure', 'Portes ou parquet')}"""
     page('menuiserie-interieure/', 'Menuiserie intérieure · Portes, parquets, habillages bois · Liège · Menuiserie HM',
          'Portes intérieures sur mesure, parquets massifs ou contrecollés et habillages bois posés par notre équipe autour de Theux, Spa et Stavelot. Visite et devis gratuits.',
-         body, current='menuiserie-interieure/', preload='plafond-bois',
+         body, current='menuiserie-interieure/', preload='sejour-parquet',
          schema=[org_schema(), faq_schema(FAQ_INTERIEUR), crumb_schema([('Accueil', ''), ('Menuiserie intérieure', 'menuiserie-interieure/')])])
 
 def build_pro():
@@ -436,7 +491,8 @@ def build_pro():
 <figure class="phero-ph">{img('atelier-scie', 'Atelier de Menuiserie HM à Heusy', sizes='(max-width: 900px) 100vw, 40vw', eager=True)}</figure>
 </div></section>
 <section class="sec"><div class="wrap">{intro('Nos domaines', 'Des projets <strong>de toutes tailles</strong>')}<ul class="tiles tiles-3">{tiles}</ul></div></section>
-<section class="sec sec-paper"><div class="wrap">{intro('Notre méthode', 'Un déroulé clair, <strong>du plan à la réception</strong>')}{st}</div></section>
+<section class="sec sec-paper"><div class="wrap">{intro('Réalisations', 'Des aménagements <strong>faits pour leur lieu</strong>')}{galerie(['bureau-orange', 'bureau-clair', 'biblio-fenetre-haut'], 'gal-3')}</div></section>
+<section class="sec"><div class="wrap">{intro('Notre méthode', 'Un déroulé clair, <strong>du plan à la réception</strong>')}{st}</div></section>
 {atelier_band()}
 <section class="sec sec-quote"><div class="wrap quote">
 <div class="quote-txt">{eyebrow('Offre de prix')}<h2>Un projet <strong>professionnel</strong> ?</h2><p>Envoyez-nous vos plans : nous revenons vers vous sous 48 heures ouvrables avec nos questions ou un premier chiffrage.</p>
@@ -469,6 +525,7 @@ def build_lp(lp):
 <div class="lp-more"><figure class="lp-ph">{img(lp['photo'], 'Réalisation Menuiserie HM', sizes='(max-width: 900px) 100vw, 45vw', eager=True)}</figure>
 {reas()}</div>
 </div></section>
+<section class="sec"><div class="wrap">{intro('Réalisations', 'Fabriqués et posés <strong>par notre équipe</strong>')}{galerie(lp['galerie'], 'gal-' + str(len(lp['galerie'])))}</div></section>
 {atelier_band()}
 <section class="sec"><div class="wrap">{intro('Notre méthode', 'Du métré <strong>à la pose</strong>')}{steps()}</div></section>
 <section class="sec sec-paper"><div class="wrap">{intro('Matériaux', 'Le bon matériau pour <strong>chaque usage</strong>')}{materiaux()}</div></section>
@@ -560,7 +617,7 @@ def main():
     shutil.copy(os.path.join(ROOT, 'src/site.css'), os.path.join(OUT, 'assets/css/site.css'))
     shutil.copy(os.path.join(ROOT, 'src/site.js'), os.path.join(OUT, 'assets/js/site.js'))
     shutil.copy(os.path.join(ROOT, 'favicon.ico'), os.path.join(OUT, 'favicon.ico'))
-    build_home(); build_mobilier(); build_interieur(); build_pro(); build_contact()
+    build_home(); build_mobilier(); build_interieur(); build_realisations(); build_pro(); build_contact()
     for lp in LPS: build_lp(lp)
     build_legal(); build_merci(); build_404(); build_files()
     n = sum(len(f) for _, _, f in os.walk(OUT))

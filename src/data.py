@@ -96,7 +96,8 @@ LPS = [
         'desc': 'Dressings, cuisines, bibliothèques et meubles TV fabriqués dans notre atelier de Heusy et posés chez vous. Visite et devis gratuits.',
         'h1': 'Votre meuble sur mesure, <strong>fabriqué dans notre atelier</strong> et posé chez vous',
         'lead': 'Dressings, cuisines, bibliothèques et meubles TV dessinés pour votre pièce, de Theux à Spa, Stavelot et Malmedy. Visite et devis gratuits.',
-        'photo': 'dressing-chene-haut',
+        'photo': 'biblio-fenetre',
+        'galerie': ['cuisine-ilot', 'armoire-bois', 'bureau-orange', 'sous-escalier'],
     },
     {
         'slug': 'devis/dressing-sur-mesure/', 'source': 'LP Dressing sur mesure', 'preset': 'Dressing ou placard',
@@ -104,7 +105,8 @@ LPS = [
         'desc': 'Dressings et placards sur mesure jusqu’au plafond, même sous une pente de toit. Fabriqués à Heusy, posés par notre équipe. Visite gratuite.',
         'h1': 'Un dressing sur mesure <strong>du sol au plafond</strong>, même sous une pente',
         'lead': 'Penderies, tiroirs et étagères pensés pour ce que vous rangez. Fabriqué dans notre atelier de Heusy et posé par notre équipe.',
-        'photo': 'dressing-chene-face',
+        'photo': 'dressing-chene-haut',
+        'galerie': ['armoire-bois', 'dressing-chene-face', 'sous-escalier'],
     },
     {
         'slug': 'devis/menuiserie-interieure/', 'source': 'LP Menuiserie intérieure', 'preset': 'Portes ou parquet',
@@ -112,6 +114,7 @@ LPS = [
         'desc': 'Portes intérieures sur mesure, parquets et habillages bois posés par notre équipe autour de Theux, Spa et Stavelot. Visite et devis gratuits.',
         'h1': 'Portes, parquets et habillages bois, <strong>posés par la même équipe</strong>',
         'lead': 'Portes intérieures standards ou fabriquées sur mesure, parquets massifs ou contrecollés, habillages muraux. Visite et devis gratuits.',
-        'photo': 'plafond-bois',
+        'photo': 'sejour-parquet',
+        'galerie': ['couloir-portes', 'salon-parquet', 'banc-apres'],
     },
 ]

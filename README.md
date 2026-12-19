@@ -15,6 +15,7 @@ Site statique (HTML/CSS/JS, sans CMS) généré par `build.py` à partir de `src
 | Mobilier sur mesure | `/mobilier-sur-mesure/` | SEO, service n°1 (dressings, cuisines, bibliothèques, TV, salles de bain) |
 | Menuiserie intérieure | `/menuiserie-interieure/` | SEO : portes, parquets, habillages ; parachèvement en bref (Hugo veut le réduire), extérieur en une ligne |
 | Professionnels | `/professionnels/` | Architectes nommés en premier, puis entreprises générales, horeca, collectivités ; formulaire pro avec plans joints |
+| Réalisations | `/realisations/` | 7 projets + 2 avant/après |
 | Contact | `/contact/` | |
 | 3 landing pages Google Ads | `/devis/meuble-sur-mesure/`, `/devis/dressing-sur-mesure/`, `/devis/menuiserie-interieure/` | Sans menu, formulaire en haut, noindex |
 | Mentions légales, Confidentialité, Merci, 404 | | |
@@ -29,13 +30,12 @@ Jamais d'escaliers (pose seulement sur demande) ni de fenêtres / châssis : dem
 - `gclid` / `utm_*` gardés 90 jours et joints à la demande. Barre mobile fixe Appeler / WhatsApp / Devis.
 - GTM : renseigner `GTM_ID` dans `src/data.py`, puis conteneur (déclencheurs natifs formulaire + clic `tel:`) avec le skill landing-page-client. Ajouter le bandeau cookies (Consent Mode v2) en même temps.
 
-## Photos : à remplacer dès réception du Drive d'Hugo
-Vraies photos utilisées (ancien site et newood.be) : dressing en chêne (3 vues, basse définition, filigrane TrustUp retiré par recadrage), plafond habillé de bois (haut de la photo seulement : le bas montre la salle en travaux), atelier de Heusy (photo + vidéo de 12 s de newood.be).
-Photos d'**illustration** reprises de l'ancien site, sans doute des banques d'images, à remplacer en priorité :
-- `illus-cuisine` (page mobilier, bloc cuisines)
-- `illus-portes` et `illus-parquet` (page menuiserie intérieure)
-Écartées : escaliers, fenêtre PVC, carport, piscine, terrasse, pergola, table, ciseau à bois (banques d'images ou hors des services à pousser).
-À demander à Hugo : cuisines posées, dressings (dont sous pente), bibliothèques, meubles TV, portes, parquets, l'atelier et l'équipe au travail.
+## Photos
+Depuis le 19/12/2026, toutes les photos sont de vraies réalisations (Drive d'Hugo « Menuiserie HM & Newood », 166 photos, copie dans `../menuiserie-hm/sources/drive-hugo/`). Les images de banque ont été retirées.
+- Avant/après : banc sous escalier (IMG_1163 → IMG_1399), portillon (IMG_8577 → IMG_9841).
+- Copies du dépôt sans EXIF ni GPS (maisons de clients) : toujours passer par `tools/images.py`, ne jamais déposer un original.
+- Non utilisées : terrasse (structure seule, pas finie), verrières et baies vitrées (Hugo ne fait pas de châssis), chantiers en cours.
+- À confirmer par Hugo : accord des clients pour publier, bois exact de chaque meuble (les textes disent « façades bois »), ce que son équipe a fait dans le séjour rénové (parquet, plinthes, portes).
 
 ## À valider avec Aymeric ou Hugo
 1. Zone (carte) : 32 communes à moins de ~31 km de l'atelier, sans Liège ville, sans la Communauté germanophone (site en français), sans le nord de Liège. Verviers et Dison restent dans la zone : Heusy fait partie de la commune de Verviers ; les exclusions d'Hugo (Liège centre, Verviers, Dison) ne valent que pour le ciblage des pubs. À ajuster avec Hugo (`EXCLUES`, `RAYON_KM` dans `tools/carte.py`).

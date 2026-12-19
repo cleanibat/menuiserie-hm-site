@@ -5,8 +5,7 @@ Photos réelles de Menuiserie HM (ancien site menuiserie-hm.com et newood.be) :
   dressing-chene-*   dressing en chêne posé (photo TrustUp, filigrane retiré par recadrage)
   plafond-bois       habillage bois d'un plafond (haut de la photo, le bas montre la salle en travaux)
   atelier-scie       atelier de Heusy (image de la vidéo newood.be)
-Photos d'illustration de l'ancien site, probablement de banques d'images, à remplacer par celles d'Hugo :
-  illus-cuisine, illus-portes, illus-parquet
+Photos du Drive d'Hugo (19/12/2026) : toutes les autres. Copiées en 1800 px sans EXIF ni GPS (maisons de clients).
 """
 import os, json
 from PIL import Image
@@ -23,9 +22,28 @@ PHOTOS = {
     'dressing-chene-porte': ('dressing-chene-duo.webp', (0.5, 0, 1, 1)),
     'plafond-bois': ('habillage-salle-4.webp', (0, 0, 1, 0.56)),
     'atelier-scie': ('atelier-scie.jpg', (0, 0.12, 1, 0.92)),
-    'illus-cuisine': ('illus-cuisine.webp', None),
-    'illus-portes': ('illus-portes.webp', None),
-    'illus-parquet': ('illus-parquet.webp', None),
+    'biblio-fenetre': ('biblio-fenetre.jpg', None),
+    'biblio-fenetre-haut': ('biblio-fenetre-haut.jpg', None),
+    'biblio-ouverte': ('biblio-ouverte.jpg', None),
+    'biblio-atelier': ('biblio-atelier.jpg', (0, 0.24, 1, 0.74)),
+    'cuisine-pierre': ('cuisine-pierre.jpg', (0, 0, 1, 0.87)),
+    'cuisine-ilot': ('cuisine-ilot.jpg', None),
+    'armoire-bois': ('armoire-bois.jpg', None),
+    'ilot-niches': ('ilot-niches.jpg', None),
+    'cuisine-blanche': ('cuisine-blanche.jpg', None),
+    'sous-escalier': ('sous-escalier.jpg', None),
+    'banc-avant': ('banc-avant.jpg', None),
+    'banc-apres': ('banc-apres.jpg', None),
+    'portillon-avant': ('portillon-avant.jpg', None),
+    'portillon-apres': ('portillon-apres.jpg', None),
+    'table-chene': ('table-chene.jpg', None),
+    'table-detail': ('table-detail.jpg', None),
+    'bureau-clair': ('bureau-clair.jpg', None),
+    'bureau-orange': ('bureau-orange.jpg', None),
+    'sejour-parquet': ('sejour-parquet.jpg', None),
+    'salon-parquet': ('salon-parquet.jpg', None),
+    'couloir-portes': ('couloir-portes.jpg', None),
+    'cadre-vitre': ('cadre-vitre.jpg', None),
 }
 WIDTHS = (480, 960, 1600)
 
