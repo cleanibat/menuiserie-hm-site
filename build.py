@@ -215,12 +215,16 @@ def phead(h1, lead, photos, crumb, btn='Demander un devis gratuit'):
 def etoiles(): return f'<span class="et" aria-hidden="true">{ico("star") * 5}</span>'
 
 def badge():
-    return f'<a class="bdg" href="{GOOGLE_URL}" rel="noopener">{GLOGO}<strong>{GOOGLE_NOTE}</strong><span>{etoiles()}{GOOGLE_NB} avis Google</span></a>'
+    return f'<div class="bdg">{GLOGO}<strong>{GOOGLE_NOTE}</strong><span>{etoiles()}Avis Google</span></div>'
 
 def avis():
-    c = ''.join(f'<figure><figcaption><span class="ini" aria-hidden="true">{E(a[0].upper())}</span><span><b>{E(a)}</b>{E(s)}</span>{GLOGO}</figcaption>{etoiles()}<blockquote>{E(t)}</blockquote></figure>' for a, s, t in AVIS)
-    return f"""<section class="sec alt"><div class="hd"><h2>Ce que nos clients <em>en disent</em></h2></div>
-<div class="av"><div class="av-n">{GLOGO}<strong>{GOOGLE_NOTE}</strong>{etoiles()}<p>{GOOGLE_NB} avis sur Google,<br>tous à 5 étoiles</p><a class="btn btn-w" href="{GOOGLE_URL}" rel="noopener">Voir la fiche Google</a></div>{c}</div></section>"""
+    """Un témoignage en grand, les autres autour. Le nombre d'avis n'est pas affiché (demande d'Aymeric, 19/12/2026)."""
+    c = ''
+    for k, (a, s, t, fort) in enumerate(AVIS):
+        txt = E(t)
+        if fort: txt = txt.replace(E(fort), f'<em>{E(fort)}</em>')
+        c += f'<figure class="v{k + 1}">{etoiles()}<blockquote>{txt}</blockquote><figcaption><span class="ini" aria-hidden="true">{E(a[0].upper())}</span><span><b>{E(a)}</b>{E(s)}</span>{GLOGO}</figcaption></figure>'
+    return f"""<section class="sec alt avis"><div class="hd-l"><h2>Ce que nos clients <em>en disent</em></h2><div class="av-n">{GLOGO}<strong>{GOOGLE_NOTE}</strong>{etoiles()}<span>sur Google</span></div></div><div class="av">{c}</div></section>"""
 
 def coord():
     L = [('phone', 'Téléphone', f'<a href="tel:{PHONE_INTL}">{PHONE_DISPLAY}</a>'), ('wa', 'WhatsApp', f'<a href="{WHATSAPP}" rel="noopener">Envoyer une photo de la pièce</a>'),
