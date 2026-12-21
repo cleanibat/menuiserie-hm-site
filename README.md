@@ -32,10 +32,10 @@ Aymeric a rejeté le fond noir, le fond crème à petits titres, puis la version
 - Règles : photos entières (jamais un bandeau rogné sous le titre), tailles variées, pas de petits titres au-dessus des titres, pas d'icônes décoratives, pas de numéros. Police Familjen Grotesk (OFL).
 
 ## Conversion et suivi
-- Formulaire en 4 étapes (`id="devis-form"`) : projet → **budget par tranches** (moins de 1 000 €, 1 000-5 000, 5 000-10 000, plus de 10 000, validées à l'appel) → commune, délai, photos → nom, téléphone, e-mail facultatif, case « recontact par WhatsApp ».
+- Formulaire en 4 étapes (`id="devis-form"`) : projet → **budget par tranches** (moins de 1 000 €, 1 000-5 000, 5 000-10 000, plus de 10 000, validées à l'appel) → commune, délai, photos → nom, téléphone, e-mail facultatif.
 - Moins de 1 000 € : le formulaire s'arrête et renvoie vers Newood (newood.be), comme convenu à l'appel.
 - `contact.php` : CSV hors du dossier public (`leads_menuiserie_hm.csv`), e-mail à hugo@menuiserie-hm.be avec photos jointes, copie cachée à Aymeric, sujet « Projet - Budget - Nom (Commune) », redirection `/merci/`. `?test=1` = envoi à Aymeric seulement. `$WEBHOOK` = scénario Make vers le CRM Google Sheet (à créer).
-- `gclid` / `utm_*` gardés 90 jours et joints à la demande. Barre mobile fixe Appeler / WhatsApp / Devis.
+- `gclid` / `utm_*` gardés 90 jours et joints à la demande. Barre mobile fixe Appeler / Devis. Pas de WhatsApp ni de modalités de paiement (acompte, solde) sur le site : demandé par Aymeric le 21/12.
 - GTM : renseigner `GTM_ID` dans `src/data.py`, puis conteneur (déclencheurs natifs formulaire + clic `tel:`) avec le skill landing-page-client. Ajouter le bandeau cookies (Consent Mode v2) en même temps.
 
 ## Photos
