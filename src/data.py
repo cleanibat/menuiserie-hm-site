@@ -10,7 +10,6 @@ BRAND = 'Menuiserie HM'
 DOMAIN = 'https://www.menuiserie-hm.be'
 PHONE_DISPLAY = '0492 06 08 10'
 PHONE_INTL = '+32492060810'
-WHATSAPP = 'https://wa.me/32492060810'
 EMAIL = 'info@menuiserie-hm.be'
 ADDRESS = ('47 Drève de Maison Bois', '4910', 'Theux')
 TVA = 'BE 0795.413.559'
@@ -32,11 +31,11 @@ REASSURANCE = [
 ]
 
 ETAPES = [
-    ('Votre demande', 'Par le formulaire, au téléphone ou avec des photos sur WhatsApp.', None),
+    ('Votre demande', 'Par le formulaire ou au téléphone, avec des photos si vous en avez.', None),
     ('Visite et métré', 'Nous venons mesurer, conseiller et comprendre l’usage. Gratuit.', None),
-    ('Devis détaillé', 'Chaque poste est chiffré clairement.', 'Acompte de 40 % à la signature'),
-    ('Fabrication', 'Dans notre atelier de Heusy, en 6 à 10 semaines en moyenne.', '30 % au lancement'),
-    ('Pose et réception', 'Notre équipe pose, nettoie et vérifie avec vous.', 'Solde de 30 % à la réception'),
+    ('Devis détaillé', 'Chaque poste est chiffré clairement.', None),
+    ('Fabrication', 'Dans notre atelier de Heusy, en 6 à 10 semaines en moyenne.', None),
+    ('Pose et réception', 'Notre équipe pose, nettoie et vérifie avec vous.', None),
 ]
 
 MATERIAUX = [
@@ -75,8 +74,6 @@ FAQ_MOBILIER = [
      'Bois massif, panneaux plaqués bois, mélaminés ou laqués. Nous vous conseillons selon l’usage, l’humidité de la pièce et votre budget.'),
     ('Combien coûte un meuble sur mesure ?',
      'Cela dépend des dimensions, des matériaux, des finitions et de ce qui est intégré, comme l’éclairage. Deux dressings de même taille peuvent avoir des prix très différents. Après la visite, vous recevez un devis où chaque poste est chiffré.'),
-    ('Comment se passe le paiement ?',
-     'Un acompte de 40 % à la signature, 30 % au lancement de la fabrication et le solde de 30 % à la réception des travaux.'),
 ]
 
 FAQ_INTERIEUR = [

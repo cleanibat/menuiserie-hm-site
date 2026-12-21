@@ -35,7 +35,7 @@ function v($k, $max = 200) {
   $x = is_array($_POST[$k]) ? implode(', ', $_POST[$k]) : $_POST[$k];
   return mb_substr(trim(strip_tags($x)), 0, $max);
 }
-$projet = v('Projet'); $budget = v('Budget', 60); $ville = v('Commune'); $delai = v('Délai', 60); $wa = v('WhatsApp', 5);
+$projet = v('Projet'); $budget = v('Budget', 60); $ville = v('Commune'); $delai = v('Délai', 60);
 $nom = v('Nom'); $tel = v('Téléphone', 40); $email = v('Email'); $msg = v('Message', 4000); $src = v('Source', 120);
 $gclid = v('gclid', 200); $utm = v('utm', 300);
 // Page architectes et professionnels : société et activité ajoutées en tête du message
@@ -50,8 +50,8 @@ function cell($x) { $x = str_replace(["\r", "\n"], ' ', $x); return preg_match('
 $fh = @fopen($CSV, 'a');
 if ($fh) {
   flock($fh, LOCK_EX);
-  if (filesize($CSV) === 0) fputcsv($fh, ['date','nom','telephone','email','commune','projet','budget','delai','whatsapp','message','page','gclid','utm','ip'], ';');
-  fputcsv($fh, array_map('cell', [date('Y-m-d H:i:s'), $nom, $tel, $email, $ville, $projet, $budget, $delai, $wa, $msg, $src, $gclid, $utm, $_SERVER['REMOTE_ADDR'] ?? '']), ';');
+  if (filesize($CSV) === 0) fputcsv($fh, ['date','nom','telephone','email','commune','projet','budget','delai','message','page','gclid','utm','ip'], ';');
+  fputcsv($fh, array_map('cell', [date('Y-m-d H:i:s'), $nom, $tel, $email, $ville, $projet, $budget, $delai, $msg, $src, $gclid, $utm, $_SERVER['REMOTE_ADDR'] ?? '']), ';');
   flock($fh, LOCK_UN); fclose($fh); @chmod($CSV, 0600);
 } else {
   error_log('menuiserie-hm contact.php : CSV non accessible ' . $CSV);
@@ -63,7 +63,7 @@ if ($WEBHOOK && !$TEST && function_exists('curl_init')) {
   curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 4,
     CURLOPT_HTTPHEADER => ['Content-Type: application/json'],
     CURLOPT_POSTFIELDS => json_encode(['date' => date('c'), 'nom' => $nom, 'telephone' => $tel, 'email' => $email, 'commune' => $ville,
-      'projet' => $projet, 'budget' => $budget, 'delai' => $delai, 'whatsapp' => $wa, 'message' => $msg, 'page' => $src, 'gclid' => $gclid, 'utm' => $utm,
+      'projet' => $projet, 'budget' => $budget, 'delai' => $delai, 'message' => $msg, 'page' => $src, 'gclid' => $gclid, 'utm' => $utm,
       'source' => $gclid ? 'Google Ads' : ($utm ? 'Publicité' : 'Site web')], JSON_UNESCAPED_UNICODE)]);
   @curl_exec($ch); curl_close($ch);
 }
@@ -85,7 +85,7 @@ if (!empty($_FILES['photos']['name'][0])) {
 // 4) E-mail
 $body = "Nouvelle demande de devis depuis le site\n\n"
       . "Nom        : $nom\nTéléphone  : $tel\nE-mail     : $email\nCommune    : $ville\n"
-      . "Projet     : $projet\nBudget     : $budget\nDélai      : $delai\nWhatsApp   : " . ($wa ? 'oui, préfère WhatsApp' : 'non') . "\nPage       : $src\n"
+      . "Projet     : $projet\nBudget     : $budget\nDélai      : $delai\nPage       : $src\n"
       . "Origine    : " . ($gclid ? 'Google Ads' : ($utm ?: 'site web')) . "\n"
       . "Fichiers   : $n joint(s)" . ($skipped ? ", $skipped non joint(s) (trop lourds ou format refusé)" : '') . "\n\nMessage :\n$msg\n";
 $headers = "From: $FROM\r\n" . ($email ? "Reply-To: $email\r\n" : '') . ($BCC ? "Bcc: $BCC\r\n" : '') . "MIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"$boundary\"\r\n";

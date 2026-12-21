@@ -22,7 +22,7 @@ ZONE_SVG = open(os.path.join(ROOT, 'src/zone.svg')).read()
 E = html.escape
 SITEMAP = []
 # Point de cadrage (object-position) par photo
-FOCUS = {'accueil-cuisine': (54, 50), 'terrasse-angle': (20, 55), 'terrasse-avant': (50, 60), 'piece-apres': (55, 60), 'piece-travaux': (40, 45), 'dressing-chene-haut': (40, 55), 'dressing-chene-face': (45, 50), 'plafond-bois': (50, 40),
+FOCUS = {'accueil-cuisine': (54, 50), 'terrasse-angle': (24, 55), 'terrasse-avant': (50, 60), 'piece-apres': (55, 60), 'piece-travaux': (40, 45), 'dressing-chene-haut': (40, 55), 'dressing-chene-face': (45, 50), 'plafond-bois': (50, 40),
          'atelier-scie': (50, 60), 'biblio-fenetre': (45, 55), 'biblio-fenetre-haut': (50, 60), 'armoire-bois': (50, 62),
          'cuisine-ilot': (50, 75), 'cuisine-blanche': (50, 62), 'sous-escalier': (40, 55), 'banc-apres': (50, 60), 'banc-avant': (50, 60),
          'couloir-portes': (50, 60), 'sejour-parquet': (50, 68), 'salon-parquet': (50, 65), 'bureau-clair': (55, 55), 'bureau-orange': (55, 60),
@@ -35,7 +35,6 @@ def absu(p=''): return DOMAIN + '/' + p.lstrip('/')
 ICONS = {
     'star': '<path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.3l-5.7 3.1 1.2-6.4L2.8 9.500l6.4-.8z" fill="currentColor" stroke="none"/>',
     'phone': '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
-    'wa': '<path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 7.8 19.6z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.6-2-1-1 .8a4 4 0 0 1-2.2-2.2l.8-1-1-2z"/>',
     'arrow': '<path d="M5 12h14M13 6l6 6-6 6"/>',
     'check': '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
     'menu': '<path d="M4 7h16M4 12h16M4 17h16"/>',
@@ -147,13 +146,13 @@ def header(current='', lp=False):
 
 def mbar():
     return f"""<div class="mbar" role="navigation" aria-label="Contact rapide"><a href="tel:{PHONE_INTL}">{ico('phone')}<span>Appeler</span></a>
-<a href="{WHATSAPP}" rel="noopener">{ico('wa')}<span>WhatsApp</span></a><a class="mbar-cta" href="#devis">Devis gratuit</a></div>"""
+<a class="mbar-cta" href="#devis">Devis gratuit</a></div>"""
 
 def footer(lp=False):
     year = datetime.date.today().year
     nav = '' if lp else '<div><b>Le site</b>' + ''.join(f'<a href="{u(p)}">{E(n)}</a>' for n, p in NAV) + '</div>'
     return f"""<footer class="ftr"><div class="ftr-grid"><div class="ftr-brand">{logo(True)}<p>Menuisier à Heusy : mobilier sur mesure et menuiserie intérieure autour de Theux, Spa et Stavelot.</p></div>{nav}
-<div><b>Contact</b><a href="tel:{PHONE_INTL}">{PHONE_DISPLAY}</a><a href="{WHATSAPP}" rel="noopener">WhatsApp</a><a href="mailto:{EMAIL}">{EMAIL}</a></div>
+<div><b>Contact</b><a href="tel:{PHONE_INTL}">{PHONE_DISPLAY}</a><a href="mailto:{EMAIL}">{EMAIL}</a></div>
 <div><b>Atelier</b><span>{ADDRESS[0]}<br>{ADDRESS[1]} {ADDRESS[2]}</span><span>Du lundi au vendredi<br>7 h 30 à 17 h 30</span></div></div>
 <div class="ftr-bottom"><span>© {year} {BRAND}, {TVA}</span><a href="{FACEBOOK}" rel="noopener">Facebook</a><a href="{INSTAGRAM}" rel="noopener">Instagram</a><a href="{u('mentions-legales/')}">Mentions légales</a><a href="{u('confidentialite/')}">Confidentialité</a></div></footer>
 {mbar()}
@@ -231,8 +230,7 @@ def avis():
     return f"""<section class="sec alt avis"><div class="hd-l"><h2>Ce que nos clients <em>en disent</em></h2><div class="av-n">{GLOGO}<strong>{GOOGLE_NOTE}</strong>{etoiles()}<span>sur Google</span></div></div><div class="av">{c}</div></section>"""
 
 def coord():
-    L = [('phone', 'Téléphone', f'<a href="tel:{PHONE_INTL}">{PHONE_DISPLAY}</a>'), ('wa', 'WhatsApp', f'<a href="{WHATSAPP}" rel="noopener">Nous envoyer une photo</a>'),
-         ('mail', 'E-mail', f'<a href="mailto:{EMAIL}">{EMAIL}</a>'), ('pin', 'Atelier de Heusy', f'{ADDRESS[0]}, {ADDRESS[1]} {ADDRESS[2]}'), ('clock', 'Horaires', 'Du lundi au vendredi, 7 h 30 à 17 h 30')]
+    L = [('phone', 'Téléphone', f'<a href="tel:{PHONE_INTL}">{PHONE_DISPLAY}</a>'), ('mail', 'E-mail', f'<a href="mailto:{EMAIL}">{EMAIL}</a>'), ('pin', 'Atelier de Heusy', f'{ADDRESS[0]}, {ADDRESS[1]} {ADDRESS[2]}'), ('clock', 'Horaires', 'Du lundi au vendredi, 7 h 30 à 17 h 30')]
     return '<ul class="coord">' + ''.join(f'<li>{ico(i)}<span><small>{a}</small><b>{b}</b></span></li>' for i, a, b in L) + '</ul>'
 
 
@@ -313,7 +311,6 @@ def form_card(source, preset='', title='Votre devis gratuit', sub='Réponse sous
 <label class="fld"><span>Nom et prénom</span><input name="Nom" autocomplete="name" required></label>
 <label class="fld"><span>Téléphone</span><input name="Téléphone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="04xx xx xx xx"></label>
 <label class="fld"><span>E-mail <em>(facultatif)</em></span><input name="Email" type="email" autocomplete="email"></label>
-<label class="opt"><input type="checkbox" name="WhatsApp" value="Oui"><span>Je préfère être recontacté par WhatsApp</span></label>
 <input type="hidden" name="Source" value="{E(source)}"><input type="hidden" name="gclid"><input type="hidden" name="utm"><input type="hidden" name="_t">
 <div class="hp" aria-hidden="true"><label>Site web<input name="website" tabindex="-1" autocomplete="off"></label></div>
 <div class="fnav"><button class="lnk" type="button" data-prev>Retour</button><button class="btn" type="submit">Envoyer ma demande {ico('arrow')}</button></div>
@@ -387,7 +384,7 @@ def build_exterieur():
     T = [('Terrasses', 'Posées au sol ou sur une structure en bois, selon la hauteur de vos pièces et la pente du terrain.'),
          ('Bardages', 'Un habillage en bois pour une façade, un pignon ou une extension.'),
          ('Carports', 'Un abri en bois à vos dimensions, assorti à la maison.')]
-    S = [('Votre demande', 'Par le formulaire, au téléphone ou avec des photos du terrain sur WhatsApp.', None), ('Visite et métré', 'Nous venons voir la maison, le terrain et les accès. Gratuit.', None),
+    S = [('Votre demande', 'Par le formulaire ou au téléphone. Des photos du terrain nous aident.', None), ('Visite et métré', 'Nous venons voir la maison, le terrain et les accès. Gratuit.', None),
          ('Devis détaillé', 'Chaque poste est chiffré clairement.', None), ('Préparation', 'Choix du bois et planning convenus avec vous.', None), ('Pose et réception', 'Notre équipe monte l’ouvrage et le vérifie avec vous.', None)]
     E3 = [('terrasse-avant', 'Le terrain préparé'), ('terrasse-montage', 'Poteaux et poutres'), ('terrasse-dessus', 'Structure posée')]
     body = phead('Terrasses, bardages et carports <em>en bois</em>', 'Des projets extérieurs dessinés pour votre maison, avec le même soin que vos meubles.', ['terrasse-angle', 'terrasse-solives'], C)
@@ -438,7 +435,7 @@ def build_contact():
     body = f"""<section class="quote contact"><div class="quote-t">{crumbs([('Accueil', ''), ('Contact', 'contact/')])}<h1>Parlons de <em>votre projet</em></h1><p>La visite et le devis sont gratuits. Nous répondons sous 48 heures ouvrables.</p>
 {coord()}</div>
 {form_card('Contact')}</section>{zone('')}"""
-    page('contact/', 'Contact et devis gratuit · Menuiserie HM · Theux', 'Contactez Menuiserie HM à Theux (Heusy) : téléphone, WhatsApp, e-mail ou formulaire de devis. Visite et devis gratuits.',
+    page('contact/', 'Contact et devis gratuit · Menuiserie HM · Theux', 'Contactez Menuiserie HM à Theux (Heusy) : téléphone, e-mail ou formulaire de devis. Visite et devis gratuits.',
          body, current='contact/', schema=[org_schema()])
 
 def build_lp(lp):
@@ -464,8 +461,8 @@ def build_legal():
 <h2>Mesure d’audience</h2><p>Ce site peut utiliser des outils de mesure d’audience et de suivi publicitaire (Google) qui ne s’activent qu’avec votre accord.</p>""")
 
 def build_merci():
-    page('merci/', 'Merci · Menuiserie HM', 'Votre demande de devis est bien envoyée.', f"""<section class="fin"><div class="fin-b"><h1>Merci, votre demande est envoyée</h1><p>Nous vous recontactons sous 48 heures ouvrables pour fixer la visite. En attendant, des photos de la pièce nous aident à la préparer.</p>
-<a class="btn btn-w" href="{WHATSAPP}" rel="noopener">Envoyer des photos sur WhatsApp</a></div></section>""", index=False)
+    page('merci/', 'Merci · Menuiserie HM', 'Votre demande de devis est bien envoyée.', f"""<section class="fin"><div class="fin-b"><h1>Merci, votre demande est envoyée</h1><p>Nous vous recontactons sous 48 heures ouvrables pour fixer la visite.</p>
+<a class="btn btn-w" href="{u()}">Retour à l’accueil</a></div></section>""", index=False)
 
 def build_404():
     page('404.html', 'Page introuvable · Menuiserie HM', 'Page introuvable.', f'<section class="fin"><div class="fin-b"><h1>Page introuvable</h1><p>Cette page n’existe pas ou a été déplacée.</p><a class="btn btn-w" href="{u()}">Retour à l’accueil</a></div></section>', index=False)
