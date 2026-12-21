@@ -22,7 +22,7 @@ ZONE_SVG = open(os.path.join(ROOT, 'src/zone.svg')).read()
 E = html.escape
 SITEMAP = []
 # Point de cadrage (object-position) par photo
-FOCUS = {'accueil-cuisine': (54, 50), 'dressing-chene-haut': (40, 55), 'dressing-chene-face': (45, 50), 'plafond-bois': (50, 40),
+FOCUS = {'accueil-cuisine': (54, 50), 'terrasse-angle': (20, 55), 'terrasse-avant': (50, 60), 'piece-apres': (55, 60), 'piece-travaux': (40, 45), 'dressing-chene-haut': (40, 55), 'dressing-chene-face': (45, 50), 'plafond-bois': (50, 40),
          'atelier-scie': (50, 60), 'biblio-fenetre': (45, 55), 'biblio-fenetre-haut': (50, 60), 'armoire-bois': (50, 62),
          'cuisine-ilot': (50, 75), 'cuisine-blanche': (50, 62), 'sous-escalier': (40, 55), 'banc-apres': (50, 60), 'banc-avant': (50, 60),
          'couloir-portes': (50, 60), 'sejour-parquet': (50, 68), 'salon-parquet': (50, 65), 'bureau-clair': (55, 55), 'bureau-orange': (55, 60),
@@ -128,7 +128,7 @@ def crumb_schema(items):
         {"@type": "ListItem", "position": i + 1, "name": n, "item": absu(p)} for i, (n, p) in enumerate(items)]}
 
 # ------------------------------------------------------------------ en-tête, pied de page
-NAV = [('Mobilier sur mesure', 'mobilier-sur-mesure/'), ('Menuiserie intérieure', 'menuiserie-interieure/'),
+NAV = [('Mobilier sur mesure', 'mobilier-sur-mesure/'), ('Menuiserie intérieure', 'menuiserie-interieure/'), ('Extérieur bois', 'menuiserie-exterieure/'),
        ('Réalisations', 'realisations/'), ('Professionnels', 'professionnels/'), ('Contact', 'contact/')]
 
 def logo(blanc=False):
@@ -174,6 +174,10 @@ def write(path, content, sitemap=True):
 
 # ------------------------------------------------------------------ blocs
 ALTS = {
+    'terrasse-angle': 'Structure de terrasse en bois sur poteaux, le long d’une maison en briques', 'terrasse-facade': 'Structure de terrasse en bois vue du jardin',
+    'terrasse-solives': 'Solives d’une terrasse en bois vues du dessus', 'terrasse-avant': 'Le terrain et les fondations avant la terrasse',
+    'terrasse-montage': 'Montage des premiers poteaux et poutres', 'terrasse-dessus': 'Structure de terrasse à hauteur des pièces de vie',
+    'piece-travaux': 'Pièce en travaux, murs et plafond en cours de finition', 'piece-apres': 'La même pièce terminée, avec cuisine et îlot en bois',
     'accueil-cuisine': 'Cuisine sur mesure à façades bois contre un mur en pierre, réalisée par Menuiserie HM',
     'biblio-portes-fermees': 'Bibliothèque murale sur mesure, toutes portes fermées', 'biblio-portes-ouvertes': 'La même bibliothèque, portes et tiroirs ouverts',
     'bureau-face': 'Colonne de rangement, tiroirs et lavabo dans un cabinet', 'cadre-cuisine': 'Cadre vitré en bois entre une cuisine et une entrée',
@@ -227,7 +231,7 @@ def avis():
     return f"""<section class="sec alt avis"><div class="hd-l"><h2>Ce que nos clients <em>en disent</em></h2><div class="av-n">{GLOGO}<strong>{GOOGLE_NOTE}</strong>{etoiles()}<span>sur Google</span></div></div><div class="av">{c}</div></section>"""
 
 def coord():
-    L = [('phone', 'Téléphone', f'<a href="tel:{PHONE_INTL}">{PHONE_DISPLAY}</a>'), ('wa', 'WhatsApp', f'<a href="{WHATSAPP}" rel="noopener">Envoyer une photo de la pièce</a>'),
+    L = [('phone', 'Téléphone', f'<a href="tel:{PHONE_INTL}">{PHONE_DISPLAY}</a>'), ('wa', 'WhatsApp', f'<a href="{WHATSAPP}" rel="noopener">Nous envoyer une photo</a>'),
          ('mail', 'E-mail', f'<a href="mailto:{EMAIL}">{EMAIL}</a>'), ('pin', 'Atelier de Heusy', f'{ADDRESS[0]}, {ADDRESS[1]} {ADDRESS[2]}'), ('clock', 'Horaires', 'Du lundi au vendredi, 7 h 30 à 17 h 30')]
     return '<ul class="coord">' + ''.join(f'<li>{ico(i)}<span><small>{a}</small><b>{b}</b></span></li>' for i, a, b in L) + '</ul>'
 
@@ -269,13 +273,17 @@ def zone(cls='alt'):
     li = ''.join(f'<li>{E(v)}</li>' for v in ZONE_VILLES)
     return f"""<section class="sec zone {cls}" id="zone"><div class="zone-in"><div><h2>Nous venons <em>jusque chez vous</em></h2><p>Environ 30 km autour de l’atelier, entre le pays de Herve, la vallée de l’Ourthe et les Hautes Fagnes.</p><ul>{li}</ul><p>Votre commune n’est pas dans la liste ? <a href="tel:{PHONE_INTL}">Appelez-nous</a>, nous vous dirons si c’est possible.</p></div><figure>{ZONE_SVG}</figure></div></section>"""
 
+def exterieur():
+    return f"""<section class="sec"><div class="duo"><figure class="duo-f">{im('terrasse-angle', '(max-width: 980px) 100vw, 640px')}</figure><div class="duo-t"><h2>Et dehors, <em>terrasses et bardages</em></h2><p>Nous réalisons aussi des projets extérieurs en bois : terrasses, bardages et carports, dessinés selon votre maison et votre terrain.</p><a class="lien" href="{u('menuiserie-exterieure/')}">Voir les projets extérieurs {ico('arrow')}</a></div></div></section>"""
+
 def deux():
     return f"""<section class="sec" ><div class="deux"><a class="deux-a" href="{u('professionnels/')}"><div><h2>Vous êtes professionnel ?</h2><p>Architectes, entreprises générales, horeca, collectivités : nous réalisons vos plans.</p><span class="lien">Espace professionnels {ico('arrow')}</span></div><figure>{im('bureau-face', '(max-width: 620px) 100vw, 250px')}</figure></a>
 <a class="deux-b" href="{NEWOOD}" rel="noopener"><div><img src="{u('assets/img/logo-newood-clair.png')}" width="420" height="84" alt="Newood" loading="lazy"><h2>Vous préférez monter vous-même ?</h2><p>Newood, notre sur mesure en kit. Vous composez le meuble en 3D, nous le découpons à l’atelier.</p><span class="lien">Découvrir Newood {ico('arrow')}</span></div></a></div></section>"""
 
-def feature(id_, h, txt, pts, grande, petite, btn, flip=False):
+def feature(id_, h, txt, pts, grande, petite, btn, flip=False, legendes=('', '')):
+    cap = [f'<figcaption class="cap">{x}</figcaption>' if x else '' for x in legendes]
     li = ''.join(f'<li>{ico("check")}{x}</li>' for x in pts)
-    return f"""<section class="feat{' flip' if flip else ''}" id="{id_}"><div class="feat-f"><figure class="feat-g">{im(grande, '(max-width: 980px) 90vw, 560px')}</figure><figure class="feat-p">{im(petite, '(max-width: 980px) 40vw, 250px')}</figure></div><div class="feat-t"><h2>{h}</h2><p>{txt}</p><ul>{li}</ul><a class="btn" href="#devis">{btn}</a></div></section>"""
+    return f"""<section class="feat{' flip' if flip else ''}" id="{id_}"><div class="feat-f"><figure class="feat-g">{im(grande, '(max-width: 980px) 90vw, 560px')}{cap[0]}</figure><figure class="feat-p">{im(petite, '(max-width: 980px) 40vw, 250px')}{cap[1]}</figure></div><div class="feat-t"><h2>{h}</h2><p>{txt}</p><ul>{li}</ul><a class="btn" href="#devis">{btn}</a></div></section>"""
 
 def form_card(source, preset='', title='Votre devis gratuit', sub='Réponse sous 48 heures ouvrables. Gratuit et sans engagement.'):
     action = '#' if PREVIEW else u('contact.php')
@@ -289,7 +297,7 @@ def form_card(source, preset='', title='Votre devis gratuit', sub='Réponse sous
 <fieldset class="fstep is-on" data-step="1"><legend>1. Votre projet</legend><div class="chips">{chips}</div>
 <div class="fnav"><button class="btn btn-block" type="button" data-next>Continuer {ico('arrow')}</button></div></fieldset>
 <fieldset class="fstep" data-step="2"><legend>2. Votre budget envisagé</legend>
-<p class="fhelp">Repère : un dressing sur mesure fabriqué et posé se situe en général entre 3 000 et 6 000 €.</p>
+<p class="fhelp">Une idée suffit, nous en reparlons pendant la visite.</p>
 <div class="chips chips-2">{budgets}</div>
 <div class="fnewood" hidden><strong>Pour un budget de moins de 1 000 €, Newood est fait pour vous.</strong>
 <p>En dessous de ce montant, nous ne pouvons pas nous déplacer pour un projet sur mesure posé. Avec Newood, vous composez votre meuble en 3D, il est découpé dans notre atelier et livré en kit.</p>
@@ -366,11 +374,29 @@ def build_interieur():
                     ['Portes battantes ou coulissantes', 'Chambranles et ébrasements ajustés sur place', 'Cadres vitrés intérieurs en bois'], 'couloir-portes', 'cadre-vitre', 'Devis pour mes portes')
     body += feature('parquets', 'Un parquet <em>assorti à vos meubles</em>', 'Massif, contrecollé ou flottant : nous posons le sol avec ses plinthes et ses finitions.',
                     ['Plinthes et seuils compris', 'Toute la maison ou une seule pièce', 'Conseil selon le support et l’usage'], 'salon-parquet', 'sejour-parquet', 'Devis pour mon parquet', True)
-    body += f"""<div id="habillages">{compare('Le bois sur les murs, les plafonds <em>et sous l’escalier</em>', 'Tasseaux, lames et niches sont dessinés avec le reste de la pièce. Nous réalisons aussi les cloisons, faux plafonds et greniers qui accompagnent vos meubles et, à l’extérieur, terrasses en bois, bardages et carports.')}</div>
-{avis()}{steps()}{faq(FAQ_INTERIEUR)}{zone()}{quote('Menuiserie intérieure', 'Portes ou parquet')}"""
+    body += feature('parachevement', 'Cloisons, plafonds et greniers <em>à aménager</em>', 'Diviser une grande chambre en deux, aménager un grenier, refaire un plafond : nous réalisons aussi le parachèvement, avant de poser vos portes, vos sols et vos meubles.',
+                    ['Cloisons et faux plafonds', 'Aménagement de greniers et de combles', 'Une seule équipe, des murs jusqu’aux meubles'], 'piece-apres', 'piece-travaux', 'Devis pour mon parachèvement', legendes=('Après', 'Pendant'))
+    body += f"""<div id="habillages">{compare('Le bois sur les murs, les plafonds <em>et sous l’escalier</em>', 'Tasseaux, lames et niches sont dessinés avec le reste de la pièce. Ici, un dessous d’escalier devenu banc d’entrée. Faites glisser pour comparer.', cls='alt')}</div>
+{exterieur()}{avis()}{steps()}{faq(FAQ_INTERIEUR)}{zone()}{quote('Menuiserie intérieure', 'Portes ou parquet')}"""
     page('menuiserie-interieure/', 'Menuiserie intérieure · Portes, parquets, habillages bois · Liège · Menuiserie HM',
          'Portes intérieures sur mesure, parquets massifs ou contrecollés et habillages bois posés par notre équipe autour de Theux, Spa et Stavelot. Visite et devis gratuits.',
          body, current='menuiserie-interieure/', preload='banc-apres', schema=[org_schema(), faq_schema(FAQ_INTERIEUR), crumb_schema(C)])
+
+def build_exterieur():
+    C = [('Accueil', ''), ('Extérieur bois', 'menuiserie-exterieure/')]
+    T = [('Terrasses', 'Posées au sol ou sur une structure en bois, selon la hauteur de vos pièces et la pente du terrain.'),
+         ('Bardages', 'Un habillage en bois pour une façade, un pignon ou une extension.'),
+         ('Carports', 'Un abri en bois à vos dimensions, assorti à la maison.')]
+    S = [('Votre demande', 'Par le formulaire, au téléphone ou avec des photos du terrain sur WhatsApp.', None), ('Visite et métré', 'Nous venons voir la maison, le terrain et les accès. Gratuit.', None),
+         ('Devis détaillé', 'Chaque poste est chiffré clairement.', None), ('Préparation', 'Choix du bois et planning convenus avec vous.', None), ('Pose et réception', 'Notre équipe monte l’ouvrage et le vérifie avec vous.', None)]
+    E3 = [('terrasse-avant', 'Le terrain préparé'), ('terrasse-montage', 'Poteaux et poutres'), ('terrasse-dessus', 'Structure posée')]
+    body = phead('Terrasses, bardages et carports <em>en bois</em>', 'Des projets extérieurs dessinés pour votre maison, avec le même soin que vos meubles.', ['terrasse-angle', 'terrasse-solives'], C)
+    body += f"""<section class="sec mats mats-3"><div class="hd"><h2>Ce que nous réalisons <em>dehors</em></h2></div><dl>{''.join(f'<div><dt>{E(t)}</dt><dd>{E(d)}</dd></div>' for t, d in T)}</dl></section>
+<section class="sec alt"><div class="hd"><h2>Une terrasse à hauteur <em>du salon</em></h2><p>Le jardin est en contrebas. La terrasse repose sur une structure en bois qui longe toute la maison.</p></div><div class="trio">{''.join(f'<figure>{im(n, "(max-width: 620px) 100vw, 400px")}<figcaption class="cap">{t}</figcaption></figure>' for n, t in E3)}</div></section>
+{steps(S, 'Du premier appel <em>à la pose</em>')}{avis()}{faq(FAQ_EXTERIEUR)}{zone()}{quote('Menuiserie extérieure', 'Terrasse ou bardage', h='Parlez-nous de <em>votre extérieur</em>')}"""
+    page('menuiserie-exterieure/', 'Terrasse en bois, bardage et carport · Province de Liège · Menuiserie HM',
+         'Terrasses en bois, bardages et carports réalisés par Menuiserie HM autour de Theux, Spa et Stavelot. Visite, métré et devis gratuits.',
+         body, current='menuiserie-exterieure/', preload='terrasse-angle', schema=[org_schema(), faq_schema(FAQ_EXTERIEUR), crumb_schema(C)])
 
 def build_realisations():
     C = [('Accueil', ''), ('Réalisations', 'realisations/')]
@@ -386,6 +412,7 @@ def build_realisations():
 {pr('a', 'Séjour rénové', 'Parquet, plinthes et portes intérieures.', ['sejour-parquet', 'salon-parquet', 'couloir-portes'])}
 {pr('b', 'Grande table en chêne', 'Plateau aux angles arrondis, pied habillé avec une trappe.', ['table-chene', 'table-detail'])}
 {pr('c', 'Dressing en chêne', 'Portes, niches et tiroirs sur toute la longueur du mur.', ['dressing-chene-face', 'dressing-chene-haut'])}
+{pr('a', 'Structure de terrasse en bois', 'Poteaux, poutres et solives le long de la maison, avant la pose du plancher.', ['terrasse-facade', 'terrasse-solives', 'terrasse-dessus'])}
 {pr('b', 'Portillon refait', 'L’ancien portillon à gauche, le nouveau à droite.', ['portillon-avant', 'portillon-apres'])}</section>
 {quote('Réalisations', h='Le prochain projet <em>est le vôtre</em>')}"""
     page('realisations/', 'Réalisations : cuisines, bibliothèques, bureaux sur mesure · Menuiserie HM',
@@ -495,7 +522,7 @@ def main():
     shutil.copy(os.path.join(ROOT, 'src/site.css'), os.path.join(OUT, 'assets/css/site.css'))
     shutil.copy(os.path.join(ROOT, 'src/site.js'), os.path.join(OUT, 'assets/js/site.js'))
     shutil.copy(os.path.join(ROOT, 'favicon.ico'), os.path.join(OUT, 'favicon.ico'))
-    build_home(); build_mobilier(); build_interieur(); build_realisations(); build_pro(); build_contact()
+    build_home(); build_mobilier(); build_interieur(); build_exterieur(); build_realisations(); build_pro(); build_contact()
     for lp in LPS: build_lp(lp)
     build_legal(); build_merci(); build_404(); build_files()
     n = sum(len(f) for _, _, f in os.walk(OUT))

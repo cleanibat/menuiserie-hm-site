@@ -47,7 +47,7 @@ Depuis le 19/12/2026, toutes les photos sont de vraies réalisations (Drive d'Hu
 
 ## À valider avec Aymeric ou Hugo
 1. Zone (carte) : 32 communes à moins de ~31 km de l'atelier, sans Liège ville, sans la Communauté germanophone (site en français), sans le nord de Liège. Verviers et Dison restent dans la zone : Heusy fait partie de la commune de Verviers ; les exclusions d'Hugo (Liège centre, Verviers, Dison) ne valent que pour le ciblage des pubs. À ajuster avec Hugo (`EXCLUES`, `RAYON_KM` dans `tools/carte.py`).
-2. Repère de prix dans le formulaire et la FAQ : « un dressing sur mesure fabriqué et posé se situe en général entre 3 000 et 6 000 € » (chiffre affiché par Hugo sur newood.be).
+2. Prix : aucun montant affiché pour un type de meuble (demande d'Hugo, vocal du 21/12/2026). Seules les tranches de budget du formulaire restent, avec « Je ne sais pas encore ».
 3. Délai 6 à 10 semaines, acompte 40/30/30, visite gratuite, réponse sous 48 h : repris de l'ancien site.
 4. Avis Google affichés : prévenir Hugo. La fiche Google indique 4800 Heusy, le site 4910 Theux : même adresse, code postal à harmoniser.
 5. Adresse e-mail de réception (`$DEST` dans `src/contact.php`) : hugo@ ou info@ ?
@@ -60,3 +60,12 @@ Depuis le 19/12/2026, toutes les photos sont de vraies réalisations (Drive d'Hu
 ## Design v6 (19/12/2026)
 
 Refait après « trop Old School Divi 2021 » ; référence donnée par Aymeric : le site de Frédéric (Novéo Clean). Mise en page contenue à 1 240 px, photos arrondies en mosaïque, note Google posée sur la photo, titres en Fraunces avec accent orange, textes en DM Sans. Plus aucun aplat orange pleine largeur, plus de ligne sombre au-dessus du menu. Les sections ci-dessus qui décrivent l'ancien style sont historiques.
+
+## Retours d'Hugo (vocaux du 21/12/2026)
+
+- Site et design validés. Prix du dressing retiré partout, « Je ne sais pas encore » ajouté au budget.
+- Bloc parachèvement (cloisons, faux plafonds, greniers : environ 30 % du chiffre d'affaires) dans /menuiserie-interieure/#parachevement. Pas en tête d'accueil ni dans les pubs : il veut développer le mobilier.
+- Page /menuiserie-exterieure/ (terrasses, bardages, carports). Jamais de fenêtres, châssis ni portes extérieures.
+- Photos attendues : parachèvement pendant et après, grenier terminé, terrasse finie. À confirmer avec lui : la photo « pendant » et la photo « après » du bloc parachèvement montrent bien la même pièce.
+- Sur `terrasse-angle`, la plaque de la camionnette est floutée.
+- L'adresse menuiserie-hm.com dans Google Ads n'a pas d'effet : l'adresse du nouveau site sera mise à la création des annonces.

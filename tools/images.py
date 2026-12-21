@@ -53,6 +53,14 @@ PHOTOS = {
     'bureau-face': ('bureau-face.jpg', None),
     'cadre-cuisine': ('cadre-cuisine.jpg', None),
     'cadre-vitre': ('cadre-vitre.jpg', None),
+    'terrasse-angle': ('terrasse-angle.jpg', None),
+    'terrasse-facade': ('terrasse-facade.jpg', None),
+    'terrasse-solives': ('terrasse-solives.jpg', None),
+    'terrasse-avant': ('terrasse-avant.jpg', None),
+    'terrasse-montage': ('terrasse-montage.jpg', None),
+    'terrasse-dessus': ('terrasse-dessus.jpg', None),
+    'piece-travaux': ('piece-travaux.jpg', None),
+    'piece-apres': ('piece-apres.jpg', None),
 }
 # Correction d'exposition légère pour les photos prises dans une pièce sombre
 LUM = {'accueil-cuisine': 1.06, 'biblio-portes-fermees': 1.12, 'biblio-portes-ouvertes': 1.12, 'biblio-large': 1.14, 'biblio-ouverte': 1.08, 'biblio-fenetre-haut': 1.1, 'cuisine-pierre': 1.06}

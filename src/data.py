@@ -48,10 +48,10 @@ MATERIAUX = [
 
 # Projets proposés dans le formulaire (étape 1)
 PROJETS = ['Dressing ou placard', 'Cuisine', 'Bibliothèque ou meuble TV', 'Salle de bain', 'Agencement complet',
-           'Portes ou parquet', 'Autre projet']
+           'Portes ou parquet', 'Cloisons ou grenier', 'Terrasse ou bardage', 'Autre projet']
 
 # Tranches de budget validées à l'appel du 17/12/2026 (moins de 1 000 € : orienté vers Newood)
-BUDGETS = [('Moins de 1 000 €', 'petit'), ('1 000 à 5 000 €', ''), ('5 000 à 10 000 €', ''), ('Plus de 10 000 €', '')]
+BUDGETS = [('Moins de 1 000 €', 'petit'), ('1 000 à 5 000 €', ''), ('5 000 à 10 000 €', ''), ('Plus de 10 000 €', ''), ('Je ne sais pas encore', '')]
 DELAIS = ['Dans les 3 mois', 'Dans 3 à 6 mois', 'Plus tard, je me renseigne']
 
 MOBILIER = [
@@ -74,7 +74,7 @@ FAQ_MOBILIER = [
     ('Quels matériaux utilisez-vous ?',
      'Bois massif, panneaux plaqués bois, mélaminés ou laqués. Nous vous conseillons selon l’usage, l’humidité de la pièce et votre budget.'),
     ('Combien coûte un meuble sur mesure ?',
-     'Le prix dépend des dimensions, des matériaux et des finitions. À titre de repère, un dressing sur mesure fabriqué et posé se situe en général entre 3 000 et 6 000 €. Le devis détaille chaque poste.'),
+     'Cela dépend des dimensions, des matériaux, des finitions et de ce qui est intégré, comme l’éclairage. Deux dressings de même taille peuvent avoir des prix très différents. Après la visite, vous recevez un devis où chaque poste est chiffré.'),
     ('Comment se passe le paiement ?',
      'Un acompte de 40 % à la signature, 30 % au lancement de la fabrication et le solde de 30 % à la réception des travaux.'),
 ]
@@ -85,6 +85,15 @@ FAQ_INTERIEUR = [
     ('Quels parquets posez-vous ?', 'Des parquets massifs, contrecollés ou flottants, avec les plinthes et les finitions assorties.'),
     ('Pouvez-vous coordonner plusieurs travaux ?',
      'Oui. Une seule équipe pour le mobilier, les portes, les sols et les finitions : moins d’intervenants et des raccords propres.'),
+    ('La visite est-elle gratuite ?', 'Oui. La visite, le métré et le devis sont gratuits et sans engagement.'),
+]
+
+FAQ_EXTERIEUR = [
+    ('Combien coûte une terrasse en bois ?',
+     'Cela dépend de la surface, de la hauteur, du terrain et du bois choisi. Après la visite, vous recevez un devis où chaque poste est chiffré.'),
+    ('Pouvez-vous construire une terrasse en hauteur ?',
+     'Oui. Quand le jardin est en contrebas, nous montons une structure en bois avec poteaux, poutres et solives, à hauteur de vos pièces de vie.'),
+    ('Travaillez-vous avec des architectes ?', 'Oui, toute l’année. Vous pouvez nous transmettre les plans avec votre demande.'),
     ('La visite est-elle gratuite ?', 'Oui. La visite, le métré et le devis sont gratuits et sans engagement.'),
 ]
 
@@ -133,7 +142,7 @@ CARTES = [
     ('Cuisines', 'Dessinées pour votre pièce, des meubles au plan de travail.', 'cuisine-blanche', 'mobilier-sur-mesure/#cuisines'),
     ('Dressings et placards', 'Jusqu’au plafond, même sous une pente de toit.', 'armoire-bois', 'mobilier-sur-mesure/#dressings'),
     ('Bibliothèques et meubles TV', 'Du sol au plafond, autour d’une fenêtre ou d’une télé.', 'biblio-fenetre-haut', 'mobilier-sur-mesure/#meubles'),
-    ('Portes et parquets', 'Portes intérieures, parquets, plinthes et finitions.', 'couloir-portes', 'menuiserie-interieure/'),
+    ('Portes et parquets', 'Portes intérieures, parquets, cloisons et finitions.', 'couloir-portes', 'menuiserie-interieure/'),
     ('Rangements sous escalier', 'Placards, bancs et tiroirs là où rien ne rentre.', 'sous-escalier', 'mobilier-sur-mesure/#meubles'),
     ('Bureaux et commerces', 'Postes de travail, comptoirs et rangements.', 'bureau-orange', 'professionnels/'),
 ]
