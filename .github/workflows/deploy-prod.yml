@@ -1,0 +1,36 @@
+name: Construire la branche prod
+
+# Construit dist/ avec build.py et l'enregistre dans la branche « prod ».
+# Le serveur (o2switch d'Aymeric) relit cette branche toutes les 5 minutes : un push sur main met le site à jour.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prod
+  cancel-in-progress: false
+
+jobs:
+  prod:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - run: python3 build.py
+      - name: Publier dist/ sur la branche prod
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code origin prod >/dev/null; then
+            git fetch origin prod && git worktree add ../prod origin/prod
+          else
+            git worktree add --detach ../prod && git -C ../prod checkout --orphan prod && git -C ../prod rm -rfq .
+          fi
+          rsync -a --delete --exclude .git dist/ ../prod/
+          cd ../prod && git add -A
+          git diff --cached --quiet || git commit -m "Site construit depuis ${GITHUB_SHA::7}"
+          git push origin HEAD:prod

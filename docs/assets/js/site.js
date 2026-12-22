@@ -20,6 +20,9 @@
       var ok = b.dataset.ck === '1', v = ok ? 'granted' : 'denied';
       try { localStorage.setItem('hm_cookies', JSON.stringify({ ok: ok, t: Date.now() })); } catch (x) {}
       window.gtag('consent', 'update', { ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v });
+      window.dataLayer.push({ event: 'consent_update' });
+      window.hmCookies = { ok: ok };
+      if (ok) garder(); else try { localStorage.removeItem('hm_origine'); } catch (x) {}
       ck.hidden = true;
     });
     d.querySelectorAll('[data-ck-open]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); ck.hidden = false; }); });
@@ -55,10 +58,16 @@
   var KEY = 'hm_origine', now = Date.now(), q = new URLSearchParams(location.search);
   try {
     var gclid = q.get('gclid'), utm = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term'].map(function (k) { return q.get(k) ? k.replace('utm_', '') + '=' + q.get(k) : ''; }).filter(Boolean).join('&');
-    if (gclid || utm) localStorage.setItem(KEY, JSON.stringify({ g: gclid || '', u: utm, t: now }));
-    var o = JSON.parse(localStorage.getItem(KEY) || 'null');
+    var o = gclid || utm ? { g: gclid || '', u: utm, t: now } : null;
+    if (!o) o = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (o && now - o.t > 90 * 864e5) { localStorage.removeItem(KEY); o = null; }
   } catch (e) { o = null; }
+  // Gardée sur l'appareil seulement avec l'accord cookies. Sans accord, elle suit le visiteur dans les liens du site.
+  function garder() { try { if (o) localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+  if (window.hmCookies && window.hmCookies.ok) garder();
+  else if (o && (q.get('gclid') || q.get('utm_source'))) d.querySelectorAll('a[href^="/"]').forEach(function (a) {
+    var l = new URL(a.href); ['gclid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term'].forEach(function (k) { if (q.get(k)) l.searchParams.set(k, q.get(k)); }); a.href = l.pathname + l.search + l.hash;
+  });
 
   var form = d.getElementById('devis-form');
   if (!form) return;

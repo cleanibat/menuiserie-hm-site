@@ -69,7 +69,7 @@ def head(title, desc, path, schema=None, index=True, preload=None):
     canon = absu(path)
     robots = 'noindex, nofollow' if PREVIEW else ('index, follow, max-image-preview:large' if index else 'noindex, follow')
     if GTM_ID and not PREVIEW:
-        gtm = """<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}(function(){var c=null;try{c=JSON.parse(localStorage.getItem('hm_cookies')||'null');if(c&&Date.now()-c.t>15552e6)c=null}catch(e){}var v=c&&c.ok?'granted':'denied';gtag('consent','default',{ad_storage:v,ad_user_data:v,ad_personalization:v,analytics_storage:v,wait_for_update:c?0:500});gtag('set','ads_data_redaction',true);window.hmCookies=c})();</script>
+        gtm = """<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}(function(){var c=null;try{c=JSON.parse(localStorage.getItem('hm_cookies')||'null');if(c&&Date.now()-c.t>15552e6)c=null}catch(e){}var v=c&&c.ok?'granted':'denied';gtag('consent','default',{ad_storage:v,ad_user_data:v,ad_personalization:v,analytics_storage:v,wait_for_update:c?0:500});window.hmCookies=c})();</script>
 """ + f"""<script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','{GTM_ID}');</script>"""
     else:
         gtm = '<!-- Google Tag Manager : renseigner GTM_ID dans src/data.py -->'

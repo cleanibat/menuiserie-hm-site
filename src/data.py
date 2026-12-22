@@ -17,7 +17,7 @@ HOURS = 'du lundi au vendredi, de 7 h 30 à 17 h 30'
 NEWOOD = 'https://newood.be/'
 FACEBOOK = 'https://www.facebook.com/menuiseriehugomichel/'
 INSTAGRAM = 'https://www.instagram.com/menuiseriehm/'
-GTM_ID = ''   # ex. 'GTM-XXXXXXX' : vide = GTM désactivé
+GTM_ID = 'GTM-523WDJWF'   # ex. 'GTM-XXXXXXX' : vide = GTM désactivé
 
 ZONE_VILLES = ['Theux', 'Spa', 'Stavelot', 'Malmedy', 'Trois-Ponts', 'Aywaille', 'Jalhay', 'Pepinster',
                'Sprimont', 'Esneux', 'Stoumont', 'Herve', 'Chaudfontaine', 'Waimes']
