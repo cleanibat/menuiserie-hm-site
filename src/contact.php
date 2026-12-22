@@ -90,7 +90,8 @@ $body = "Nouvelle demande de devis depuis le site\n\n"
       . "Projet     : $projet\nBudget     : $budget\nDélai      : $delai\nPage       : $src\n"
       . "Origine    : " . ($gclid ? 'Google Ads' : ($utm ?: 'site web')) . "\n"
       . "Fichiers   : $n joint(s)" . ($skipped ? ", $skipped non joint(s) (trop lourds ou format refusé)" : '') . "\n\nMessage :\n$msg\n";
-$headers = "From: $FROM\r\n" . ($email ? "Reply-To: $email\r\n" : '') . "MIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"$boundary\"\r\n";
+// Reply-To toujours présent : sans lui, les messages n'arrivaient pas (constaté le 23/12/2026 chez OVH)
+$headers = "From: $FROM\r\nReply-To: " . ($email ?: $FROM_ADR) . "\r\n" . "MIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"$boundary\"\r\n";
 $mail = "--$boundary\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit\r\n\r\n$body\r\n" . $parts . "--$boundary--";
 $subject = '=?UTF-8?B?' . base64_encode($SUBJECT . ($projet ? "$projet - " : '') . ($budget ? "$budget - " : '') . $nom . ($ville ? " ($ville)" : '')) . '?=';
 $sent = @mail($DEST, $subject, $mail, $headers, '-f' . $FROM_ADR);

@@ -39,6 +39,6 @@ jobs:
       - name: Vérifier la mise en ligne
         if: env.HAS_FTP == 'true'
         run: |
-          code=$(curl -sS -o /dev/null -w "%{http_code}" https://www.menuiserie-hm.be/); echo "Accueil : $code"; [ "$code" = 200 ]
+          code=$(curl -sS --max-time 10 --retry 5 --retry-all-errors --retry-delay 5 -o /dev/null -w "%{http_code}" https://www.menuiserie-hm.be/); echo "Accueil : $code"; [ "$code" = 200 ]
           code=$(curl -sS -o /dev/null -w "%{http_code}" https://www.menuiserie-hm.be/agence_menuiserie-hm.json)
           echo "Réglages CRM vus du web : $code (403 ou 404 attendu)"; [ "$code" != 200 ]
