@@ -519,7 +519,7 @@ def build_files():
         open(os.path.join(OUT, 'robots.txt'), 'w').write('User-agent: *\nDisallow: /\n')
         open(os.path.join(OUT, '.nojekyll'), 'w').write('')
     else:
-        open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /devis/\nDisallow: /merci/\n\nSitemap: {DOMAIN}/sitemap.xml\n')
+        open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n')
         open(os.path.join(OUT, '.htaccess'), 'w').write(HTACCESS)
         shutil.copy(os.path.join(ROOT, 'src/contact.php'), os.path.join(OUT, 'contact.php'))
     urls = ''.join(f'<url><loc>{absu(p)}</loc><lastmod>{TODAY}</lastmod><priority>{"1.0" if p == "" else "0.8"}</priority></url>' for p in SITEMAP)
