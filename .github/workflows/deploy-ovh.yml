@@ -1,17 +1,20 @@
-name: Déploiement OVH (FTP)
+name: Déploiement OVH (SFTP)
 
-# Construit dist/ avec build.py puis l'envoie sur l'hébergement web OVH de menuiserie-hm.be.
-# Secrets du dépôt : FTP_SERVER, FTP_USERNAME, FTP_PASSWORD, FTP_SERVER_DIR (./www/) et CRM_CONFIG (réglages du CRM,
-# déposés hors du dossier public). Tant que FTP_PASSWORD n'existe pas, le déploiement est simplement sauté.
+# Construit dist/ avec build.py puis l'envoie sur l'hébergement web OVH de menuiserie-hm.be (tools/deploy.py).
+# Secrets du dépôt : FTP_SERVER, FTP_USERNAME, FTP_PASSWORD et CRM_CONFIG (réglages du CRM, déposés hors du dossier public).
+# Tant que FTP_PASSWORD n'existe pas, le déploiement est simplement sauté.
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency:
   group: deploy-ovh
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -23,17 +26,7 @@ jobs:
       - name: Construire le site
         if: env.HAS_FTP == 'true'
         run: python3 build.py
-      - name: Envoyer dist/ par FTP
-        if: env.HAS_FTP == 'true'
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          local-dir: ./dist/
-          server-dir: ${{ secrets.FTP_SERVER_DIR }}
-      - name: Déposer les réglages du CRM hors du dossier public
+      - name: Envoyer le site
         if: env.HAS_FTP == 'true'
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
@@ -41,21 +34,11 @@ jobs:
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
           CRM_CONFIG: ${{ secrets.CRM_CONFIG }}
         run: |
-          [ -n "$CRM_CONFIG" ] || { echo "Pas de réglages CRM"; exit 0; }
-          umask 077
-          python3 - <<'PY'
-          import ftplib, io, os
-          f = ftplib.FTP_TLS(os.environ['FTP_SERVER'], timeout=30)
-          f.login(os.environ['FTP_USERNAME'], os.environ['FTP_PASSWORD']); f.prot_p()
-          f.storbinary('STOR agence_menuiserie-hm.json', io.BytesIO(os.environ['CRM_CONFIG'].encode()))
-          try: f.sendcmd('SITE CHMOD 600 agence_menuiserie-hm.json')
-          except ftplib.Error as e: print('chmod ignoré')
-          f.quit(); print('Réglages CRM déposés')
-          PY
+          python3 -m venv /tmp/v && /tmp/v/bin/pip install -q paramiko
+          /tmp/v/bin/python tools/deploy.py
       - name: Vérifier la mise en ligne
         if: env.HAS_FTP == 'true'
         run: |
-          sleep 5
-          curl -sS -o /dev/null -w "HTTP %{http_code}\n" https://www.menuiserie-hm.be/ || true
+          code=$(curl -sS -o /dev/null -w "%{http_code}" https://www.menuiserie-hm.be/); echo "Accueil : $code"; [ "$code" = 200 ]
           code=$(curl -sS -o /dev/null -w "%{http_code}" https://www.menuiserie-hm.be/agence_menuiserie-hm.json)
           echo "Réglages CRM vus du web : $code (403 ou 404 attendu)"; [ "$code" != 200 ]
