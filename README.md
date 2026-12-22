@@ -66,6 +66,6 @@ Refait après « trop Old School Divi 2021 » ; référence donnée par Aymeric 
 - Site et design validés. Prix du dressing retiré partout, « Je ne sais pas encore » ajouté au budget.
 - Bloc parachèvement (cloisons, faux plafonds, greniers : environ 30 % du chiffre d'affaires) dans /menuiserie-interieure/#parachevement. Pas en tête d'accueil ni dans les pubs : il veut développer le mobilier.
 - Page /menuiserie-exterieure/ (terrasses, bardages, carports). Jamais de fenêtres, châssis ni portes extérieures.
-- Photos attendues : parachèvement pendant et après, grenier terminé, terrasse finie. À confirmer avec lui : la photo « pendant » et la photo « après » du bloc parachèvement montrent bien la même pièce.
+- 22/12/2026 : 9 photos ajoutées par Hugo. Parachèvement = grenier avant, pendant, après (même chantier que les portes et le parquet). Portes = autre chantier. Atelier = caissons puis meuble assemblé. Cuisine blanche sur la carte Cuisines et la page Mobilier ; la cuisine en pierre reste en haut de l'accueil. Terrasse : HM n'a fait que la structure, ne pas dire « terrasse » pour ce chantier. Un deuxième grenier terminé arrive (photos fin décembre).
 - Sur `terrasse-angle`, la plaque de la camionnette est floutée.
 - L'adresse menuiserie-hm.com dans Google Ads n'a pas d'effet : l'adresse du nouveau site sera mise à la création des annonces.

@@ -22,7 +22,7 @@ ZONE_SVG = open(os.path.join(ROOT, 'src/zone.svg')).read()
 E = html.escape
 SITEMAP = []
 # Point de cadrage (object-position) par photo
-FOCUS = {'accueil-cuisine': (54, 50), 'terrasse-angle': (24, 55), 'terrasse-avant': (50, 60), 'piece-apres': (55, 60), 'piece-travaux': (40, 45), 'dressing-chene-haut': (40, 55), 'dressing-chene-face': (45, 50), 'plafond-bois': (50, 40),
+FOCUS = {'accueil-cuisine': (54, 50), 'terrasse-angle': (24, 55), 'terrasse-avant': (50, 60), 'piece-apres': (55, 60), 'piece-travaux': (40, 45), 'grenier-avant': (50, 55), 'cuisine-claire': (45, 60), 'cuisine-claire-large': (50, 60), 'portes-blanches': (40, 55), 'dressing-chene-haut': (40, 55), 'dressing-chene-face': (45, 50), 'plafond-bois': (50, 40),
          'atelier-scie': (50, 60), 'biblio-fenetre': (45, 55), 'biblio-fenetre-haut': (50, 60), 'armoire-bois': (50, 62),
          'cuisine-ilot': (50, 75), 'cuisine-blanche': (50, 62), 'sous-escalier': (40, 55), 'banc-apres': (50, 60), 'banc-avant': (50, 60),
          'couloir-portes': (50, 60), 'sejour-parquet': (50, 68), 'salon-parquet': (50, 65), 'bureau-clair': (55, 55), 'bureau-orange': (55, 60),
@@ -177,6 +177,9 @@ ALTS = {
     'terrasse-solives': 'Solives d’une terrasse en bois vues du dessus', 'terrasse-avant': 'Le terrain et les fondations avant la terrasse',
     'terrasse-montage': 'Montage des premiers poteaux et poutres', 'terrasse-dessus': 'Structure de terrasse à hauteur des pièces de vie',
     'piece-travaux': 'Pièce en travaux, murs et plafond en cours de finition', 'piece-apres': 'La même pièce terminée, avec cuisine et îlot en bois',
+    'grenier-avant': 'Grenier avant les travaux, charpente et plancher d’origine', 'grenier-pendant': 'Le même grenier pendant les travaux, cloisons en panneaux de bois',
+    'portes-blanches': 'Palier avec portes intérieures blanches et parquet clair', 'parquet-palier': 'Parquet clair posé sur un palier', 'cuisine-claire': 'Cuisine blanche en L, plan de travail en bois',
+    'cuisine-claire-large': 'Cuisine blanche sur mesure devant une grande fenêtre', 'cuisine-claire-detail': 'Façades blanches et four intégré, plan de travail en bois', 'atelier-caissons': 'Caissons d’une bibliothèque en cours de fabrication dans l’atelier',
     'accueil-cuisine': 'Cuisine sur mesure à façades bois contre un mur en pierre, réalisée par Menuiserie HM',
     'biblio-portes-fermees': 'Bibliothèque murale sur mesure, toutes portes fermées', 'biblio-portes-ouvertes': 'La même bibliothèque, portes et tiroirs ouverts',
     'bureau-face': 'Colonne de rangement, tiroirs et lavabo dans un cabinet', 'cadre-cuisine': 'Cadre vitré en bois entre une cuisine et une entrée',
@@ -254,10 +257,10 @@ def bande(items, h='Quelques <em>réalisations</em>', cls=''):
 
 BANDE = [('cuisine-pierre', 'Cuisine contre un mur en pierre', 't1'), ('table-chene', 'Table en chêne', 't3'), ('bureau-orange', 'Bureau sur mesure', 't2'),
          ('biblio-ouverte', 'Bibliothèque murale', 'l1'), ('sous-escalier', 'Placard sous escalier', 't3'), ('dressing-chene-haut', 'Dressing en chêne', 't1'),
-         ('cuisine-blanche', 'Cuisine blanche et bois', 't2'), ('couloir-portes', 'Portes et parquet', 't3'), ('bureau-clair', 'Cabinet professionnel', 't1')]
+         ('cuisine-claire-large', 'Cuisine blanche et bois', 'l1'), ('portes-blanches', 'Portes et parquet', 't3'), ('bureau-clair', 'Cabinet professionnel', 't1')]
 
 def atelier(cls='alt'):
-    return f"""<section class="sec {cls}"><div class="duo"><figure class="duo-f">{im('biblio-montage', '(max-width: 980px) 100vw, 640px')}</figure><div class="duo-t"><h2>Tout sort de <em>notre atelier de Heusy</em></h2><p>Vos meubles y sont découpés et assemblés, puis nous venons les poser. Ici, une bibliothèque montée une première fois avant de partir chez son propriétaire.</p>
+    return f"""<section class="sec {cls}"><div class="duo"><div class="feat-f atel-f"><figure class="feat-g">{im('biblio-montage', '(max-width: 980px) 90vw, 560px')}<figcaption class="cap">Assemblée</figcaption></figure><figure class="feat-p">{im('atelier-caissons', '(max-width: 980px) 40vw, 250px')}<figcaption class="cap">Les caissons</figcaption></figure></div><div class="duo-t"><h2>Tout sort de <em>notre atelier de Heusy</em></h2><p>Vos meubles y sont découpés et assemblés, puis nous venons les poser. Ici, une bibliothèque : d’abord les caissons, puis le meuble monté une première fois avant de partir chez son propriétaire.</p>
 <div class="adr">{ico('pin')}<div><b>{ADDRESS[0]}, {ADDRESS[1]} {ADDRESS[2]}</b><span>Du lundi au vendredi, de 7 h 30 à 17 h 30</span></div></div><a class="btn" href="tel:{PHONE_INTL}">{ico('phone')}Appeler l’atelier</a></div></div></section>"""
 
 def steps(items=None, h='De la première visite <em>à la pose</em>', cls=''):
@@ -354,10 +357,10 @@ def build_mobilier():
     C = [('Accueil', ''), ('Mobilier sur mesure', 'mobilier-sur-mesure/')]
     body = phead('Des meubles sur mesure, <em>fabriqués à Heusy</em>', 'Cuisines, dressings, bibliothèques et meubles TV, fabriqués à Heusy et posés par notre équipe.', ['cuisine-pierre', 'armoire-bois'], C)
     body += feature('cuisines', 'Votre cuisine, <em>dessinée pour votre pièce</em>', 'Nous partons de votre façon de cuisiner. Caissons et façades sont fabriqués à l’atelier, puis nous posons l’ensemble.',
-                    ['Plan de travail et électroménager intégré', 'Eau et électricité coordonnées avec nos partenaires', 'Un seul interlocuteur jusqu’à la pose'], 'cuisine-blanche', 'ilot-niches', 'Devis pour ma cuisine')
+                    ['Plan de travail et électroménager intégré', 'Eau et électricité coordonnées avec nos partenaires', 'Un seul interlocuteur jusqu’à la pose'], 'cuisine-claire', 'cuisine-claire-detail', 'Devis pour ma cuisine')
     body += feature('dressings', 'Un dressing <em>jusqu’au plafond</em>', 'Un modèle standard s’arrête à une hauteur fixe. Le nôtre monte jusqu’en haut, suit la pente du toit et s’adapte à ce que vous rangez.',
                     ['Penderies, tiroirs, étagères à chaussures', 'Portes battantes ou coulissantes', 'Poignées et finitions au choix'], 'dressing-chene-haut', 'dressing-chene-face', 'Devis pour mon dressing', True)
-    body += f'<div id="meubles">{ouvrir(cls="")}</div>' + bande([x for x in BANDE if x[0] not in ('cuisine-pierre', 'couloir-portes', 'cuisine-blanche')], 'Bureaux, tables <em>et rangements</em>', 'alt')
+    body += f'<div id="meubles">{ouvrir(cls="")}</div>' + bande([x for x in BANDE if x[0] not in ('cuisine-pierre', 'portes-blanches', 'cuisine-claire-large')], 'Bureaux, tables <em>et rangements</em>', 'alt')
     body += f"""<section class="sec mats"><div class="hd"><h2>Quatre matériaux, <em>selon l’usage</em></h2></div><dl>{''.join(f'<div><dt>{E(t)}</dt><dd>{E(d)}</dd></div>' for t, d, _ in MATERIAUX)}</dl></section>
 {avis()}{steps()}{atelier()}{faq(FAQ_MOBILIER)}{zone()}{quote('Mobilier sur mesure', h='Décrivez-nous <em>votre meuble</em>')}"""
     page('mobilier-sur-mesure/', 'Meuble sur mesure, dressing et cuisine · Province de Liège · Menuiserie HM',
@@ -368,11 +371,12 @@ def build_interieur():
     C = [('Accueil', ''), ('Menuiserie intérieure', 'menuiserie-interieure/')]
     body = phead('Portes, parquets et <em>habillages bois</em>', 'La même équipe pour les portes, les sols et les finitions, assortis à vos meubles.', ['banc-apres', 'cadre-cuisine'], C)
     body += feature('portes', 'Des portes <em>pour chaque ouverture</em>', 'Dans les maisons anciennes, les ouvertures ont rarement une taille courante. Nous posons des portes standards ou nous les fabriquons à la bonne mesure.',
-                    ['Portes battantes ou coulissantes', 'Chambranles et ébrasements ajustés sur place', 'Cadres vitrés intérieurs en bois'], 'couloir-portes', 'cadre-vitre', 'Devis pour mes portes')
+                    ['Portes battantes ou coulissantes', 'Chambranles et ébrasements ajustés sur place', 'Cadres vitrés intérieurs en bois'], 'portes-blanches', 'cadre-vitre', 'Devis pour mes portes')
     body += feature('parquets', 'Un parquet <em>assorti à vos meubles</em>', 'Massif, contrecollé ou flottant : nous posons le sol avec ses plinthes et ses finitions.',
-                    ['Plinthes et seuils compris', 'Toute la maison ou une seule pièce', 'Conseil selon le support et l’usage'], 'salon-parquet', 'sejour-parquet', 'Devis pour mon parquet', True)
-    body += feature('parachevement', 'Cloisons, plafonds et greniers <em>à aménager</em>', 'Diviser une grande chambre en deux, aménager un grenier, refaire un plafond : nous réalisons aussi le parachèvement, avant de poser vos portes, vos sols et vos meubles.',
-                    ['Cloisons et faux plafonds', 'Aménagement de greniers et de combles', 'Une seule équipe, des murs jusqu’aux meubles'], 'piece-apres', 'piece-travaux', 'Devis pour mon parachèvement', legendes=('Après', 'Pendant'))
+                    ['Plinthes et seuils compris', 'Toute la maison ou une seule pièce', 'Conseil selon le support et l’usage'], 'salon-parquet', 'parquet-palier', 'Devis pour mon parquet', True)
+    G = [('grenier-avant', 'Avant'), ('grenier-pendant', 'Pendant'), ('couloir-portes', 'Après')]
+    body += f"""<section class="sec" id="parachevement"><div class="hd-l"><div class="hd" style="margin:0"><h2>Cloisons, plafonds et greniers <em>à aménager</em></h2><p>Diviser une grande chambre en deux, aménager un grenier, refaire un plafond : nous réalisons aussi le parachèvement, avant de poser vos portes, vos sols et vos meubles.</p></div><a class="btn" href="#devis">Devis pour mon parachèvement</a></div>
+<div class="trio">{''.join(f'<figure>{im(n, "(max-width: 620px) 100vw, 400px")}<figcaption class="cap">{t}</figcaption></figure>' for n, t in G)}</div><p class="trio-l">Un grenier vide devenu un étage : cloisons, plafonds, portes et parquet par la même équipe.</p></section>"""
     body += f"""<div id="habillages">{compare('Le bois sur les murs, les plafonds <em>et sous l’escalier</em>', 'Tasseaux, lames et niches sont dessinés avec le reste de la pièce. Ici, un dessous d’escalier devenu banc d’entrée. Faites glisser pour comparer.', cls='alt')}</div>
 {exterieur()}{avis()}{steps()}{faq(FAQ_INTERIEUR)}{zone()}{quote('Menuiserie intérieure', 'Portes ou parquet')}"""
     page('menuiserie-interieure/', 'Menuiserie intérieure · Portes, parquets, habillages bois · Liège · Menuiserie HM',
@@ -381,7 +385,7 @@ def build_interieur():
 
 def build_exterieur():
     C = [('Accueil', ''), ('Extérieur bois', 'menuiserie-exterieure/')]
-    T = [('Terrasses', 'Posées au sol ou sur une structure en bois, selon la hauteur de vos pièces et la pente du terrain.'),
+    T = [('Terrasses', 'Structure seule ou terrasse complète, au sol ou en hauteur selon votre terrain.'),
          ('Bardages', 'Un habillage en bois pour une façade, un pignon ou une extension.'),
          ('Carports', 'Un abri en bois à vos dimensions, assorti à la maison.')]
     S = [('Votre demande', 'Par le formulaire ou au téléphone. Des photos du terrain nous aident.', None), ('Visite et métré', 'Nous venons voir la maison, le terrain et les accès. Gratuit.', None),
@@ -389,7 +393,7 @@ def build_exterieur():
     E3 = [('terrasse-avant', 'Le terrain préparé'), ('terrasse-montage', 'Poteaux et poutres'), ('terrasse-dessus', 'Structure posée')]
     body = phead('Terrasses, bardages et carports <em>en bois</em>', 'Des projets extérieurs dessinés pour votre maison, avec le même soin que vos meubles.', ['terrasse-angle', 'terrasse-solives'], C)
     body += f"""<section class="sec mats mats-3"><div class="hd"><h2>Ce que nous réalisons <em>dehors</em></h2></div><dl>{''.join(f'<div><dt>{E(t)}</dt><dd>{E(d)}</dd></div>' for t, d in T)}</dl></section>
-<section class="sec alt"><div class="hd"><h2>Une terrasse à hauteur <em>du salon</em></h2><p>Le jardin est en contrebas. La terrasse repose sur une structure en bois qui longe toute la maison.</p></div><div class="trio">{''.join(f'<figure>{im(n, "(max-width: 620px) 100vw, 400px")}<figcaption class="cap">{t}</figcaption></figure>' for n, t in E3)}</div></section>
+<section class="sec alt"><div class="hd"><h2>Une structure de terrasse <em>à hauteur du salon</em></h2><p>Le jardin est en contrebas. Nous avons monté la structure en bois qui longe toute la maison : poteaux, poutres et solives.</p></div><div class="trio">{''.join(f'<figure>{im(n, "(max-width: 620px) 100vw, 400px")}<figcaption class="cap">{t}</figcaption></figure>' for n, t in E3)}</div></section>
 {steps(S, 'Du premier appel <em>à la pose</em>')}{avis()}{faq(FAQ_EXTERIEUR)}{zone()}{quote('Menuiserie extérieure', 'Terrasse ou bardage', h='Parlez-nous de <em>votre extérieur</em>')}"""
     page('menuiserie-exterieure/', 'Terrasse en bois, bardage et carport · Province de Liège · Menuiserie HM',
          'Terrasses en bois, bardages et carports réalisés par Menuiserie HM autour de Theux, Spa et Stavelot. Visite, métré et devis gratuits.',
@@ -402,11 +406,13 @@ def build_realisations():
     body = phead('Nos dernières <em>réalisations</em>', 'Des meubles et des aménagements dessinés, fabriqués et posés par notre équipe.', ['table-chene', 'cuisine-ilot'], C, 'Parler de mon projet')
     body += ouvrir('Bibliothèque <em>autour d’une fenêtre</em>', '') + f"""<section class="sec prs">
 {pr('a', 'Cuisine et rangements assortis', 'Cuisine en angle contre le mur en pierre, îlot et armoire murale.', ['cuisine-pierre', 'armoire-bois', 'ilot-niches'])}
+{pr('a', 'Cuisine blanche, plan de travail en bois', 'Façades sans poignées, four intégré et colonnes jusqu’au plafond.', ['cuisine-claire-large', 'cuisine-claire', 'cuisine-claire-detail'])}
 {pr('b', 'Deux bureaux, deux ambiances', 'Plan de travail, tiroirs et rangements adaptés à chaque poste.', ['bureau-orange', 'bureau-clair'])}</section>
 {compare('Banc d’entrée <em>sous escalier</em>', 'Un banc, des rangements fermés et un habillage en tasseaux, à la place d’un mur abîmé. Faites glisser pour comparer.', False, 'alt')}
 <section class="sec prs">
 {pr('c', 'Cuisine blanche et placards sous l’escalier', 'Les deux se suivent dans le même passage.', ['sous-escalier', 'cuisine-blanche'])}
-{pr('a', 'Séjour rénové', 'Parquet, plinthes et portes intérieures.', ['sejour-parquet', 'salon-parquet', 'couloir-portes'])}
+{pr('a', 'Grenier aménagé', 'Avant, pendant et après : cloisons, plafonds, portes et parquet.', ['grenier-avant', 'grenier-pendant', 'couloir-portes'])}
+{pr('b', 'Séjour rénové', 'Parquet et plinthes.', ['sejour-parquet', 'salon-parquet'])}
 {pr('b', 'Grande table en chêne', 'Plateau aux angles arrondis, pied habillé avec une trappe.', ['table-chene', 'table-detail'])}
 {pr('c', 'Dressing en chêne', 'Portes, niches et tiroirs sur toute la longueur du mur.', ['dressing-chene-face', 'dressing-chene-haut'])}
 {pr('a', 'Structure de terrasse en bois', 'Poteaux, poutres et solives le long de la maison, avant la pose du plancher.', ['terrasse-facade', 'terrasse-solives', 'terrasse-dessus'])}

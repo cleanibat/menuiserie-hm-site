@@ -61,9 +61,17 @@ PHOTOS = {
     'terrasse-dessus': ('terrasse-dessus.jpg', None),
     'piece-travaux': ('piece-travaux.jpg', None),
     'piece-apres': ('piece-apres.jpg', None),
+    'grenier-avant': ('grenier-avant.jpg', None),
+    'grenier-pendant': ('grenier-pendant.jpg', None),
+    'portes-blanches': ('portes-blanches.jpg', None),
+    'parquet-palier': ('parquet-palier.jpg', None),
+    'cuisine-claire': ('cuisine-claire.jpg', None),
+    'cuisine-claire-large': ('cuisine-claire-large.jpg', None),
+    'cuisine-claire-detail': ('cuisine-claire-detail.jpg', None),
+    'atelier-caissons': ('atelier-caissons.jpg', None),
 }
 # Correction d'exposition légère pour les photos prises dans une pièce sombre
-LUM = {'accueil-cuisine': 1.06, 'biblio-portes-fermees': 1.12, 'biblio-portes-ouvertes': 1.12, 'biblio-large': 1.14, 'biblio-ouverte': 1.08, 'biblio-fenetre-haut': 1.1, 'cuisine-pierre': 1.06}
+LUM = {'grenier-avant': 1.2, 'accueil-cuisine': 1.06, 'biblio-portes-fermees': 1.12, 'biblio-portes-ouvertes': 1.12, 'biblio-large': 1.14, 'biblio-ouverte': 1.08, 'biblio-fenetre-haut': 1.1, 'cuisine-pierre': 1.06}
 WIDTHS = (480, 960, 1600, 2400)
 
 def crop(im, box):

@@ -90,6 +90,7 @@ FAQ_EXTERIEUR = [
      'Cela dépend de la surface, de la hauteur, du terrain et du bois choisi. Après la visite, vous recevez un devis où chaque poste est chiffré.'),
     ('Pouvez-vous construire une terrasse en hauteur ?',
      'Oui. Quand le jardin est en contrebas, nous montons une structure en bois avec poteaux, poutres et solives, à hauteur de vos pièces de vie.'),
+    ('Pouvez-vous monter seulement la structure ?', 'Oui. Nous pouvons réaliser la structure seule si vous posez le plancher vous-même, ou la terrasse complète.'),
     ('Travaillez-vous avec des architectes ?', 'Oui, toute l’année. Vous pouvez nous transmettre les plans avec votre demande.'),
     ('La visite est-elle gratuite ?', 'Oui. La visite, le métré et le devis sont gratuits et sans engagement.'),
 ]
@@ -103,7 +104,7 @@ LPS = [
         'h1': 'Votre meuble sur mesure, <strong>fabriqué dans notre atelier</strong> et posé chez vous',
         'lead': 'Dressings, cuisines, bibliothèques et meubles TV dessinés pour votre pièce, autour de Theux, Spa, Stavelot et Malmedy.',
         'photo': 'cuisine-pierre',
-        'bande': ['cuisine-pierre', 'table-chene', 'bureau-orange', 'sous-escalier', 'dressing-chene-haut', 'cuisine-blanche', 'bureau-clair'],
+        'bande': ['cuisine-pierre', 'table-chene', 'bureau-orange', 'sous-escalier', 'dressing-chene-haut', 'cuisine-claire-large', 'bureau-clair'],
     },
     {
         'slug': 'devis/dressing-sur-mesure/', 'source': 'LP Dressing sur mesure', 'preset': 'Dressing ou placard',
@@ -121,7 +122,7 @@ LPS = [
         'h1': 'Portes, parquets et habillages bois, <strong>posés par la même équipe</strong>',
         'lead': 'Portes intérieures standards ou fabriquées sur mesure, parquets massifs ou contrecollés, habillages muraux. Visite et devis gratuits.',
         'photo': 'sejour-parquet',
-        'bande': ['couloir-portes', 'sous-escalier', 'table-chene', 'cuisine-blanche'],
+        'bande': ['portes-blanches', 'sous-escalier', 'table-chene', 'cuisine-claire-large'],
     },
 ]
 
@@ -136,10 +137,10 @@ AVIS = [
 ]
 # Cartes « Ce que nous faisons » de l'accueil : titre, phrase, photo, lien
 CARTES = [
-    ('Cuisines', 'Dessinées pour votre pièce, des meubles au plan de travail.', 'cuisine-blanche', 'mobilier-sur-mesure/#cuisines'),
+    ('Cuisines', 'Dessinées pour votre pièce, des meubles au plan de travail.', 'cuisine-claire', 'mobilier-sur-mesure/#cuisines'),
     ('Dressings et placards', 'Jusqu’au plafond, même sous une pente de toit.', 'armoire-bois', 'mobilier-sur-mesure/#dressings'),
     ('Bibliothèques et meubles TV', 'Du sol au plafond, autour d’une fenêtre ou d’une télé.', 'biblio-fenetre-haut', 'mobilier-sur-mesure/#meubles'),
-    ('Portes et parquets', 'Portes intérieures, parquets, cloisons et finitions.', 'couloir-portes', 'menuiserie-interieure/'),
+    ('Portes et parquets', 'Portes intérieures, parquets, cloisons et finitions.', 'portes-blanches', 'menuiserie-interieure/'),
     ('Rangements sous escalier', 'Placards, bancs et tiroirs là où rien ne rentre.', 'sous-escalier', 'mobilier-sur-mesure/#meubles'),
     ('Bureaux et commerces', 'Postes de travail, comptoirs et rangements.', 'bureau-orange', 'professionnels/'),
 ]
