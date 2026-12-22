@@ -12,7 +12,6 @@ $FROM     = 'Site Menuiserie HM <' . $FROM_ADR . '>';
 $SUBJECT  = 'Demande de devis - ';
 $CSV      = dirname($_SERVER['DOCUMENT_ROOT']) . '/leads_menuiserie_hm.csv';
 $THANKS   = '/merci/';
-$WEBHOOK  = '';                                          // URL du scénario Make → CRM Google Sheet (vide = désactivé)
 $MAX_FILES = 5; $MAX_FILE = 8 * 1024 * 1024; $MAX_TOTAL = 15 * 1024 * 1024;
 $TEST = isset($_GET['test']);
 if ($TEST) { $DEST = 'aymeric@cleanibat.fr'; $BCC = ''; $SUBJECT = '[TEST] ' . $SUBJECT; }
@@ -57,14 +56,17 @@ if ($fh) {
   error_log('menuiserie-hm contact.php : CSV non accessible ' . $CSV);
 }
 
-// 2) CRM (Make → Google Sheet), sans bloquer le visiteur si le scénario ne répond pas
-if ($WEBHOOK && !$TEST && function_exists('curl_init')) {
-  $ch = curl_init($WEBHOOK);
-  curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 4,
-    CURLOPT_HTTPHEADER => ['Content-Type: application/json'],
-    CURLOPT_POSTFIELDS => json_encode(['date' => date('c'), 'nom' => $nom, 'telephone' => $tel, 'email' => $email, 'commune' => $ville,
-      'projet' => $projet, 'budget' => $budget, 'delai' => $delai, 'message' => $msg, 'page' => $src, 'gclid' => $gclid, 'utm' => $utm,
-      'source' => $gclid ? 'Google Ads' : ($utm ? 'Publicité' : 'Site web')], JSON_UNESCAPED_UNICODE)]);
+// 2) CRM du client (Make → Google Sheet), sans bloquer le visiteur. Clé et adresse dans agence_menuiserie-hm.json,
+//    déposé hors du dossier public, jamais dans le dépôt. Fichier absent = étape ignorée.
+$cfg = @json_decode((string)@file_get_contents(dirname($_SERVER['DOCUMENT_ROOT']) . '/agence_menuiserie-hm.json'), true);
+if (is_array($cfg) && !empty($cfg['make_url']) && function_exists('curl_init')) {
+  $detail = trim(($budget ? "Budget : $budget. " : '') . ($delai ? "Délai : $delai. " : '') . str_replace(["\r", "\n"], ' ', $msg));
+  $lead = ['client' => $cfg['client'] ?? '', 'cle' => $cfg['cle'] ?? '', 'nom' => ($TEST ? 'TEST ' : '') . $nom, 'telephone' => $tel, 'email' => $email,
+    'localite' => $ville, 'besoin' => $projet, 'message' => $detail, 'source' => $gclid ? 'Google Ads' : 'Site',
+    'campagne' => trim($src . ($utm ? " ($utm)" : '')), 'gclid' => $gclid, 'id' => 'site-' . date('YmdHis') . '-' . substr(md5($email . $tel), 0, 6)];
+  $ch = curl_init($cfg['make_url']);
+  curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_CONNECTTIMEOUT => 2, CURLOPT_TIMEOUT => 4,
+    CURLOPT_HTTPHEADER => ['Content-Type: application/json'], CURLOPT_POSTFIELDS => json_encode($lead, JSON_UNESCAPED_UNICODE)]);
   @curl_exec($ch); curl_close($ch);
 }
 

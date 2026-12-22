@@ -11,6 +11,20 @@
     burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
   });
 
+  // Cookies : accord ou refus, transmis à Google (Consent Mode v2)
+  var ck = d.getElementById('cookies');
+  if (ck && window.gtag) {
+    if (!window.hmCookies) ck.hidden = false;
+    ck.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-ck]'); if (!b) return;
+      var ok = b.dataset.ck === '1', v = ok ? 'granted' : 'denied';
+      try { localStorage.setItem('hm_cookies', JSON.stringify({ ok: ok, t: Date.now() })); } catch (x) {}
+      window.gtag('consent', 'update', { ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v });
+      ck.hidden = true;
+    });
+    d.querySelectorAll('[data-ck-open]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); ck.hidden = false; }); });
+  }
+
   // Ombre sous l'en-tête une fois la page défilée
   var hdr = d.querySelector('.hdr');
   function ombre() { hdr.classList.toggle('scr', scrollY > 8); }

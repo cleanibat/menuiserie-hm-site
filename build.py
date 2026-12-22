@@ -69,7 +69,8 @@ def head(title, desc, path, schema=None, index=True, preload=None):
     canon = absu(path)
     robots = 'noindex, nofollow' if PREVIEW else ('index, follow, max-image-preview:large' if index else 'noindex, follow')
     if GTM_ID and not PREVIEW:
-        gtm = f"""<script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','{GTM_ID}');</script>"""
+        gtm = """<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}(function(){var c=null;try{c=JSON.parse(localStorage.getItem('hm_cookies')||'null');if(c&&Date.now()-c.t>15552e6)c=null}catch(e){}var v=c&&c.ok?'granted':'denied';gtag('consent','default',{ad_storage:v,ad_user_data:v,ad_personalization:v,analytics_storage:v,wait_for_update:c?0:500});gtag('set','ads_data_redaction',true);window.hmCookies=c})();</script>
+""" + f"""<script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','{GTM_ID}');</script>"""
     else:
         gtm = '<!-- Google Tag Manager : renseigner GTM_ID dans src/data.py -->'
     ld = ''.join('<script type="application/ld+json">' + json.dumps(s, ensure_ascii=False, separators=(',', ':')) + '</script>\n' for s in (schema or []))
@@ -148,15 +149,19 @@ def mbar():
     return f"""<div class="mbar" role="navigation" aria-label="Contact rapide"><a href="tel:{PHONE_INTL}">{ico('phone')}<span>Appeler</span></a>
 <a class="mbar-cta" href="#devis">Devis gratuit</a></div>"""
 
+def bandeau():
+    if not GTM_ID or PREVIEW: return ''
+    return f"""<div class="ck" id="cookies" role="dialog" aria-label="Cookies" hidden><p>Nous utilisons des cookies Google pour savoir quelles publicités amènent des demandes de devis. <a href="{u('confidentialite/')}">En savoir plus</a></p><div><button class="btn btn-l" type="button" data-ck="0">Refuser</button><button class="btn" type="button" data-ck="1">Accepter</button></div></div>"""
+
 def footer(lp=False):
     year = datetime.date.today().year
     nav = '' if lp else '<div><b>Le site</b>' + ''.join(f'<a href="{u(p)}">{E(n)}</a>' for n, p in NAV) + '</div>'
     return f"""<footer class="ftr"><div class="ftr-grid"><div class="ftr-brand">{logo(True)}<p>Menuisier à Heusy : mobilier sur mesure et menuiserie intérieure autour de Theux, Spa et Stavelot.</p></div>{nav}
 <div><b>Contact</b><a href="tel:{PHONE_INTL}">{PHONE_DISPLAY}</a><a href="mailto:{EMAIL}">{EMAIL}</a></div>
 <div><b>Atelier</b><span>{ADDRESS[0]}<br>{ADDRESS[1]} {ADDRESS[2]}</span><span>Du lundi au vendredi<br>7 h 30 à 17 h 30</span></div></div>
-<div class="ftr-bottom"><span>© {year} {BRAND}, {TVA}</span><a href="{FACEBOOK}" rel="noopener">Facebook</a><a href="{INSTAGRAM}" rel="noopener">Instagram</a><a href="{u('mentions-legales/')}">Mentions légales</a><a href="{u('confidentialite/')}">Confidentialité</a></div></footer>
+<div class="ftr-bottom"><span>© {year} {BRAND}, {TVA}</span><a href="{FACEBOOK}" rel="noopener">Facebook</a><a href="{INSTAGRAM}" rel="noopener">Instagram</a><a href="{u('mentions-legales/')}">Mentions légales</a><a href="{u('confidentialite/')}">Confidentialité</a>{'<a href="#cookies" data-ck-open>Cookies</a>' if GTM_ID and not PREVIEW else ''}</div></footer>
 {mbar()}
-</body></html>"""
+{bandeau()}</body></html>"""
 
 def page(path, title, desc, body, current='', lp=False, home=False, index=True, schema=None, preload=None, sitemap=True):
     for a, b in ((' ?', '\u00a0?'), (' !', '\u00a0!'), (' :', '\u00a0:'), ('« ', '«\u00a0'), (' »', '\u00a0»'), (' €', '\u00a0€'), ('7 h 30', '7\u00a0h\u00a030')): body = body.replace(a, b)
@@ -464,7 +469,7 @@ def build_legal():
 <h2>Utilisation</h2><p>Ces données servent uniquement à vous recontacter et à établir votre devis. Elles ne sont ni vendues ni cédées.</p>
 <h2>Durée de conservation</h2><p>Trois ans après notre dernier échange, sauf obligation légale (facturation).</p>
 <h2>Vos droits</h2><p>Vous pouvez demander l’accès, la rectification ou la suppression de vos données à {EMAIL}. Vous pouvez aussi introduire une réclamation auprès de l’Autorité de protection des données (autoriteprotectiondonnees.be).</p>
-<h2>Mesure d’audience</h2><p>Ce site peut utiliser des outils de mesure d’audience et de suivi publicitaire (Google) qui ne s’activent qu’avec votre accord.</p>""")
+<h2>Cookies</h2><p>Avec votre accord, Google Tag Manager et Google Ads déposent des cookies qui nous indiquent quelles annonces amènent des demandes de devis. Sans accord, aucun cookie publicitaire n’est déposé. Votre choix est gardé six mois et vous pouvez le changer à tout moment avec le lien « Cookies » en bas de page.</p>""")
 
 def build_merci():
     page('merci/', 'Merci · Menuiserie HM', 'Votre demande de devis est bien envoyée.', f"""<section class="fin"><div class="fin-b"><h1>Merci, votre demande est envoyée</h1><p>Nous vous recontactons sous 48 heures ouvrables pour fixer la visite.</p>
@@ -480,6 +485,10 @@ RewriteCond %{HTTPS} off
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 RewriteCond %{HTTP_HOST} ^menuiserie-hm\\.be$ [NC]
 RewriteRule ^ https://www.menuiserie-hm.be%{REQUEST_URI} [L,R=301]
+# Fichiers privés du formulaire, au cas où ils seraient déposés ici
+<FilesMatch "^(agence_|leads_).*\\.(json|csv)$">
+  Require all denied
+</FilesMatch>
 # Adresses de l'ancien site menuiserie-hm.com (si le .com est un jour redirigé ici)
 RewriteRule ^fr/page/accueil/?$ / [L,R=301]
 RewriteRule ^fr/page/meuble-sur-mesure/?$ /mobilier-sur-mesure/ [L,R=301]
