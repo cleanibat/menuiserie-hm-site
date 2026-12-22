@@ -6,7 +6,7 @@
 date_default_timezone_set('Europe/Brussels');
 
 $DEST     = 'hugo@menuiserie-hm.be';                     // boîte d'Hugo (MX OVH)
-$BCC      = 'aymeric@cleanibat.fr';                      // copie cachée
+$COPIE    = 'aymeric@cleanibat.fr';                      // copie, envoyée dans un message séparé
 $FROM_ADR = 'no-reply@menuiserie-hm.be';                 // SPF du domaine = include:mx.ovh.com, le site est hébergé chez OVH
 $FROM     = 'Site Menuiserie HM <' . $FROM_ADR . '>';
 $SUBJECT  = 'Demande de devis - ';
@@ -14,7 +14,7 @@ $CSV      = dirname($_SERVER['DOCUMENT_ROOT']) . '/leads_menuiserie_hm.csv';
 $THANKS   = '/merci/';
 $MAX_FILES = 5; $MAX_FILE = 8 * 1024 * 1024; $MAX_TOTAL = 15 * 1024 * 1024;
 $TEST = isset($_GET['test']);
-if ($TEST) { $DEST = 'aymeric@cleanibat.fr'; $BCC = ''; $SUBJECT = '[TEST] ' . $SUBJECT; }
+if ($TEST) { $DEST = 'aymeric@cleanibat.fr'; $COPIE = ''; $SUBJECT = '[TEST] ' . $SUBJECT; }
 
 function back($code) {
   $ref = $_SERVER['HTTP_REFERER'] ?? '';
@@ -90,10 +90,13 @@ $body = "Nouvelle demande de devis depuis le site\n\n"
       . "Projet     : $projet\nBudget     : $budget\nDélai      : $delai\nPage       : $src\n"
       . "Origine    : " . ($gclid ? 'Google Ads' : ($utm ?: 'site web')) . "\n"
       . "Fichiers   : $n joint(s)" . ($skipped ? ", $skipped non joint(s) (trop lourds ou format refusé)" : '') . "\n\nMessage :\n$msg\n";
-$headers = "From: $FROM\r\n" . ($email ? "Reply-To: $email\r\n" : '') . ($BCC ? "Bcc: $BCC\r\n" : '') . "MIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"$boundary\"\r\n";
+$headers = "From: $FROM\r\n" . ($email ? "Reply-To: $email\r\n" : '') . "MIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"$boundary\"\r\n";
 $mail = "--$boundary\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit\r\n\r\n$body\r\n" . $parts . "--$boundary--";
 $subject = '=?UTF-8?B?' . base64_encode($SUBJECT . ($projet ? "$projet - " : '') . ($budget ? "$budget - " : '') . $nom . ($ville ? " ($ville)" : '')) . '?=';
 $sent = @mail($DEST, $subject, $mail, $headers, '-f' . $FROM_ADR);
+$copie = $COPIE ? @mail($COPIE, $subject, $mail, $headers, '-f' . $FROM_ADR) : null;
+// Journal privé : ce que le serveur a répondu pour chaque envoi (aucune donnée du visiteur)
+@file_put_contents(dirname($_SERVER['DOCUMENT_ROOT']) . '/envois_menuiserie_hm.log', date('Y-m-d H:i:s') . ' ' . $DEST . '=' . ($sent ? 'ok' : 'ECHEC') . ($COPIE ? ' copie=' . ($copie ? 'ok' : 'ECHEC') : '') . "\n", FILE_APPEND | LOCK_EX);
 if (!$sent) { error_log('menuiserie-hm contact.php : échec mail() pour ' . $nom . ' ' . $tel); if (!$fh) back('envoi'); }
 
 header('Location: ' . $THANKS . '?src=' . rawurlencode($src));
