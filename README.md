@@ -4,7 +4,7 @@ Client de Julien Favreau (Système Devis). Gérant : Hugo Michel. Dossier client
 Site statique (HTML/CSS/JS, sans CMS) généré par `build.py` à partir de `src/data.py`. Remplace menuiserie-hm.com (CMS Vistalid, impossible d'y ajouter des pages).
 
 - Aperçu (non indexé, envoi du formulaire simulé) : https://cleanibat.github.io/menuiserie-hm-site/
-- Production : `python3 build.py` → `dist/` (`.htaccess` et `contact.php` inclus), envoyé sur l'hébergement OVH par `.github/workflows/deploy-ovh.yml` dès que les secrets FTP existent
+- Production : `python3 build.py` → `dist/` (`.htaccess` et `contact.php` inclus), envoyé sur l'hébergement OVH en SFTP à chaque push sur `main` (`.github/workflows/deploy-ovh.yml` + `tools/deploy.py`)
 - Aperçu : `python3 build.py --preview` → `docs/` (servi par GitHub Pages)
 - Images : `python3 tools/images.py` (WebP depuis `sources/`) · Carte : `python3 tools/carte.py` (communes belges 2019)
 
@@ -53,9 +53,9 @@ Depuis le 19/12/2026, toutes les photos sont de vraies réalisations (Drive d'Hu
 5. Adresse e-mail de réception (`$DEST` dans `src/contact.php`) : hugo@ ou info@ ?
 
 ## Mise en ligne
-1. Accès FTP de l'hébergement web OVH de menuiserie-hm.be (l'hébergement existe : page OVH « Site en construction » sur 51.91.236.255). Aymeric est contact technique du **domaine** depuis le 18/12, pas encore de l'hébergement : demander à Hugo d'ajouter on67469-ovh aussi sur l'hébergement, ou les identifiants FTP.
-2. Créer les secrets FTP du dépôt → chaque push sur `main` met le site en ligne.
-3. Tester `contact.php?test=1`, la réception dans Gmail, puis Search Console + sitemap.
+1. En ligne depuis le 22/12/2026 sur https://www.menuiserie-hm.be/ (chaque push sur `main` met à jour).
+2. Test complet fait le 22/12 avec `contact.php?test=1` : e-mail, CRM, conversions.
+3. Reste : Search Console + sitemap.
 
 ## Design v6 (19/12/2026)
 
